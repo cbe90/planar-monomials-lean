@@ -1,0 +1,1091 @@
+\chapter{The strip model}\label{ch:strip}
+
+This chapter and the next contain the proof of
+Theorem~\ref{thm:criterion}. The present chapter is devoted to the
+construction that was outlined in Section~\ref{sec:criterion}. The cycle
+$\ZZ/n\ZZ$ is replaced by a strip $\ZZ\times\ZZ/m\ZZ$, of which it is a
+quotient (Section~\ref{sec:strip}). After some preparations
+(Section~\ref{sec:shiftpol}), a group $\bU$ of pairs of $p$-configurations
+on the strip is associated with a relation for an element $d$ of
+$\ZZ/N\ZZ$ and with representations of the images of $d$ modulo certain
+divisors of $N$ as sums of two powers of $p$ (Section~\ref{sec:groupU}).
+Two properties of this group are established. First, every element of
+$\bU$ is approximated, on most of the cycle, by a point of the graph of
+$d$; as a consequence, the elements of $\bU$ that are periodic in the first
+coordinate satisfy the height inequality with a small defect, provided that
+$d$ satisfies~\eqref{eq:upper} (Section~\ref{sec:striptransfer}). Secondly,
+$\bU$ contains at least as many elements of a given period as there are
+configurations of that period on the strip (Section~\ref{sec:counting}).
+These two properties are the conditions~(L3) and~(L2) of
+Definition~\ref{def:datum}. The general form of the lifting theorem is
+applied to the periodic elements of $\bU$ in Chapter~\ref{ch:criterion}.
+
+In Theorem~\ref{thm:criterion} the integer $n$ is a product $hm$ of two
+coprime factors. In the present chapter the factors are not assumed to be
+coprime, because the construction is used again in
+Chapter~\ref{ch:smallradical} in a situation in which they have common
+prime factors.
+
+% ======================================================================
+\section{The strip}\label{sec:strip}
+
+Throughout this chapter $p$ is an odd prime, $n\ge1$ is an integer and
+$N=N_n$. The notation of Chapter~\ref{ch:digits} is used, and that of
+Section~\ref{sec:sparse} for the ring $\cR_n$. For an element
+$A=\sum_aA_aX^{a}$ of $\cR_n$ let
+\[
+  A(S)=\sum_{a\in\ZZ/n\ZZ}A_a\,S^{a} .
+\]
+This is a map from $(\RR/\ZZ)^{\ZZ/n\ZZ}$ to itself, and by
+Lemma~\ref{lem:cyclic}(b),
+\begin{equation}\label{eq:AS}
+  A(S)\,x(z)=x\bigl(A(p)\,z\bigr)\qquad\text{for all } z\in\ZZ/N\ZZ .
+\end{equation}
+
+\begin{definition}\label{def:stripdatum}
+A \emph{strip datum} for $n$ is a quintuple $(h,m,e,\alpha,\gamma)$ of
+integers such that $h$, $m$ and $e$ are positive,
+\[
+  n=hm\qquad\text{and}\qquad e\alpha+h\gamma=1 .
+\]
+The group $\Sigma=\ZZ\times\ZZ/m\ZZ$ is called the \emph{strip} of the
+datum. The element $\sigma$ of $\Sigma$ and the map
+$\rho\colon\Sigma\to\ZZ/n\ZZ$ are defined by
+\[
+  \sigma=(e,\gamma),\qquad\rho(u,v)=\alpha u+hv .
+\]
+\end{definition}
+
+Here and below, an integer that appears as the second coordinate of an
+element of $\Sigma$ stands for its class modulo $m$. In the definition of
+$\rho$ the term $hv$ denotes the class of $h\tilde v$ modulo $n$, where
+$\tilde v$ is any integer in the class $v$; it is well defined because
+$n=hm$. The relation $e\alpha+h\gamma=1$ implies that
+\[
+  \gcd(e,h)=\gcd(\alpha,h)=1\qquad\text{and}\qquad e\alpha\equiv1\pmod h .
+\]
+Since $h$ divides $n$, every element $a$ of $\ZZ/n\ZZ$ has a residue modulo
+$h$. Accordingly, $\cres{ea}h$ denotes the integer in the interval
+$(-h/2,h/2]$ that is congruent modulo $h$ to $e\tilde a$ for the integers
+$\tilde a$ in the class $a$ (see Section~\ref{sec:criterion}), and
+congruences modulo $h$ that involve elements of $\ZZ/n\ZZ$ are understood
+in the same way.
+
+For the rest of this chapter a strip datum $(h,m,e,\alpha,\gamma)$ for $n$
+is fixed.
+
+\begin{lemma}\label{lem:rho}
+The map $\rho$ has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] It is a surjective homomorphism of groups,
+  $\rho(\sigma)=1$, and its kernel is the infinite cyclic group generated
+  by $(h,-\alpha)$.
+\item[\textup{(b)}] Let $a\in\ZZ/n\ZZ$. An integer $u$ is the first
+  coordinate of an element of $\rho^{-1}(a)$ if and only if
+  $u\equiv ea\pmod h$, and in this case $u$ is the first coordinate of
+  exactly one element of $\rho^{-1}(a)$.
+\item[\textup{(c)}] Let $R=\{0,1,\dots,e-1\}\times\ZZ/m\ZZ$. Every element
+  $g$ of $\Sigma$ has a unique expression $g=\varrho+q\sigma$ with
+  $\varrho\in R$ and $q\in\ZZ$, and $q\ge0$ if and only if the first
+  coordinate of $g$ is nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) It is clear that $\rho$ is a homomorphism, and
+$\rho(\sigma)=e\alpha+h\gamma=1$. Hence $\rho$ is surjective. Let
+$(u,v)\in\Sigma$ with $\rho(u,v)=0$. Then $\alpha u\equiv0\pmod h$, and
+since $\gcd(\alpha,h)=1$, there is an integer $k$ with $u=hk$. Now
+$\rho(u,v)=h\,(\alpha k+v)$, and this element of $\ZZ/n\ZZ$ vanishes if and
+only if $v$ is the class of $-\alpha k$ modulo $m$. Thus
+$(u,v)=k\,(h,-\alpha)$. Conversely, $\rho(h,-\alpha)=0$.
+
+(b) By~(a), the set $\rho^{-1}(a)$ is a coset of the subgroup generated by
+$(h,-\alpha)$. Hence the first coordinates of its elements form a residue
+class modulo $h$, and each of them belongs to exactly one element. If
+$(u,v)\in\rho^{-1}(a)$, then $\alpha u\equiv a\pmod h$, and multiplication
+by $e$ gives $u\equiv ea\pmod h$.
+
+(c) Let $g=(u,v)$. In an expression $g=\varrho+q\sigma$ with $\varrho\in R$
+the first coordinate of $\varrho$ is $u-eq$, which lies between $0$ and
+$e-1$ if and only if $q=\floor{u/e}$. Conversely, for this $q$ the element
+$\varrho=g-q\sigma$ belongs to $R$. Finally, $\floor{u/e}\ge0$ if and only
+if $u\ge0$.
+\end{proof}
+
+By part~(a), the cycle $\ZZ/n\ZZ$ is the quotient of the strip by the
+subgroup generated by $(h,-\alpha)$, and the translation by $\sigma$ on the
+strip induces the translation by $1$ on the cycle. If
+$\alpha\equiv0\pmod m$, this subgroup is generated by $(h,0)$, and the
+cycle is the strip rolled up with period $h$ in the first coordinate, as in
+Section~\ref{sec:criterion}; in general the strip is rolled up with a
+twist. The following definition selects two sets of representatives.
+
+\begin{definition}\label{def:chart}
+Let $a\in\ZZ/n\ZZ$. The element of $\rho^{-1}(a)$ whose first coordinate
+lies in $\{0,1,\dots,h-1\}$ is denoted by $\kappa(a)$, and its first
+coordinate by $r(a)$. The element of $\rho^{-1}(a)$ whose first coordinate
+is $\cres{ea}h$ is denoted by $a^{*}$ and is called the \emph{centred lift}
+of $a$. The map $\kappa\colon\ZZ/n\ZZ\to\Sigma$ is called the \emph{chart}.
+\end{definition}
+
+By Lemma~\ref{lem:rho}(b) these elements exist and are unique, and
+$r(a)\equiv ea\pmod h$. The centred lift of the element $0$ of $\ZZ/n\ZZ$
+is the zero element of $\Sigma$. In the case $\alpha\equiv0\pmod m$ the
+chart is the map that is shown in Figure~\ref{fig:strip}; see part~(c) of
+the following lemma.
+
+\begin{lemma}\label{lem:chart}
+The chart has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] Let $a,b\in\ZZ/n\ZZ$, and let $k\ge0$ be an integer such
+  that
+  \[
+    0\ \le\ r(a)+\cres{eb}h+ek\ \le\ h-1 .
+  \]
+  Then $\kappa(a+b+k)=\kappa(a)+b^{*}+k\sigma$.
+\item[\textup{(b)}] For every integer $r$ with $0\le r\le h-1$ there are
+  exactly $m$ elements $a\in\ZZ/n\ZZ$ with $r(a)=r$.
+\item[\textup{(c)}] Suppose that $\alpha\equiv0\pmod m$. Then
+  $h\gamma\equiv1\pmod m$, and $\kappa(a)=(r(a),\gamma a)$ for all
+  $a\in\ZZ/n\ZZ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The element $g=\kappa(a)+b^{*}+k\sigma$ satisfies $\rho(g)=a+b+k$ by
+Lemma~\ref{lem:rho}(a), and its first coordinate is
+$r(a)+\cres{eb}h+ek$. By hypothesis this integer lies in
+$\{0,\dots,h-1\}$. Hence $g=\kappa(a+b+k)$.
+
+(b) One has $r(a)=r$ if and only if $ea\equiv r\pmod h$. As $\gcd(e,h)=1$,
+this condition determines the residue of $a$ modulo $h$, and each residue
+class modulo $h$ contains exactly $m$ elements of $\ZZ/n\ZZ$.
+
+(c) The first assertion follows from $e\alpha+h\gamma=1$. Let
+$\kappa(a)=(r(a),v)$. Then $\alpha\,r(a)+hv=a$ in $\ZZ/n\ZZ$, and reduction
+modulo $m$ gives $hv\equiv a\pmod m$. Multiplication by $\gamma$ shows that
+$v$ is the class of $\gamma a$ modulo $m$.
+\end{proof}
+
+\emph{Configurations on the strip.} Let
+\[
+  \bH=H_{\Sigma,\sigma}
+\]
+be the group of $p$-configurations on $(\Sigma,\sigma)$. Its elements are
+the families $x=(x_g)_{g\in\Sigma}$ of elements of $\RR/\ZZ$ such that
+$p\,x_g=x_{g+\sigma}$ for all $g\in\Sigma$. By Lemma~\ref{lem:Hgroup}(a),
+$\bH$ is a closed subgroup of the compact group $(\RR/\ZZ)^{\Sigma}$, it is
+mapped into itself by the shifts $S^{g}$, $g\in\Sigma$, and
+$S^{\sigma}x=p\,x$ for all $x\in\bH$. For an integer $T\ge1$ let
+\[
+  \bH_T=\{x\in\bH:\ S^{(T,0)}x=x\},\qquad G_T=\ZZ/T\ZZ\times\ZZ/m\ZZ,
+\]
+let $\pi_T\colon\Sigma\to G_T$ be the reduction of the first coordinate
+modulo $T$, and let $\sigma_T=\pi_T(\sigma)$. The elements of $\bH_T$ are
+said to have \emph{period $T$}. For an integer $M\ge1$ let
+\[
+  \bH[M]=\{x\in\bH:\ Mx=0\} .
+\]
+
+\begin{lemma}\label{lem:Hstrip}
+The groups of configurations on the strip have the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] The map $\rho^{*}$ of Lemma~\ref{lem:pullback} is an
+  injective homomorphism from $H_n$ to $\bH$, and
+  $S^{g}\rho^{*}=\rho^{*}S^{\rho(g)}$ for all $g\in\Sigma$.
+\item[\textup{(b)}] Let $T\ge1$. The map $\pi_T^{*}$ is an isomorphism from
+  $H_{G_T,\sigma_T}$ onto $\bH_T$, and
+  $S^{g}\pi_T^{*}=\pi_T^{*}S^{\pi_T(g)}$ for all $g\in\Sigma$. In
+  particular, $\bH_T$ is a finite group.
+\item[\textup{(c)}] $S^{(em,0)}x=p^{m}x$ for all $x\in\bH$, and
+  $\bH_T\subset\bH[p^{mT}-1]$ for all $T\ge1$.
+\item[\textup{(d)}] Let $M\ge1$ be an integer that is prime to $p$. Then
+  $\bH[M]$ is a finite group, it is isomorphic to $(\ZZ/M\ZZ)^{em}$, and it
+  is mapped into itself by all shifts.
+\item[\textup{(e)}] Let $c$ be a nonzero integer, and let $c'$ be the
+  largest positive divisor of $c$ that is prime to $p$. Then
+  $\{x\in\bH:\ cx=0\}=\bH[c']$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (b) follow from Lemma~\ref{lem:pullback}, applied to the surjective
+homomorphisms $\rho$ and $\pi_T$: one has $\rho(\sigma)=1$, and the kernel
+of $\pi_T$ is generated by $(T,0)$, so that the configurations in $\bH$
+that are constant on the cosets of this kernel are the elements of $\bH_T$.
+The group $H_{G_T,\sigma_T}$ is finite by Lemma~\ref{lem:Hgroup}(b).
+
+(c) In $\Sigma$ one has $m\sigma=(em,0)$. Hence
+$S^{(em,0)}x=(S^{\sigma})^{m}x=p^{m}x$ for $x\in\bH$. If $x\in\bH_T$, then
+$x=S^{(emT,0)}x=p^{mT}x$.
+
+(d) Let $C_M$ be the subgroup of $\RR/\ZZ$ that consists of the classes of
+the numbers $k/M$, $k\in\ZZ$. It is cyclic of order $M$, and since $M$ is
+prime to $p$, multiplication by $p$ is an automorphism of $C_M$. Let $R$ be
+as in Lemma~\ref{lem:rho}(c). The coordinates of an element $x\in\bH[M]$
+lie in $C_M$, and
+\[
+  x_{\varrho+q\sigma}=p^{q}x_\varrho\qquad\text{for all } \varrho\in R
+  \text{ and } q\in\ZZ ,
+\]
+where for $q<0$ the symbol $p^{q}$ denotes the corresponding power of the
+inverse automorphism. Conversely, for every family
+$(\xi_\varrho)_{\varrho\in R}$ of elements of $C_M$ the family $x$ with
+$x_{\varrho+q\sigma}=p^{q}\xi_\varrho$ is well defined by
+Lemma~\ref{lem:rho}(c), and it is an element of $\bH[M]$. Thus
+$x\mapsto(x_\varrho)_{\varrho\in R}$ is an isomorphism from $\bH[M]$ onto
+$C_M^{R}$, and $R$ has $em$ elements. The last assertion holds because the
+shifts are homomorphisms of $\bH$.
+
+(e) Let $c=\pm p^{k}c'$. For $x\in\bH$ one has $cx=\pm S^{k\sigma}(c'x)$,
+and $S^{k\sigma}$ is bijective. Hence $cx=0$ if and only if $c'x=0$.
+\end{proof}
+
+% ======================================================================
+\section{Shift polynomials}\label{sec:shiftpol}
+
+\begin{definition}\label{def:shiftpol}
+A \emph{shift polynomial} on the strip is a map from $(\RR/\ZZ)^{\Sigma}$ to
+itself of the form
+\[
+  F=\sum_{g\in\Sigma}F_g\,S^{g}
+\]
+with integers $F_g$, only finitely many of which are different from $0$.
+The set of all $g$ with $F_g\ne0$ is the \emph{support} of $F$, and
+$\norm F_1=\sum_g\abs{F_g}$. The element
+\[
+  F(p)=\sum_{g\in\Sigma}F_g\,p^{\rho(g)}
+\]
+of $\ZZ/N\ZZ$ is called the \emph{value of $F$ at $p$}. For an element
+$A=\sum_aA_aX^{a}$ of $\cR_n$ the shift polynomial
+\[
+  A^{*}=\sum_{a\in\ZZ/n\ZZ}A_a\,S^{a^{*}}
+\]
+is called the \emph{lift} of $A$.
+\end{definition}
+
+The coefficients $F_g$ are determined by the map $F$: if $\xi\in\RR/\ZZ$
+and $x$ is the family with $x_g=\xi$ and with all other coordinates equal
+to $0$, then the coordinate of $Fx$ at the zero element of $\Sigma$ is
+$F_g\,\xi$. The shift polynomials form a commutative ring under addition
+and composition, namely the group ring of $\Sigma$; they commute with the
+shifts, and they map $\bH$ into itself. Since $\rho$ is a homomorphism,
+$F\mapsto F(p)$ is a homomorphism of rings. The lift of $A\in\cR_n$
+satisfies
+\begin{equation}\label{eq:liftvalue}
+  A^{*}(p)=A(p),\qquad\norm{A^{*}}_1=\norm A_1 ,
+\end{equation}
+because $\rho(a^{*})=a$, and the first coordinates of the elements of its
+support are the integers $\cres{ea}h$ with $a\in\supp A$. The map
+$A\mapsto A^{*}$ is additive; in general it is not multiplicative.
+
+\begin{lemma}\label{lem:shiftpol}
+Let $F$ be a shift polynomial.
+\begin{enumerate}
+\item[\textup{(a)}] $F\rho^{*}x(z)=\rho^{*}x\bigl(F(p)\,z\bigr)$ for all
+  $z\in\ZZ/N\ZZ$.
+\item[\textup{(b)}] If $Fx=0$ for all $x\in\bH$, then $F(p)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:Hstrip}(a) and Lemma~\ref{lem:cyclic}(b),
+$S^{g}\rho^{*}x(z)=\rho^{*}S^{\rho(g)}x(z)=\rho^{*}x(p^{\rho(g)}z)$ for
+all $g\in\Sigma$. The assertion follows because $\rho^{*}$ and
+$z\mapsto x(z)$ are homomorphisms.
+
+(b) By~(a), applied with $z=1$, the hypothesis implies that
+$\rho^{*}x(F(p))=0$. Since $\rho^{*}$ and $z\mapsto x(z)$ are injective
+(Lemma~\ref{lem:Hstrip}(a) and Lemma~\ref{lem:cyclic}(a)), it follows that
+$F(p)=0$.
+\end{proof}
+
+A shift polynomial is said to \emph{vanish on $\bH$} if it satisfies the
+hypothesis of~(b). An example is $S^{\sigma}-p$; see
+Lemma~\ref{lem:Hgroup}(a). Thus a shift polynomial is not determined by
+its restriction to $\bH$, whereas its value at $p$ is, by~(b).
+
+% ======================================================================
+\section{The group associated with a relation}\label{sec:groupU}
+
+From now on $d$ denotes an element of $\ZZ/N\ZZ$. Besides a relation for
+$d$, the construction of the group $\bU$ uses representations of images of
+$d$ as sums of two powers of $p$. They enter in the following form.
+
+\begin{definition}\label{def:DOtriple}
+A \emph{DO triple} for $d$ is a triple $(n',w,Q)$ consisting of a positive
+divisor $n'$ of $n$, an element $w$ of $\Sigma$ and an element
+$Q=X^{b}+X^{b'}$ of $\cR_n$, where $b,b'\in\ZZ/n\ZZ$, with the following
+two properties.
+\begin{enumerate}
+\item[\textup{(T1)}] The images of $d$ and of $p^{b}+p^{b'}$ in
+  $\ZZ/N_{n'}\ZZ$ are equal.
+\item[\textup{(T2)}] $\kappa(i+n')-\kappa(i)\in\ZZ w$ for all
+  $i\in\ZZ/n\ZZ$.
+\end{enumerate}
+\end{definition}
+
+Condition~(T1) says that the image of $d$ in $\ZZ/N_{n'}\ZZ$ is a DO
+exponent, and that the residues of $b$ and $b'$ modulo $n'$ give a
+representation of it as a sum of two powers of $p$. Condition~(T2)
+expresses that, in the chart, the translation by $n'$ on the cycle moves
+every point by a multiple of $w$. Two kinds of DO triples are used.
+
+\begin{lemma}\label{lem:DOtriples}
+DO triples for $d$ are obtained in the following two ways.
+\begin{enumerate}
+\item[\textup{(a)}] Let $\ell$ be a divisor of $m$, and let
+  $b,b'\in\ZZ/n\ZZ$ be elements such that the images of $d$ and of
+  $p^{b}+p^{b'}$ in $\ZZ/N_{n/\ell}\ZZ$ are equal. Then
+  \[
+    \bigl(n/\ell,\ (0,m/\ell),\ X^{b}+X^{b'}\bigr)
+  \]
+  is a DO triple for $d$.
+\item[\textup{(b)}] Suppose that $\alpha\equiv0\pmod m$, and let
+  $b,b'\in\ZZ/m\ZZ$ be elements such that the image of $d$ in
+  $\ZZ/N_m\ZZ$ is $p^{b}+p^{b'}$. For $v\in\ZZ/m\ZZ$ let $\hat v$ denote
+  the element $h\gamma v$ of $\ZZ/n\ZZ$. Then
+  \[
+    \bigl(m,\ (1,0),\ X^{\hat b}+X^{\hat b'}\bigr)
+  \]
+  is a DO triple for $d$, and the lift of $X^{\hat b}+X^{\hat b'}$ is
+  $S^{(0,\gamma b)}+S^{(0,\gamma b')}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Condition~(T1) holds by hypothesis. Let $i\in\ZZ/n\ZZ$. Since
+$\rho(0,m/\ell)=hm/\ell=n/\ell$, the element $\kappa(i)+(0,m/\ell)$ belongs
+to $\rho^{-1}(i+n/\ell)$, and it has the same first coordinate as
+$\kappa(i)$. Hence $\kappa(i+n/\ell)=\kappa(i)+(0,m/\ell)$, which
+gives~(T2).
+
+(b) The element $\hat v=h\gamma v$ of $\ZZ/n\ZZ$ is well defined, because
+$n=hm$. By Lemma~\ref{lem:chart}(c), $h\gamma\equiv1\pmod m$; hence the
+residue of $\hat v$ modulo $m$ is $v$, and~(T1) holds. By the same lemma,
+the second coordinate of $\kappa(i)$ is $\gamma i$, which does not change
+when $i$ is replaced by $i+m$. Thus
+$\kappa(i+m)-\kappa(i)\in\ZZ\,(1,0)$, which is~(T2). Finally,
+$\rho(0,\gamma v)=h\gamma v=\hat v$, and the first coordinate $0$ of
+$(0,\gamma v)$ is equal to $\cres{e\hat v}h$, because $h$ divides
+$\hat v$. Hence the centred lift of $\hat v$ is $(0,\gamma v)$.
+\end{proof}
+
+\begin{definition}\label{def:groupU}
+Let $(A,B)$ be a relation for $d$, and let $\mathcal T$ be a finite set of
+DO triples for $d$. The \emph{group associated with $(A,B)$ and
+$\mathcal T$} is the subgroup $\bU$ of $\bH\times\bH$ that is generated by
+the pairs
+\[
+  (A^{*}x,\ B^{*}x),\qquad x\in\bH,
+\]
+and by the pairs
+\[
+  (x,\ Q^{*}x),\qquad (n',w,Q)\in\mathcal T,\quad x\in\bH
+  \ \text{with}\ S^{w}x=x .
+\]
+For an integer $T\ge1$ let $\bU_T=\bU\cap(\bH_T\times\bH_T)$. The
+\emph{radius} of $(A,B)$ and $\mathcal T$ is the largest of the integers
+$\abs{\cres{eb}h}$, where $b$ runs through the exponents of $A$, of $B$
+and of the elements $Q$ with $(n',w,Q)\in\mathcal T$; if there is no such
+exponent, the radius is $0$.
+\end{definition}
+
+For the rest of this chapter a relation $(A,B)$ for $d$ and a finite set
+$\mathcal T$ of DO triples for $d$ are fixed; $\bU$ denotes the associated
+group, and $W$ its radius. For $\tau\in\mathcal T$ the components of
+$\tau$ are denoted by $n_\tau$, $w_\tau$ and $Q_\tau$. Each of the sets of
+pairs in Definition~\ref{def:groupU} is a subgroup of $\bH\times\bH$. Hence
+every element of $\bU$ has the form
+\begin{equation}\label{eq:Uelement}
+  (x,y)=\bigl(A^{*}x_0,\ B^{*}x_0\bigr)
+  +\sum_{\tau\in\mathcal T}\bigl(x_\tau,\ Q_\tau^{*}x_\tau\bigr),
+\end{equation}
+where $x_0\in\bH$ and, for every $\tau\in\mathcal T$, the element
+$x_\tau\in\bH$ satisfies $S^{w_\tau}x_\tau=x_\tau$. Since shift polynomials
+commute with the shifts,
+\begin{equation}\label{eq:Uinvariant}
+  (S^{g}x,\,S^{g}y)\in\bU\qquad\text{for all } (x,y)\in\bU
+  \text{ and all } g\in\Sigma .
+\end{equation}
+The group $\bU$ is closed in $\bH\times\bH$, because it is the sum of
+finitely many compact subgroups; this fact is not used in what follows.
+
+By the definition of the radius, every element in the support of $A^{*}$,
+of $B^{*}$ or of one of the shift polynomials $Q_\tau^{*}$ has a first
+coordinate of absolute value at most $W$. In the terms of
+Figure~\ref{fig:strip}, the points that enter the definition of $\bU$ lie
+in a window of width $2W$.
+
+% ======================================================================
+\section{Transfer}\label{sec:striptransfer}
+
+In this section the elements of $\bU$ are compared with the graph $U_d$ of
+$d$ (Section~\ref{sec:admconf}). The comparison is made by copying
+expansions along the chart. The following elementary estimate is used here
+and again in Chapter~\ref{ch:criterion}. Let $k_0\ge0$ be an integer, and
+let $(a_k)_{k\ge0}$ and $(a'_k)_{k\ge0}$ be sequences of integers between
+$0$ and $p-1$ such that $a_k=a'_k$ for $k<k_0$. Then
+\begin{equation}\label{eq:digitagree}
+  \abs[\Big]{\sum_{k\ge0}a_k\,p^{-k-1}-\sum_{k\ge0}a'_k\,p^{-k-1}}
+  \ \le\ (p-1)\sum_{k\ge k_0}p^{-k-1}=p^{-k_0} .
+\end{equation}
+
+\begin{lemma}\label{lem:copy}
+Let $x\in\bH$ and $g\in\Sigma$. Let $a=(a_i)_{i\in\ZZ/n\ZZ}$ be the family
+of integers with
+\[
+  a_i=D_{\kappa(i)+g}(x),
+\]
+and let $\tilde x=\Lambda(a)$ be its value.
+\begin{enumerate}
+\item[\textup{(a)}] Let $J\ge1$ be an integer, and let $i,b\in\ZZ/n\ZZ$ be
+  elements such that
+  \[
+    0\le r(i)+\cres{eb}h\qquad\text{and}\qquad
+    r(i)+\cres{eb}h+e\,(J-1)\le h-1 .
+  \]
+  Then $\norm[\big]{\tilde x_{i+b}-x_{\kappa(i)+g+b^{*}}}\le p^{-J}$.
+\item[\textup{(b)}] Let $n'$ be a positive divisor of $n$ and $w$ an
+  element of $\Sigma$ such that $S^{w}x=x$ and
+  $\kappa(i+n')-\kappa(i)\in\ZZ w$ for all $i\in\ZZ/n\ZZ$. Then
+  $S^{n'}\tilde x=\tilde x$.
+\end{enumerate}
+\end{lemma}
+
+Here $D_{g'}(x)$ is the digit of $x$ at $g'\in\Sigma$
+(Definition~\ref{def:digit}), and $\Lambda$ is the evaluation map for the
+group $\ZZ/n\ZZ$ and the element $1$ (Definition~\ref{def:value}). The
+integers $a_i$ lie between $0$ and $p-1$ by Lemma~\ref{lem:digits}(a), and
+$\tilde x$ is an element of $H_n$ by Lemma~\ref{lem:reading}(a). Thus
+$\tilde x$ is the configuration on the cycle with the representation $a$,
+which consists of the digits of $x$ along the translate of the chart by
+$g$.
+
+\begin{proof}
+(a) Let $g'=\kappa(i)+g+b^{*}$. By Lemma~\ref{lem:chart}(a),
+$\kappa(i+b+k)=\kappa(i)+b^{*}+k\sigma$ for $0\le k\le J-1$, and therefore
+\[
+  a_{i+b+k}=D_{g'+k\sigma}(x)\qquad\text{for } 0\le k\le J-1 .
+\]
+By Definition~\ref{def:value}, $\tilde x_{i+b}$ is the class of the real
+number $\sum_{k\ge0}a_{i+b+k}\,p^{-k-1}$, and by
+Lemma~\ref{lem:digits}(b),
+$\fp{x_{g'}}=\sum_{k\ge0}D_{g'+k\sigma}(x)\,p^{-k-1}$. The assertion
+follows from~\eqref{eq:digitagree} with $k_0=J$.
+
+(b) Let $i\in\ZZ/n\ZZ$. By hypothesis there is an integer $j$ with
+$\kappa(i+n')=\kappa(i)+jw$, and $x_{g'+jw}=x_{g'}$ for all $g'\in\Sigma$.
+Hence $a_{i+n'}=D_{\kappa(i)+g+jw}(x)=D_{\kappa(i)+g}(x)=a_i$. Thus
+$S^{n'}a=a$, and $S^{n'}\tilde x=\Lambda(S^{n'}a)=\tilde x$ by
+Lemma~\ref{lem:reading}(b).
+\end{proof}
+
+\begin{proposition}[Transfer]\label{prop:striptransfer}
+Let $J\ge1$ be an integer, and let
+\[
+  I_J=\bigl\{i\in\ZZ/n\ZZ:\ W\le r(i)\le h-1-W-e\,(J-1)\bigr\} .
+\]
+\begin{enumerate}
+\item[\textup{(a)}] For every $(x,y)\in\bU$ and every $g\in\Sigma$ there is
+  an element $z\in\ZZ/N\ZZ$ such that
+  \begin{align*}
+    \norm[\big]{x(z)_i-x_{\kappa(i)+g}}
+      &\le\bigl(\norm A_1+\abs{\mathcal T}\bigr)\,p^{-J},\\
+    \norm[\big]{x(dz)_i-y_{\kappa(i)+g}}
+      &\le\bigl(\norm B_1+2\abs{\mathcal T}\bigr)\,p^{-J}
+  \end{align*}
+  for all $i\in I_J$.
+\item[\textup{(b)}] The set $I_J$ has $m\cdot\max\{0,\,h-2W-e\,(J-1)\}$
+  elements.
+\end{enumerate}
+\end{proposition}
+
+In the terms of Figure~\ref{fig:strip}, the complement of $I_J$ is the
+hatched region.
+
+\begin{proof}
+(b) follows from Lemma~\ref{lem:chart}(b).
+
+(a) Let $(x,y)\in\bU$ be written as in~\eqref{eq:Uelement}, and let
+$g\in\Sigma$. For $i\in I_J$ and every $b\in\ZZ/n\ZZ$ with
+$\abs{\cres{eb}h}\le W$ the hypothesis of Lemma~\ref{lem:copy}(a) is
+satisfied. This applies to $b=0$, whose centred lift is the zero element
+of $\Sigma$, and, by the definition of the radius $W$, to all exponents
+$b$ of $A$, of $B$ and of the elements $Q_\tau$, $\tau\in\mathcal T$.
+
+\emph{The pair $(A^{*}x_0,B^{*}x_0)$.} Let $\tilde x_0\in H_n$ be the
+configuration that is obtained from $x_0$ and $g$ as in
+Lemma~\ref{lem:copy}. By Lemma~\ref{lem:cyclic}(a) there is an element
+$z_0\in\ZZ/N\ZZ$ with $\tilde x_0=x(z_0)$. Let $z'=A(p)\,z_0$. Since
+$(A,B)$ is a relation for $d$, one has $dz'=B(p)\,z_0$, and
+by~\eqref{eq:AS},
+\[
+  x(z')=A(S)\,\tilde x_0,\qquad x(dz')=B(S)\,\tilde x_0 .
+\]
+For $i\in I_J$, Lemma~\ref{lem:copy}(a) gives
+\[
+  \norm[\big]{x(z')_i-(A^{*}x_0)_{\kappa(i)+g}}
+  =\norm[\Big]{\sum_{b}A_b\bigl((\tilde x_0)_{i+b}
+  -(x_0)_{\kappa(i)+g+b^{*}}\bigr)}\le\norm A_1\,p^{-J},
+\]
+and in the same way
+$\norm{x(dz')_i-(B^{*}x_0)_{\kappa(i)+g}}\le\norm B_1\,p^{-J}$.
+
+\emph{The pairs $(x_\tau,Q_\tau^{*}x_\tau)$.} Let $\tau\in\mathcal T$, let
+$Q_\tau=X^{b}+X^{b'}$, and let $\tilde x_\tau\in H_n$ be obtained from
+$x_\tau$ and $g$ as in Lemma~\ref{lem:copy}. By~(T2) and
+Lemma~\ref{lem:copy}(b), $S^{n_\tau}\tilde x_\tau=\tilde x_\tau$. Let
+$\pi\colon\ZZ/n\ZZ\to\ZZ/n_\tau\ZZ$ be the reduction modulo $n_\tau$. By
+Lemma~\ref{lem:pullback}(b) there is a configuration $x'\in H_{n_\tau}$
+with $\tilde x_\tau=\pi^{*}x'$. Let $d'$ be the image of $d$ in
+$\ZZ/N_{n_\tau}\ZZ$. By~(T1), $d'=p^{\pi(b)}+p^{\pi(b')}$, so that the pair
+$(x',\,S^{\pi(b)}x'+S^{\pi(b')}x')$ belongs to the graph of $d'$ by
+Proposition~\ref{prop:graph}(b). By Proposition~\ref{prop:graph}(d) and
+Lemma~\ref{lem:pullback}(a) it follows that
+\[
+  \bigl(\tilde x_\tau,\ S^{b}\tilde x_\tau+S^{b'}\tilde x_\tau\bigr)
+  =\bigl(\pi^{*}x',\ \pi^{*}(S^{\pi(b)}x'+S^{\pi(b')}x')\bigr)\in U_d .
+\]
+Thus there is an element $z_\tau\in\ZZ/N\ZZ$ with
+$x(z_\tau)=\tilde x_\tau$ and
+$x(dz_\tau)=S^{b}\tilde x_\tau+S^{b'}\tilde x_\tau$. For $i\in I_J$,
+Lemma~\ref{lem:copy}(a), applied with the elements $0$, $b$ and $b'$ of
+$\ZZ/n\ZZ$, gives
+\[
+  \norm[\big]{x(z_\tau)_i-(x_\tau)_{\kappa(i)+g}}\le p^{-J},\qquad
+  \norm[\big]{x(dz_\tau)_i-(Q_\tau^{*}x_\tau)_{\kappa(i)+g}}\le2\,p^{-J} .
+\]
+
+\emph{Conclusion.} Let $z=z'+\sum_{\tau\in\mathcal T}z_\tau$. Since
+$z\mapsto x(z)$ is a homomorphism, the two inequalities of~(a) follow
+from~\eqref{eq:Uelement} and the estimates just proved.
+\end{proof}
+
+For $T\ge1$ let
+\[
+  \overline{\bU}_T=\bigl\{(\bar x,\bar y)\in
+  H_{G_T,\sigma_T}\times H_{G_T,\sigma_T}:\
+  (\pi_T^{*}\bar x,\pi_T^{*}\bar y)\in\bU\bigr\} .
+\]
+By Lemma~\ref{lem:Hstrip}(b), the map
+$(\bar x,\bar y)\mapsto(\pi_T^{*}\bar x,\pi_T^{*}\bar y)$ is an isomorphism
+from $\overline{\bU}_T$ onto $\bU_T$.
+
+\begin{corollary}\label{cor:stripdefect}
+Suppose that $d$ satisfies~\eqref{eq:upper}. Let $T\ge1$ and $J\ge1$ be
+integers. Then the subset $\overline{\bU}_T$ of
+$(\RR/\ZZ)^{G_T}\times(\RR/\ZZ)^{G_T}$ satisfies the height inequality
+with defect
+\[
+  \min\Bigl\{1,\ \frac{2W+e\,(J-1)}{h}\Bigr\}
+  +\bigl(\norm A_1+\norm B_1+3\abs{\mathcal T}\bigr)\,p^{-J} .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $(\bar x,\bar y)\in\overline{\bU}_T$, let $x=\pi_T^{*}\bar x$ and
+$y=\pi_T^{*}\bar y$, and let $0<\delta<\frac12$. Let $\beta_0$ be the
+proportion of the elements of $\ZZ/n\ZZ$ that do not belong to $I_J$, and
+let
+\[
+  \beta_1=\bigl(\norm A_1+\abs{\mathcal T}\bigr)\,p^{-J},\qquad
+  \beta_2=\bigl(\norm B_1+2\abs{\mathcal T}\bigr)\,p^{-J} .
+\]
+By Proposition~\ref{prop:striptransfer}(b), $\beta_0$ is the first term of
+the defect stated in the corollary, so that this defect is
+$\beta_0+\beta_1+\beta_2$.
+
+Let $g\in\Sigma$, and let $z\in\ZZ/N\ZZ$ be as in
+Proposition~\ref{prop:striptransfer}(a). For $i\in I_J$,
+Lemma~\ref{lem:smoothed}(c) gives
+\[
+  \lfp{x(dz)_i}-\ufp{x(z)_i}\ \ge\
+  \lfp{y_{\kappa(i)+g}}-\ufp{x_{\kappa(i)+g}}-\frac{\beta_1+\beta_2}{\delta} .
+\]
+For $i\notin I_J$ the left side is at least $-1$ and the difference of the
+first two terms on the right is at most $1$, by
+Lemma~\ref{lem:smoothed}(a). Since $d$ satisfies~\eqref{eq:upper}, the
+graph $U_d$ satisfies the height inequality with defect $0$
+(Proposition~\ref{prop:graph}(c)). Hence
+\[
+  \frac12\ \ge\ \hgt^{-}_{\delta}\bigl(x(dz)\bigr)
+  -\hgt^{+}_{\delta}\bigl(x(z)\bigr)
+  \ \ge\ \frac1n\sum_{i\in\ZZ/n\ZZ}\Bigl(\lfp{y_{\kappa(i)+g}}
+  -\ufp{x_{\kappa(i)+g}}\Bigr)-\frac{\beta_1+\beta_2}{\delta}-2\beta_0 .
+\]
+This holds for every $g\in\Sigma$. Now let $g$ run through the $Tm$
+elements of the set $\{0,\dots,T-1\}\times\ZZ/m\ZZ$. For fixed $i$ the
+elements $\pi_T(\kappa(i)+g)$ then run through $G_T$, each element
+occurring once, and $y_{\kappa(i)+g}=\bar y_{\pi_T(\kappa(i)+g)}$. Hence
+the mean value of $\lfp{y_{\kappa(i)+g}}$ over these $g$ is
+$\hgt^{-}_{\delta}(\bar y)$, and likewise the mean value of
+$\ufp{x_{\kappa(i)+g}}$ is $\hgt^{+}_{\delta}(\bar x)$. Taking the mean
+value of the last inequality over these $g$, one obtains
+\[
+  \hgt^{-}_{\delta}(\bar y)-\hgt^{+}_{\delta}(\bar x)
+  \ \le\ \frac12+\frac{\beta_1+\beta_2}{\delta}+2\beta_0
+  \ \le\ \frac12+\frac{\beta_0+\beta_1+\beta_2}{\delta},
+\]
+because $2\le1/\delta$.
+\end{proof}
+
+% ======================================================================
+\section{Counting}\label{sec:counting}
+
+The aim of this section is the inequality $\abs{\bU_T}\ge\abs{\bH_T}$
+(Proposition~\ref{prop:count}(c)). It is deduced from the existence of
+shift polynomials $\Phi$ and $\Psi$ such that $(\Phi x,\Psi x)\in\bU$ for
+all $x\in\bH$ and such that $\Phi'\Phi x=cx$ for all $x\in\bH$, with a
+suitable shift polynomial $\Phi'$ and a nonzero integer $c$. The integer
+$c$ is a determinant, and it is computed by means of the following
+homomorphisms.
+
+\begin{definition}\label{def:pairs}
+Let $\Omega$ be the set of all pairs $(\vartheta,\zeta)$ of complex numbers
+such that
+\[
+  \zeta^{m}=1\qquad\text{and}\qquad\vartheta^{e}\zeta^{\gamma}=p .
+\]
+The elements $(\vartheta,\zeta)$ of $\Omega$ for which $\zeta$ is a
+primitive $m$-th root of unity are called the \emph{primitive pairs}. For
+$(\vartheta,\zeta)\in\Omega$ and a shift polynomial $F=\sum_gF_gS^{g}$ let
+\[
+  \chi_{\vartheta,\zeta}(F)=\sum_{(u,v)\in\Sigma}F_{(u,v)}\,
+  \vartheta^{u}\zeta^{v} .
+\]
+A shift polynomial $F$ is said to \emph{vanish at} the pair
+$(\vartheta,\zeta)$ if $\chi_{\vartheta,\zeta}(F)=0$.
+\end{definition}
+
+The set $\Omega$ has $em$ elements, and $\abs\vartheta=p^{1/e}$ for all of
+them. The map $\chi_{\vartheta,\zeta}$ is a homomorphism from the ring of
+shift polynomials to $\mathbb C$, and $\chi_{\vartheta,\zeta}(S^{\sigma})=p$.
+
+Let $\Sigma^{+}$ be the set of all elements of $\Sigma$ whose first
+coordinate is nonnegative. The shift polynomials with support in
+$\Sigma^{+}$ form a ring. Let $R$ be as in Lemma~\ref{lem:rho}(c). By that
+lemma, for $\varrho\in R$ and $g\in\Sigma^{+}$ there are a unique element
+$\varrho'\in R$ and a unique integer $q\ge0$ with
+\begin{equation}\label{eq:reduce}
+  \varrho+g=\varrho'+q\sigma .
+\end{equation}
+
+\begin{definition}\label{def:regular}
+Let $V$ be the free $\ZZ$-module with the basis
+$(\mathsf b_\varrho)_{\varrho\in R}$. For $g\in\Sigma^{+}$ let $\mathsf s_g$
+be the endomorphism of $V$ with
+\[
+  \mathsf s_g\,\mathsf b_\varrho=p^{q}\,\mathsf b_{\varrho'}
+  \qquad\text{for all } \varrho\in R,
+\]
+where $\varrho'$ and $q$ are given by~\eqref{eq:reduce}. For a shift
+polynomial $E=\sum_gE_g\,S^{g}$ with support in $\Sigma^{+}$ the
+endomorphism
+\[
+  \mathsf E=\sum_gE_g\,\mathsf s_g
+\]
+of $V$ is said to be \emph{associated with} $E$.
+\end{definition}
+
+\begin{lemma}\label{lem:regular}
+The endomorphisms of Definition~\ref{def:regular} have the following
+properties.
+\begin{enumerate}
+\item[\textup{(a)}] The map $E\mapsto\mathsf E$ is a homomorphism from the
+  ring of the shift polynomials with support in $\Sigma^{+}$ to the ring
+  of endomorphisms of $V$.
+\item[\textup{(b)}] Let $E$ be a shift polynomial with support in
+  $\Sigma^{+}$ such that $\mathsf E=0$. Then $Ex=0$ for all $x\in\bH$, and
+  $E(p)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $g$ and $g'$ be elements of $\Sigma^{+}$, and let $\varrho\in R$.
+If $\varrho+g=\varrho'+q\sigma$ and $\varrho'+g'=\varrho''+q'\sigma$ with
+$\varrho',\varrho''\in R$, then $\varrho+g+g'=\varrho''+(q+q')\sigma$;
+hence $\mathsf s_{g'}\mathsf s_g=\mathsf s_{g+g'}$. Moreover $\mathsf s_g$
+is the identity if $g$ is the zero element of $\Sigma$. Since the map
+$E\mapsto\mathsf E$ is additive, the assertion follows.
+
+(b) For $g\in\Sigma^{+}$ let $g=\varrho_g+q_g\sigma$ with $\varrho_g\in R$
+and $q_g\ge0$. The zero element of $\Sigma$ belongs to $R$; let
+$\mathsf b_0$ be the corresponding element of the basis. Then
+$\mathsf s_g\,\mathsf b_0=p^{q_g}\,\mathsf b_{\varrho_g}$, and therefore
+\[
+  \mathsf E\,\mathsf b_0=\sum_{\varrho\in R}E'_\varrho\,\mathsf b_\varrho,
+  \qquad\text{where }\ E'_\varrho
+  =\sum_{g:\ \varrho_g=\varrho}E_g\,p^{q_g} .
+\]
+On the other hand,
+$S^{g}x=S^{\varrho_g}(S^{\sigma})^{q_g}x=p^{q_g}S^{\varrho_g}x$ for
+$x\in\bH$, so that
+\[
+  Ex=\sum_{\varrho\in R}E'_\varrho\,S^{\varrho}x
+  \qquad\text{for all } x\in\bH .
+\]
+If $\mathsf E=0$, then all the integers $E'_\varrho$ vanish, so that $Ex=0$
+for all $x\in\bH$, and $E(p)=0$ by Lemma~\ref{lem:shiftpol}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:eigenvectors}
+For $(\vartheta,\zeta)\in\Omega$ let
+\[
+  v_{\vartheta,\zeta}=\sum_{\varrho\in R}
+  \chi_{\vartheta,\zeta}(S^{\varrho})^{-1}\,\mathsf b_\varrho
+  \ \in\ V\otimes\mathbb C .
+\]
+These $em$ vectors form a basis of $V\otimes\mathbb C$. For every shift
+polynomial $E$ with support in $\Sigma^{+}$,
+\[
+  \mathsf E\,v_{\vartheta,\zeta}
+  =\chi_{\vartheta,\zeta}(E)\,v_{\vartheta,\zeta}
+  \quad\text{for all } (\vartheta,\zeta)\in\Omega,
+  \qquad\text{and}\qquad
+  \det\mathsf E=\prod_{(\vartheta,\zeta)\in\Omega}\chi_{\vartheta,\zeta}(E) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $(\vartheta,\zeta)\in\Omega$, and write $\chi=\chi_{\vartheta,\zeta}$
+and $v_\chi=v_{\vartheta,\zeta}$. For $g\in\Sigma^{+}$ and $\varrho\in R$,
+the relation~\eqref{eq:reduce} gives
+$\chi(S^{\varrho})\,\chi(S^{g})=\chi(S^{\varrho'})\,p^{q}$, and the map
+$\varrho\mapsto\varrho'$ is a bijection of $R$, because $R$ is a set of
+representatives of the cosets of the subgroup $\ZZ\sigma$ of $\Sigma$ and
+the translation by $g$ permutes these cosets. Therefore
+\[
+  \mathsf s_g\,v_\chi
+  =\sum_{\varrho\in R}\chi(S^{\varrho})^{-1}p^{q}\,\mathsf b_{\varrho'}
+  =\chi(S^{g})\sum_{\varrho\in R}\chi(S^{\varrho'})^{-1}\,
+  \mathsf b_{\varrho'}
+  =\chi(S^{g})\,v_\chi .
+\]
+Thus $v_\chi$ is an eigenvector of $\mathsf E$ with the eigenvalue
+$\chi(E)$. In particular it is an eigenvector of $\mathsf s_{(1,0)}$ and of
+$\mathsf s_{(0,1)}$ with the eigenvalues $\vartheta$ and $\zeta$. Since the
+$em$ pairs $(\vartheta,\zeta)\in\Omega$ are distinct, the vectors $v_\chi$
+are linearly independent. As $V$ has rank $em$, they form a basis of
+$V\otimes\mathbb C$, and the formula for the determinant follows.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+Let $F$ be a shift polynomial with support in $\Sigma^{+}$, and let
+\[
+  c=\prod_{(\vartheta,\zeta)\in\Omega}\chi_{\vartheta,\zeta}(F) .
+\]
+Then $c$ is an integer, and there is a shift polynomial $F'$ such that
+\[
+  F'Fx=c\,x\quad\text{for all } x\in\bH,\qquad\text{and}\qquad
+  F'(p)\,F(p)=c\quad\text{in }\ZZ/N\ZZ .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:eigenvectors}, $c=\det\mathsf F$, which is an integer.
+Let $Y^{em}+c_{em-1}Y^{em-1}+\dots+c_1Y+c_0$ be the characteristic
+polynomial of $\mathsf F$. Its coefficients are integers, and
+$c_0=(-1)^{em}c$. Let
+\[
+  F'=(-1)^{em+1}\bigl(F^{em-1}+c_{em-1}F^{em-2}+\dots+c_1\bigr) .
+\]
+This is a shift polynomial with support in $\Sigma^{+}$. By the theorem of
+Cayley and Hamilton and by Lemma~\ref{lem:regular}(a), the endomorphism
+that is associated with the shift polynomial $E=F'F-c$ is $0$. By
+Lemma~\ref{lem:regular}(b), $Ex=0$ for all $x\in\bH$, that is, $F'Fx=cx$
+for all $x\in\bH$, and $E(p)=0$, that is, $F'(p)\,F(p)=c$.
+\end{proof}
+
+The next two lemmas concern the primitive pairs. The first one is a
+simple consequence of the description of all linear relations among the
+$m$-th roots of unity that is due to R\'edei~\cite{Red50},
+de~Bruijn~\cite{dB53} and Schoenberg~\cite{Sch64};
+see~\cite[Theorem~2.2]{LL00}. It also follows from a theorem of
+Mann~\cite{Man65}: in a linear relation with rational coefficients among
+$k$ roots of unity, no proper subsum of which vanishes, the quotients of
+these roots of unity have squarefree orders all of whose prime factors are
+at most $k$. A direct proof is given for the convenience
+of the reader. The second lemma is a case of Eisenstein's
+criterion~\cite[Chapter~IV, \S3]{Lan02}: if $\zeta$ is a primitive $m$-th
+root of unity and $p$ does not divide $m$, then the localization of the
+ring $\ZZ[\zeta]$ at a prime ideal that contains $p$ is a discrete
+valuation ring in which $p$ is a prime element, and the criterion, applied
+to this ring, shows that the polynomial $X^{e}-p\,\zeta^{-\gamma}$ is
+irreducible over $\QQ(\zeta)$. The proof that is given below is in terms of
+valuations.
+
+\begin{lemma}\label{lem:sparsesum}
+Let $m\ge2$ be an integer, let $\zeta$ be a primitive $m$-th root of unity,
+and let $f_s$, $s\in\ZZ/m\ZZ$, be rational numbers. Suppose that the number
+of elements $s$ with $f_s\ne0$ is positive and less than $\Pmin(m)$. Then
+\[
+  \sum_{s\in\ZZ/m\ZZ}f_s\,\zeta^{s}\ne0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak s$ be the set of all $s$ with $f_s\ne0$, and fix
+$s_0\in\mathfrak s$. For a prime $\ell$ dividing $m$ let $m_\ell$ be the
+highest power of $\ell$ that divides $m$, let
+$\operatorname{pr}_\ell\colon\ZZ/m\ZZ\to\ZZ/m_\ell\ZZ$ be the reduction
+modulo $m_\ell$, and let $P_\ell$ be the subgroup of order $\ell$ of
+$\ZZ/m\ZZ$, which is generated by the class of $m/\ell$. The order of the
+kernel of $\operatorname{pr}_\ell$ is prime to $\ell$; hence
+$\operatorname{pr}_\ell$ is injective on $P_\ell$. Moreover
+$\operatorname{pr}_\ell(P_{\ell'})=0$ for every prime $\ell'\ne\ell$
+dividing $m$, because $m_\ell$ divides $m/\ell'$.
+
+The $\ell$ elements $\operatorname{pr}_\ell(s_0-b)$, $b\in P_\ell$, are
+distinct, and the set $\operatorname{pr}_\ell(\mathfrak s)$ has fewer than
+$\Pmin(m)\le\ell$ elements. Hence there is an element $b_\ell\in P_\ell$
+with
+\begin{equation}\label{eq:avoid}
+  \operatorname{pr}_\ell(s_0-b_\ell)\notin
+  \operatorname{pr}_\ell(\mathfrak s) .
+\end{equation}
+For $s\in\ZZ/m\ZZ$ let $\tilde s\in\{0,\dots,m-1\}$ be the integer that
+represents $s$. Let $f=\sum_{s}f_sY^{\tilde s}\in\QQ[Y]$, and consider the
+polynomial
+\[
+  f_1=f\cdot\prod_{\ell}\bigl(1-Y^{\tilde b_\ell}\bigr)
+  =\sum_{\mathcal L}(-1)^{\abs{\mathcal L}}\sum_{s}f_s\,
+  Y^{\tilde s+\sum_{\ell\in\mathcal L}\tilde b_\ell},
+\]
+where the product extends over the primes $\ell$ dividing $m$ and the first
+sum over the sets $\mathcal L$ of such primes. Let $f_2$ be the remainder
+of $f_1$ on division by $Y^{m}-1$. The coefficient of $Y^{\tilde s_0}$ in
+$f_2$ is the sum of the numbers $(-1)^{\abs{\mathcal L}}f_s$ over all pairs
+$(\mathcal L,s)$ with $s+\sum_{\ell\in\mathcal L}b_\ell=s_0$. If
+$\mathcal L$ is not empty and $\ell\in\mathcal L$, then
+$\operatorname{pr}_\ell(s)=\operatorname{pr}_\ell(s_0-b_\ell)$ for such a
+pair, so that $s\notin\mathfrak s$ by~\eqref{eq:avoid} and $f_s=0$. Hence
+the coefficient is $f_{s_0}\ne0$, and $f_2\ne0$.
+
+Suppose that $f(\zeta)=0$. Since $f$ has rational coefficients, $f$ then
+vanishes at all primitive $m$-th roots of unity, which are the conjugates
+of $\zeta$ over $\QQ$. Let $\xi$ be an $m$-th root of unity of order
+$m'<m$, and let $\ell$ be a prime dividing $m/m'$. Then $\xi^{m/\ell}=1$,
+hence $\xi^{\tilde b_\ell}=1$, because $b_\ell$ is a multiple of the class
+of $m/\ell$; thus $f_1(\xi)=0$. It follows that $f_1$ vanishes at all
+$m$-th roots of unity, and so does $f_2$. This is impossible for a nonzero
+polynomial of degree less than $m$. Hence
+$\sum_sf_s\,\zeta^{s}=f(\zeta)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:kummer}
+Suppose that $p$ does not divide $m$, and let $(\vartheta,\zeta)$ be a
+primitive pair. Then the numbers $1,\vartheta,\dots,\vartheta^{e-1}$ are
+linearly independent over the field $\QQ(\zeta)$.
+\end{lemma}
+
+\begin{proof}
+Let $K=\QQ(\zeta)$ and $L=K(\vartheta)$. Let $\mathfrak P$ be a prime ideal
+of the ring of integers of $L$ that contains $p$, and let $\mathfrak p$ be
+the prime ideal of the ring of integers of $K$ that lies below
+$\mathfrak P$. Let $v$ and $v_0$ be the normalized valuations of $L$ and of
+$K$ that belong to $\mathfrak P$ and to $\mathfrak p$, so that
+$v(L^{\times})=v_0(K^{\times})=\ZZ$. Then $v(c)=\epsilon\,v_0(c)$ for all
+$c\in K^{\times}$, where $\epsilon\ge1$ is the ramification index of
+$\mathfrak P$ over $\mathfrak p$. Since $p$ does not divide $m$, the prime
+$p$ is unramified in the cyclotomic field $K$
+(see~\cite[Chapter~2]{Was97}), that is, $v_0(p)=1$. As $\zeta$ is a unit,
+the relation $\vartheta^{e}=p\,\zeta^{-\gamma}$ gives
+\[
+  e\,v(\vartheta)=v(p)=\epsilon .
+\]
+Now let $c_0,\dots,c_{e-1}$ be elements of $K$, not all zero. For
+$c_i\ne0$ one has $v(c_i\vartheta^{i})=\epsilon\,v_0(c_i)+i\,\epsilon/e$.
+These numbers are distinct for distinct indices: for $i\ne i'$ the
+difference of the corresponding numbers is congruent to
+$(i-i')\,\epsilon/e$ modulo $\epsilon\ZZ$, and $0<\abs{i-i'}<e$. Hence the
+valuation of $\sum_ic_i\vartheta^{i}$ is the least of these numbers, and
+the sum is different from $0$.
+\end{proof}
+
+\begin{proposition}\label{prop:primitive}
+Let $A\in\cR_n$ be an element with $A(p)\ne0$. Suppose that $p$ does not
+divide $m$, and that $m=1$ or the number of terms of $A$ is less than
+$\Pmin(m)$. Then the lift $A^{*}$ does not vanish at any primitive pair.
+\end{proposition}
+
+\begin{proof}
+Let $(\vartheta,\zeta)$ be a primitive pair. For $a\in\supp A$ let
+$a^{*}=(\cres{ea}h,t_a)$ with $t_a\in\ZZ/m\ZZ$, and let
+\[
+  \cres{ea}h=e\,q_a+i_a\qquad\text{with integers } q_a \text{ and }
+  0\le i_a\le e-1 .
+\]
+Since $\vartheta^{e}=p\,\zeta^{-\gamma}$,
+\[
+  \chi_{\vartheta,\zeta}(S^{a^{*}})
+  =\vartheta^{\,eq_a+i_a}\zeta^{\,t_a}
+  =p^{q_a}\,\vartheta^{\,i_a}\,\zeta^{\,t_a-\gamma q_a} .
+\]
+For $0\le i\le e-1$ and $s\in\ZZ/m\ZZ$ let $f_{i,s}$ be the sum of the
+rational numbers $A_a\,p^{q_a}$ over all $a\in\supp A$ with $i_a=i$ and
+$t_a-\gamma q_a=s$. Then
+\[
+  \chi_{\vartheta,\zeta}(A^{*})
+  =\sum_{i=0}^{e-1}\vartheta^{\,i}\sum_{s\in\ZZ/m\ZZ}f_{i,s}\,\zeta^{s} .
+\]
+Suppose that $\chi_{\vartheta,\zeta}(A^{*})=0$. By
+Lemma~\ref{lem:kummer}, $\sum_sf_{i,s}\,\zeta^{s}=0$ for every $i$. For
+fixed $i$, the number of elements $s$ with $f_{i,s}\ne0$ is at most the
+number of terms of $A$. If $m\ge2$, this number is less than $\Pmin(m)$,
+and Lemma~\ref{lem:sparsesum} shows that $f_{i,s}=0$ for all $s$. If
+$m=1$, the group $\ZZ/m\ZZ$ has only one element, and the same conclusion
+holds. Thus all the numbers $f_{i,s}$ vanish.
+
+On the other hand, $a=\rho(a^{*})=\alpha\,(eq_a+i_a)+h\,t_a$ in
+$\ZZ/n\ZZ$, and $\alpha e=1-h\gamma$. Hence
+\[
+  p^{a}=p^{q_a}\cdot p^{\,\alpha i_a+h(t_a-\gamma q_a)}
+  \qquad\text{in }\ZZ/N\ZZ ,
+\]
+where $p^{q_a}$ denotes the corresponding power of the unit $p$ of
+$\ZZ/N\ZZ$. It follows that
+\[
+  A(p)=\sum_{a}A_a\,p^{a}
+  =\sum_{i=0}^{e-1}\ \sum_{s\in\ZZ/m\ZZ}\bar f_{i,s}\,p^{\,\alpha i+hs},
+\]
+where $\bar f_{i,s}$ is the image of $f_{i,s}$ under the homomorphism of
+rings from $\ZZ[1/p]$ to $\ZZ/N\ZZ$. Thus $A(p)=0$, contrary to the
+hypothesis.
+\end{proof}
+
+The main result of this section is the following proposition. In it the
+shift polynomial $A^{*}$ is modified in two ways. It is multiplied by a
+shift, so that Lemma~\ref{lem:norm} becomes applicable; and a multiple of
+the shift polynomials
+\[
+  \Theta_\ell=\sum_{j=0}^{\ell-1}S^{(0,\,jm/\ell)},
+  \qquad\ell \text{ a prime dividing } m,
+\]
+is added. These vanish at the primitive pairs, and at the other pairs of
+$\Omega$ their contribution dominates that of $A^{*}$, about which nothing
+is known there.
+
+\begin{proposition}[Counting]\label{prop:count}
+Suppose that for every prime $\ell$ dividing $m$ an element $Q_\ell$ of
+$\cR_n$ is given such that the DO triple $(n/\ell,(0,m/\ell),Q_\ell)$
+belongs to $\mathcal T$, and that $A^{*}$ does not vanish at any primitive
+pair. Let $\mu=1+\norm A_1$, and let
+\begin{equation}\label{eq:PhiPsi}
+  \Phi=S^{(W,0)}A^{*}+\mu\,S^{(2W,0)}\sum_{\ell}\Theta_\ell,\qquad
+  \Psi=S^{(W,0)}B^{*}+\mu\,S^{(2W,0)}\sum_{\ell}Q_\ell^{*}\,\Theta_\ell,
+\end{equation}
+where the sums extend over the primes $\ell$ dividing $m$. Let
+\[
+  c=\prod_{(\vartheta,\zeta)\in\Omega}\chi_{\vartheta,\zeta}(\Phi) .
+\]
+\begin{enumerate}
+\item[\textup{(a)}] $(\Phi x,\Psi x)\in\bU$ for all $x\in\bH$, and
+  $\Psi(p)=d\,\Phi(p)$ in $\ZZ/N\ZZ$.
+\item[\textup{(b)}] The number $c$ is a nonzero integer,
+  \[
+    \abs c\ \le\ \bigl(p^{2W/e}\,(1+\norm A_1)\,(1+m)\bigr)^{em},
+  \]
+  and there is a shift polynomial $\Phi'$ such that $\Phi'\Phi x=cx$ for
+  all $x\in\bH$ and $\Phi'(p)\,\Phi(p)=c$ in $\ZZ/N\ZZ$.
+\item[\textup{(c)}] $\abs{\bU_T}\ge\abs{\bH_T}$ for every integer
+  $T\ge1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $x\in\bH$. The pair $(S^{(W,0)}A^{*}x,\,S^{(W,0)}B^{*}x)$ is equal
+to $(A^{*}x',B^{*}x')$ with $x'=S^{(W,0)}x$, and it belongs to $\bU$. Let
+$\ell$ be a prime dividing $m$, and let
+$x_\ell=\mu\,S^{(2W,0)}\Theta_\ell\,x$. Since $(0,m)$ is the zero element
+of $\Sigma$, one has $S^{(0,m/\ell)}\Theta_\ell=\Theta_\ell$, hence
+$S^{(0,m/\ell)}x_\ell=x_\ell$, and $(x_\ell,Q_\ell^{*}x_\ell)\in\bU$ by
+Definition~\ref{def:groupU}. Adding these pairs, one obtains
+$(\Phi x,\Psi x)\in\bU$.
+
+As $\rho(0,jm/\ell)=jn/\ell$, the value of $\Theta_\ell$ at $p$ is
+$\sum_{j=0}^{\ell-1}p^{\,jn/\ell}$, which is the class of the integer
+$N/N_{n/\ell}$. By~(T1), the element $d-Q_\ell(p)$ of $\ZZ/N\ZZ$ is the
+class of a multiple of $N_{n/\ell}$, so that
+$(d-Q_\ell(p))\,\Theta_\ell(p)=0$. Moreover $B(p)=d\,A(p)$. Since
+$F\mapsto F(p)$ is a homomorphism of rings, it follows
+from~\eqref{eq:liftvalue} that $\Psi(p)=d\,\Phi(p)$.
+
+(b) The first coordinates of the elements of the support of
+$S^{(W,0)}A^{*}$ are the integers $W+\cres{ea}h$ with $a\in\supp A$; they
+lie between $0$ and $2W$. The first coordinates of the elements of the
+support of the second summand of $\Phi$ are equal to $2W$. Hence
+Lemma~\ref{lem:norm} applies to $\Phi$. It shows that $c$ is an integer
+and that there is a shift polynomial $\Phi'$ with the required properties.
+Let $(\vartheta,\zeta)\in\Omega$ and $\chi=\chi_{\vartheta,\zeta}$. Since
+$\abs\vartheta=p^{1/e}\ge1$,
+\begin{equation}\label{eq:firstsummand}
+  \abs[\big]{\chi\bigl(S^{(W,0)}A^{*}\bigr)}
+  \le\sum_{a}\abs{A_a}\,p^{(W+\cres{ea}h)/e}\le\norm A_1\,p^{2W/e} .
+\end{equation}
+Let $m'$ be the order of $\zeta$. For a prime $\ell$ dividing $m$ the
+number $\zeta^{m/\ell}$ is an $\ell$-th root of unity, and it is equal to
+$1$ if and only if $\ell$ divides $m/m'$. Hence
+\[
+  \chi(\Theta_\ell)=\sum_{j=0}^{\ell-1}\zeta^{\,jm/\ell}=
+  \begin{cases}
+    \ell & \text{if $\ell$ divides $m/m'$,}\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+If $m'=m$, then $\chi(\Phi)=\vartheta^{W}\chi(A^{*})$, and this is
+different from $0$ by hypothesis. If $m'<m$, then
+$\chi(\sum_\ell\Theta_\ell)$ is an integer $\ge2$, and
+by~\eqref{eq:firstsummand},
+\[
+  \abs{\chi(\Phi)}\ \ge\ 2\mu\,p^{2W/e}-\norm A_1\,p^{2W/e}>0 .
+\]
+Thus $c\ne0$. Finally, $0\le\chi(\sum_\ell\Theta_\ell)\le m$ in all
+cases, because the sum of the distinct prime factors of an integer $m\ge2$
+is at most $m$. Together with~\eqref{eq:firstsummand} this gives
+$\abs{\chi(\Phi)}\le p^{2W/e}(\norm A_1+\mu\,m)\le p^{2W/e}\,\mu\,(1+m)$
+for each of the $em$ pairs in $\Omega$, and the bound for $\abs c$
+follows.
+
+(c) Let $T\ge1$, and let
+\[
+  \mathcal K=\{x\in\bH:\ \Phi x=0 \text{ and } \Psi x=0\} .
+\]
+Let $c'$ be the largest positive divisor of $c$ that is prime to $p$. If
+$x\in\mathcal K$, then $cx=\Phi'\Phi x=0$ by~(b); hence
+$\mathcal K\subset\bH[c']$ by Lemma~\ref{lem:Hstrip}(e), and $\mathcal K$
+is a finite group. Let
+\[
+  M=c'\,(p^{mT}-1),\qquad\mathcal F=\bH[M],\qquad
+  \mathcal P=\bigl\{x\in\mathcal F:\ (S^{(T,0)}-1)\,x\in\mathcal K\bigr\} .
+\]
+By Lemma~\ref{lem:Hstrip}(d), $\mathcal F$ is a finite group that is
+isomorphic to $(\ZZ/M\ZZ)^{em}$ and is mapped into itself by all shifts.
+
+It is claimed that the homomorphism
+$\mathcal P\to\mathcal K$, $x\mapsto(S^{(T,0)}-1)\,x$, is surjective. Let
+$y\in\mathcal K$. Then $y\in\mathcal F$ and $c'y=0$. In the group
+$\ZZ/M\ZZ$ the elements that are annihilated by $c'$ are the multiples of
+$p^{mT}-1$; hence there is an element $x'\in\mathcal F$ with
+$(p^{mT}-1)\,x'=y$. Let $x=\sum_{i=0}^{em-1}S^{(iT,0)}x'$. Then
+$x\in\mathcal F$, and by Lemma~\ref{lem:Hstrip}(c),
+\[
+  (S^{(T,0)}-1)\,x=\bigl(S^{(emT,0)}-1\bigr)\,x'=(p^{mT}-1)\,x'=y .
+\]
+This proves the claim. The kernel of the homomorphism consists of the
+elements $x\in\mathcal F$ with $S^{(T,0)}x=x$; by
+Lemma~\ref{lem:Hstrip}(c) it is equal to $\bH_T$. Therefore
+\[
+  \abs{\mathcal P}=\abs{\bH_T}\cdot\abs{\mathcal K} .
+\]
+Now consider the homomorphism $\mathcal P\to\bH\times\bH$,
+$x\mapsto(\Phi x,\Psi x)$. Its kernel is $\mathcal P\cap\mathcal K$, which
+has at most $\abs{\mathcal K}$ elements, so that its image has at least
+$\abs{\bH_T}$ elements. By~(a) the image is contained in $\bU$. For
+$x\in\mathcal P$ one has
+$(S^{(T,0)}-1)\,\Phi x=\Phi\,(S^{(T,0)}-1)\,x=0$, because
+$(S^{(T,0)}-1)\,x\in\mathcal K$, and likewise for $\Psi$. Hence the image
+is contained in $\bH_T\times\bH_T$, and therefore in $\bU_T$. This
+proves~(c).
+\end{proof}

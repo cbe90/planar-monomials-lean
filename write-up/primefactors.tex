@@ -1,0 +1,771 @@
+\chapter{The prime factors of the degree}\label{ch:primefactors}
+
+In this chapter Proposition~\ref{prop:primefactors} is proved: if $p$ is
+large and $(n,d)$ is a minimal counterexample at $p$, then every prime
+factor of $n$ is greater than $p$. The proof follows the outline that was
+given in Section~\ref{sec:primefactors}. In Section~\ref{sec:shortrelations}
+it is shown, by means of the lifting theorem and of the case $m=1$ of
+Theorem~\ref{thm:criterion}, that for a minimal counterexample $(n,d)$ at a
+large prime $p$ the numbers $E_p(dA(p))$ exceed any given bound; here $A$
+runs through the elements of $\cR_n$ with $A(p)\ne0$ whose number of terms
+is bounded and whose coefficients are bounded by a fixed power of $p$
+(Proposition~\ref{prop:norelation}). In Section~\ref{sec:largeE} this lower
+bound is improved to a power of $p$ with the help of the Fourier
+inequality, in the form of Lemma~\ref{lem:consequence}
+(Proposition~\ref{prop:largeE}). By Lemma~\ref{lem:randominput} there is
+then a random element $Z$ of $\ZZ/N\ZZ$ with few nonzero digits such that
+the distribution of $dZ$ has very small Fourier coefficients at all nonzero
+frequencies $A(p)$ of this kind. Section~\ref{sec:equidistribution}
+contains the consequences for the digits of $dZ$: the mean value of their
+sum is not much smaller than $n(p-1)/2$, and for a bounded number of places
+the events that the digit at the place is one of the three largest digits
+$p-3$, $p-2$, $p-1$ are approximately independent, each of them having a
+probability of about $3/p$. In Section~\ref{sec:primefactorsproof} these
+facts are used to show that $n$ has no divisor $q$ with $2\le q\le p$: if
+$n=qh$ with such an integer $q$, an element whose digits are periodic with
+period $h$ can be added to $Z$ in such a way that the
+inequality~\eqref{eq:upper} fails for the sum.
+
+Throughout this chapter $p\ge11$ is a prime, $n\ge2$ is an integer and
+$N=N_n$. The notation and the conventions of Chapters~\ref{ch:fourier}
+and~\ref{ch:sparse} are used; in particular, random elements,
+probabilities and expectations are understood as in
+Section~\ref{sec:measures}.
+
+\begin{definition}\label{def:classR}
+For integers $k\ge1$ and $r\ge1$ let $\cR_n(k,r)$ denote the set of all
+elements of $\cR_n$ that have at most $k$ terms and all of whose
+coefficients have absolute value at most $r$, and let $\cR_n^{*}(k,r)$
+denote the set of all $A\in\cR_n(k,r)$ with $A(p)\ne0$.
+\end{definition}
+
+These sets are finite, and $\cR_n^{*}(k,r)$ contains the unit element of
+$\cR_n$.
+
+% ======================================================================
+\section{Relations with few terms}\label{sec:shortrelations}
+
+The first lemma is an immediate consequence of the lifting theorem.
+
+\begin{lemma}\label{lem:smallprimes}
+Let $\ell$ be a prime, and let $p(\ell)$ be the integer of
+Theorem~\ref{thm:lifting} for $r=\ell$. If $p\ge p(\ell)$ is a prime and
+$(n,d)$ is a minimal counterexample at $p$, then $\ell$ does not divide
+$n$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\ell$ divides $n$, and let $h=n/\ell$. Since $h$ is a proper
+divisor of $n$, the image of $d$ in $\ZZ/N_h\ZZ$ is a DO exponent by
+Lemma~\ref{lem:minimal}. As $d$ is an admissible exponent and
+$p\ge p(\ell)$, Theorem~\ref{thm:lifting} shows that $d$ is a DO exponent.
+This contradicts the definition of a counterexample.
+\end{proof}
+
+The following lemma is a form of Dirichlet's theorem on simultaneous
+approximation; see, for example, \cite[Chapter~II, Theorem~1A]{Sch80}. Its
+proof by the pigeonhole principle is included for the convenience of the reader.
+
+\begin{lemma}\label{lem:simultaneous}
+Let $\fS$ be a subset of $\ZZ/n\ZZ$ with $s$ elements, and let
+$\Lambda\ge2$ be an integer. Then there is an integer $e$ with
+$1\le e\le\Lambda^{s}$ such that
+\[
+  \abs{\cres{ea}n}<\frac n\Lambda\qquad\text{for all } a\in\fS .
+\]
+\end{lemma}
+
+\begin{proof}
+For $a\in\fS$ let $\tilde a\in\{0,\dots,n-1\}$ be the representative of
+$a$. To every integer $j\ge0$ the family of the integers
+$\floor{\Lambda\fp{j\tilde a/n}}$, $a\in\fS$, is attached. These integers
+lie in $\{0,\dots,\Lambda-1\}$, so that at most $\Lambda^{s}$ different
+families occur. Hence two of the $\Lambda^{s}+1$ integers $j$ with
+$0\le j\le\Lambda^{s}$ have the same family. Let $e$ be their difference;
+then $1\le e\le\Lambda^{s}$. For every $a\in\fS$ the numbers
+$\fp{j\tilde a/n}$ that belong to the two integers $j$ lie in the same
+half-open interval of length $1/\Lambda$. Therefore
+$\norm{e\tilde a/n}<1/\Lambda$, which means that
+$\abs{\cres{ea}n}<n/\Lambda$.
+\end{proof}
+
+The following proposition is the lower bound for the numbers
+$E_p(dA(p))$ that was announced in Section~\ref{sec:primefactors}.
+
+\begin{proposition}\label{prop:norelation}
+For all integers $k\ge1$ and $c\ge1$ and every real number $L\ge1$ there is
+an integer $p_5(k,c,L)$ with the following property. Let
+$p\ge p_5(k,c,L)$ be a prime, and let $(n,d)$ be a minimal counterexample
+at $p$. Then
+\[
+  E_p\bigl(dA(p)\bigr)\ge L\qquad\text{for all } A\in\cR_n^{*}(k,p^{c}) .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon_0$ and $p_2$ be the constants of
+Theorem~\ref{thm:criterion}. As in Section~\ref{sec:proofmain}, it may be
+assumed that $\varepsilon_0\le1$. Let
+\[
+  \Lambda=\ceil{4/\varepsilon_0},\qquad s_0=k+\floor{4L},\qquad
+  \ell_0=\ceil[\Big]{\frac{2\,\bigl(\Lambda^{s_0}(c+4)+2\bigr)}
+  {\varepsilon_0}},
+\]
+and let $p_5(k,c,L)$ be an integer such that
+\[
+  p_5(k,c,L)\ \ge\ \max\{11,\ p_2,\ k+4L+3\}
+\]
+and such that $p_5(k,c,L)\ge p(\ell)$ for every prime $\ell\le\ell_0$,
+where $p(\ell)$ is as in Lemma~\ref{lem:smallprimes}.
+
+Let $p\ge p_5(k,c,L)$ be a prime, and let $(n,d)$ be a minimal
+counterexample at $p$. Then $n\ge2$ by Lemma~\ref{lem:minimal}, and by
+Lemma~\ref{lem:smallprimes} every prime factor of $n$ is greater than
+$\ell_0$. In particular,
+\begin{equation}\label{eq:nlarge}
+  n>\ell_0\ge\frac{2\,\bigl(\Lambda^{s_0}(c+4)+2\bigr)}{\varepsilon_0} .
+\end{equation}
+Suppose that there is an element $A\in\cR_n^{*}(k,p^{c})$ such that the
+element $y=dA(p)$ satisfies $E_p(y)<L$. A contradiction will be derived.
+
+\emph{A relation.} Let $C$ be a real number with $0<C<L$ and
+$E_p(y)\le C$. By Lemma~\ref{lem:fewterms}, applied with $K=1$, there is an
+element $B\in\cR_n$ with $B(p)=y$ that has at most $4C$ terms and all of
+whose coefficients have absolute value at most $p$. Thus $(A,B)$ is a
+relation for $d$ with $A(p)\ne0$. The number of terms of $B$ is less than
+$4L$, so that the set $\fS=\supp A\cup\supp B$ has at most $s_0$ elements.
+Moreover, since $p\ge k+4L+3$,
+\[
+  3+\norm A_1+\norm B_1\le3+k\,p^{c}+4L\,p\le(k+4L+3)\,p^{c}
+  \le p^{c+1} .
+\]
+
+\emph{The multiplier.} By Lemma~\ref{lem:simultaneous} there is an integer
+$e$ with $1\le e\le\Lambda^{s_0}$ such that $\abs{\cres{ea}n}<n/\Lambda$
+for all $a\in\fS$. Since $\varepsilon_0\le1$, one has
+$\Lambda^{s_0}\le\ell_0$. Hence no prime factor of $n$ divides $e$, and
+$e$ is prime to $n$.
+
+\emph{Application of Theorem~\textup{\ref{thm:criterion}}.} The theorem is
+applied to the admissible exponent $d$ with $h=n$ and $m=1$, with the
+relation $(A,B)$ and with the integer $e$. In this case no further
+hypotheses are required, the set $\fM$ of the theorem is $\fS$, and
+\[
+  W=\max_{a\in\fS}\abs{\cres{ea}n}<\frac n\Lambda
+  \le\frac{\varepsilon_0n}{4},\qquad
+  J=3+\ceil[\big]{\log_p\bigl(3+\norm A_1+\norm B_1\bigr)}\le c+4 .
+\]
+By~\eqref{eq:nlarge},
+\[
+  2W+eJ+2\le\frac{\varepsilon_0n}{2}+\Lambda^{s_0}(c+4)+2
+  \le\frac{\varepsilon_0n}{2}+\frac{\varepsilon_0n}{2}=\varepsilon_0n ,
+\]
+which is~\eqref{eq:criterion}. As $p\ge p_2$,
+Theorem~\ref{thm:criterion} shows that $d$ is a DO exponent. This
+contradicts the definition of a counterexample.
+\end{proof}
+
+% ======================================================================
+\section{A lower bound for \texorpdfstring{$E_p$}{E}}\label{sec:largeE}
+
+The lower bound of Proposition~\ref{prop:norelation} is now improved by
+the argument that was used in the first step of the proof of
+Proposition~\ref{prop:smallE}: Lemma~\ref{lem:consequence} is applied to an
+element for which $E_p(dA(p))$ is minimal. In that proof the lower bound
+for the minimum which the lemma requires came from the
+assumption~\eqref{eq:contrary}; here it is provided by
+Proposition~\ref{prop:norelation}.
+
+\begin{proposition}\label{prop:largeE}
+For all integers $k\ge7$ and $c\ge3$ there is an integer $p_6(k,c)$ with
+the following property. Let $p\ge p_6(k,c)$ be a prime, and let $(n,d)$ be
+a minimal counterexample at $p$. Then
+\[
+  E_p\bigl(dA(p)\bigr)>p^{c-2}\qquad\text{for all }
+  A\in\cR_n^{*}(k,p^{c}) .
+\]
+In particular, $n>p^{c-2}$.
+\end{proposition}
+
+\begin{proof}
+Let $C_7$ and $L_0$ be the constants of Lemma~\ref{lem:consequence}, and
+let $L_{*}\ge L_0$ be a real number such that
+\begin{equation}\label{eq:Lstar}
+  C_7\Bigl(\frac{k\,(c+2)}{\sqrt L}+(k+2)\,L^{-1/6}\ln(2L)\Bigr)<1
+  \qquad\text{for all real numbers } L\ge L_{*} .
+\end{equation}
+Let $p_6(k,c)=p_5(k,c,L_{*})$ be the integer of
+Proposition~\ref{prop:norelation}. Let $p\ge p_6(k,c)$ be a prime, and let
+$(n,d)$ be a minimal counterexample at $p$. Let $L$ be the least of the
+numbers $E_p(dA(p))$, $A\in\cR_n^{*}(k,p^{c})$, and let
+$A_1\in\cR_n^{*}(k,p^{c})$ be an element with $E_p(dA_1(p))=L$. By
+Proposition~\ref{prop:norelation},
+\[
+  L\ge L_{*}\ge L_0 .
+\]
+Suppose that $L\le p^{c-2}$. Lemma~\ref{lem:consequence} is applied to the
+element $d$, which satisfies~\Athree, with $T=\tau=p$ and $A=A_1$; the
+number that is called $L$ in the lemma is then the number $L$ just
+defined. The hypotheses of the lemma are verified as follows.
+
+\emph{Block decompositions.} Let $\nu$ be an integer with
+$1\le\nu\le\ceil{4p}=4p$. The element $\nu A_1$ of $\cR_n$ has at most $k$
+terms, and its coefficients have absolute value at most
+$4p\cdot p^{c}<p^{c+2}$. Evaluation at $p$ turns the terms of $\nu A_1$
+into blocks in the sense of Definition~\ref{def:block}, and if the integer
+$c+2$ is attached to each of them, one obtains a block decomposition of
+$\nu A_1(p)$ of type $(k,\,k\,(c+2))$.
+
+\emph{The hypothesis~\eqref{eq:largeE}.} Let
+$A'\in\mathcal A(\ceil L)$ with $A'(p)\ne0$. By
+Definition~\ref{def:classA}, $A'$ has at most $7$ terms, and its
+coefficients have absolute value at most $\ceil L+6\le p^{c-2}+6\le p^{c}$.
+As $k\ge7$, it follows that $A'\in\cR_n^{*}(k,p^{c})$, and therefore
+$E_p(dA'(p))\ge L$ by the definition of $L$.
+
+Thus the lemma applies with $s=k$ and $D=k\,(c+2)$, and since
+$\log_p\tau=1$, the inequality~\eqref{eq:consequence} reads
+\[
+  1\le C_7\Bigl(\frac{k\,(c+2)}{\sqrt L}+(k+2)\,L^{-1/6}\ln(2L)\Bigr) .
+\]
+As $L\ge L_{*}$, this contradicts~\eqref{eq:Lstar}. Hence $L>p^{c-2}$. The
+last assertion follows by taking for $A$ the unit element of $\cR_n$,
+because $E_p(d)\le n$.
+\end{proof}
+
+% ======================================================================
+\section{Random elements with small Fourier coefficients}
+\label{sec:equidistribution}
+
+This section does not depend on Sections~\ref{sec:shortrelations}
+and~\ref{sec:largeE}. It deals with a random element $Y$ of $\ZZ/N\ZZ$ for
+which the numbers $\EE\,e(A(p)\,Y/N)$ are small for all elements $A$ of one
+of the sets $\cR_n^{*}(k,r)$ of Definition~\ref{def:classR}. Its aim is
+Proposition~\ref{prop:digits}, which describes the digits of such a random
+element. The proof uses trigonometric polynomials in one variable that
+bound the indicator function of an arc of $\RR/\ZZ$ from above and from
+below.
+
+\begin{definition}\label{def:onevariable}
+Let $r\ge0$ be an integer. A \emph{trigonometric polynomial of degree at
+most $r$} on $\RR/\ZZ$ is a function of the form
+\[
+  V(\xi)=\sum_{\abs l\le r}\widehat V(l)\,e(l\xi),\qquad\xi\in\RR/\ZZ,
+\]
+with complex numbers $\widehat V(l)$. These numbers are determined by $V$,
+because $\widehat V(l)=\int_{\RR/\ZZ}V(\xi)\,e(-l\xi)\,d\xi$. The
+trigonometric polynomial $V$ is called \emph{real} if its values are real
+numbers, and its \emph{norm} is the number
+$\norm V_1=\sum_{\abs l\le r}\abs{\widehat V(l)}$. For $g\in\ZZ/n\ZZ$ let
+$V^{(g)}$ denote the function $u\mapsto V(u_g)$ on $\mathbb T_n$.
+\end{definition}
+
+This is the terminology that was used in Section~\ref{sec:majorant}; the
+functions $U$ of Lemma~\ref{lem:majorant} are real trigonometric
+polynomials of degree at most $r$ on $\RR/\ZZ$. One has
+$\abs{V(\xi)}\le\norm V_1$ for all $\xi\in\RR/\ZZ$. The function $V^{(g)}$
+is a trigonometric polynomial on $\mathbb T_n$ in the sense of
+Definition~\ref{def:trigpol}: its coefficient at the element $l\,X^{g}$ of
+$\cR_n$ is $\widehat V(l)$ for $\abs l\le r$, and its other coefficients
+vanish. In particular, $\norm{V^{(g)}}_1=\norm V_1$.
+
+For a subset $\mathcal J$ of $\RR/\ZZ$ let $\mathbf 1_{\mathcal J}$ denote
+the function on $\RR/\ZZ$ that is $1$ on $\mathcal J$ and $0$ elsewhere.
+The next lemma is a consequence of Lemma~\ref{lem:majorant}. As was
+mentioned in Section~\ref{sec:majorant}, majorants and minorants of this
+kind go back to Beurling and Selberg. For the indicator function of an arc
+they are known as Selberg polynomials; see~\cite[Chapter~1]{Mon94}
+and~\cite{Vaa85}. The Selberg polynomials satisfy assertions~(a)--(c) of
+the lemma with better constants; the lemma is deduced here from
+Lemma~\ref{lem:majorant}, so that no further result of this kind is
+needed.
+
+\begin{lemma}\label{lem:arc}
+Let $r\ge1$ be an integer, let $\lambda$ be a real number with
+$0<\lambda<1$, and let $\mathcal J_\lambda$ be the set of all
+$\xi\in\RR/\ZZ$ with $\fp\xi\ge1-\lambda$. Let $U$ be a trigonometric
+polynomial with the properties stated in Lemma~\ref{lem:majorant} for the
+integer $r$. Then $\norm U_1\le4+\ln r$, and there are real
+trigonometric polynomials $V^{+}$ and $V^{-}$ of degree at most $r$ on
+$\RR/\ZZ$ with the following properties.
+\begin{enumerate}
+\item[\textup{(a)}]
+  $V^{-}(\xi)\le\mathbf 1_{\mathcal J_\lambda}(\xi)\le V^{+}(\xi)$ for all
+  $\xi\in\RR/\ZZ$.
+\item[\textup{(b)}] $\widehat{V^{+}}(0)-\widehat{V^{-}}(0)\le4/(r+1)$.
+\item[\textup{(c)}] $\norm{V^{+}}_1\le9+2\ln r$ and
+  $\norm{V^{-}}_1\le9+2\ln r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $H(\xi)=1-\fp\xi$ for $\xi\in\RR/\ZZ$. If $\fp\xi<1-\lambda$, then
+$\fp{\xi+\lambda}=\fp\xi+\lambda$, and otherwise
+$\fp{\xi+\lambda}=\fp\xi+\lambda-1$. Hence
+\begin{equation}\label{eq:arcindicator}
+  \mathbf 1_{\mathcal J_\lambda}(\xi)=\lambda+H(\xi+\lambda)-H(\xi)
+  \qquad\text{for all } \xi\in\RR/\ZZ .
+\end{equation}
+Let $U^{-}(\xi)=1-U(-\xi)$. By Lemma~\ref{lem:majorant}(a), $U\ge H$, and
+therefore $U^{-}(\xi)\le1-H(-\xi)=\fp{-\xi}$. Now $\fp{-\xi}=H(\xi)$ for
+$\xi\ne0$, and $\fp{-\xi}=0<H(\xi)$ for $\xi=0$. Thus
+\[
+  U^{-}\le H\le U .
+\]
+Let
+\[
+  V^{+}(\xi)=\lambda+U(\xi+\lambda)-U^{-}(\xi),\qquad
+  V^{-}(\xi)=\lambda+U^{-}(\xi+\lambda)-U(\xi) .
+\]
+These are real trigonometric polynomials of degree at most $r$,
+and~(a) follows from~\eqref{eq:arcindicator}. The coefficients of $U^{-}$
+are $\widehat{U^{-}}(0)=1-\widehat U(0)$ and
+$\widehat{U^{-}}(l)=-\widehat U(-l)$ for $l\ne0$, and the coefficients of
+the function $\xi\mapsto U(\xi+\lambda)$ are the numbers
+$\widehat U(l)\,e(l\lambda)$. The number $\widehat U(0)$ is real, because
+$U$ is real. Hence
+\[
+  \widehat{V^{+}}(0)-\widehat{V^{-}}(0)
+  =2\,\bigl(\widehat U(0)-\widehat{U^{-}}(0)\bigr)=4\,\widehat U(0)-2
+  \le\frac4{r+1}
+\]
+by Lemma~\ref{lem:majorant}(b). This is~(b). By the same lemma,
+$\abs{\widehat U(0)}\le1$, $\abs{1-\widehat U(0)}\le1$ and
+\[
+  \sum_{1\le\abs l\le r}\abs{\widehat U(l)}
+  \le\sum_{l=1}^{r}\Bigl(\frac1{\pi l}+\frac2{r+1}\Bigr)
+  \le\frac{1+\ln r}{\pi}+2\le3+\ln r .
+\]
+Hence $\norm U_1\le4+\ln r$ and $\norm{U^{-}}_1\le4+\ln r$, and~(c)
+follows because $\lambda<1$.
+\end{proof}
+
+For the rest of this section the following data are fixed. Let $k\ge1$ and
+$r\ge1$ be integers with $r<N$, let $\kappa\ge0$ be a real number, and let
+$Y$ be a random element of $\ZZ/N\ZZ$ such that
+\begin{equation}\label{eq:kappa}
+  \abs[\big]{\EE\,e\bigl(A(p)\,Y/N\bigr)}\le\kappa
+  \qquad\text{for all } A\in\cR_n^{*}(k,r) .
+\end{equation}
+The digits of $\rep Y$ in base $p$ are denoted by $Y_i$, $i\in\ZZ/n\ZZ$, as
+in Section~\ref{sec:admissible}; they are random variables with values in
+$\{0,1,\dots,p-1\}$. Let
+\[
+  M=9+2\ln r .
+\]
+If $\kappa$ is small, the condition~\eqref{eq:kappa} says that the
+distribution of $Y$ resembles the uniform distribution on $\ZZ/N\ZZ$ as far
+as the frequencies $A(p)$ with $A\in\cR_n(k,r)$ are concerned. The digits
+of an element that is uniformly distributed on $\ZZ/N\ZZ$ are almost
+independent and almost uniformly distributed on $\{0,\dots,p-1\}$; the
+only deviation comes from the integer $N$, all of whose digits are $p-1$
+and which does not occur among the representatives.
+
+Let $V$ be a trigonometric polynomial of degree at most $r$ on $\RR/\ZZ$,
+and let $g\in\ZZ/n\ZZ$. Then
+\begin{equation}\label{eq:gridmean}
+  \frac1N\sum_{z\in\ZZ/N\ZZ}V\bigl(x(z)_g\bigr)=\widehat V(0) .
+\end{equation}
+Indeed, by Lemma~\ref{lem:trig}(a) the left side is $c_0(V^{(g)})$, which
+is the sum of the numbers $\widehat V(l)$ over all integers $l$ with
+$\abs l\le r$ and $l\,p^{g}=0$ in $\ZZ/N\ZZ$. As $p^{g}$ is a unit of
+$\ZZ/N\ZZ$ and $r<N$, the only such integer is $l=0$.
+
+\begin{lemma}\label{lem:uniformcomparison}
+Let $P$ be a trigonometric polynomial on $\mathbb T_n$ such that every
+element $W\in\cR_n$ with $\widehat P(W)\ne0$ belongs to $\cR_n(k,r)$. Then
+\[
+  \abs[\Big]{\EE\,P\bigl(x(Y)\bigr)
+  -\frac1N\sum_{z\in\ZZ/N\ZZ}P\bigl(x(z)\bigr)}\le\kappa\,\norm P_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:charvalue},
+\[
+  \EE\,P\bigl(x(Y)\bigr)
+  =\sum_{W\in\cR_n}\widehat P(W)\,\EE\,e\bigl(W(p)\,Y/N\bigr) .
+\]
+For the elements $W$ with $W(p)=0$ the expectation on the right is $1$,
+and the corresponding terms add up to $c_0(P)$, which is the mean value of
+the numbers $P(x(z))$, $z\in\ZZ/N\ZZ$, by Lemma~\ref{lem:trig}(a). If
+$\widehat P(W)\ne0$ and $W(p)\ne0$, then $W\in\cR_n^{*}(k,r)$, and the
+expectation has absolute value at most $\kappa$ by~\eqref{eq:kappa}.
+\end{proof}
+
+The following inequalities are used in the proof of the next proposition.
+Let $I$ be a finite set, let $v_l$, $l\in I$, be real numbers with
+$0\le v_l\le1$, and for $j\ge0$ let $\sigma_j$ be the sum of the products
+$\prod_{l\in J}v_l$ over all subsets $J$ of $I$ with $j$ elements. Then
+\begin{equation}\label{eq:bonferroni}
+  \sum_{j=0}^{\nu}(-1)^{j}\sigma_j\ \le\ \prod_{l\in I}(1-v_l)\ \le\
+  \sum_{j=0}^{\nu+1}(-1)^{j}\sigma_j
+  \qquad\text{for every odd integer } \nu\ge1 .
+\end{equation}
+These are the Bonferroni inequalities; they were established in the proof
+of Lemma~\ref{lem:bonferroni}.
+
+\begin{proposition}\label{prop:digits}
+Let $k$, $r$, $\kappa$, $Y$ and $M$ be as above, and for an integer
+$j\ge1$ let
+\[
+  \delta_j=\frac{4j\,M^{j-1}}{r+1}+(2j+1)\,M^{j}\kappa+\frac1N .
+\]
+\begin{enumerate}
+\item[\textup{(a)}]
+  $\displaystyle\EE\,\hgt(Y)\ \ge\ \frac12-\frac1{r+1}-M\kappa$.
+\item[\textup{(b)}] Let $J$ be a subset of $\ZZ/n\ZZ$ with $j$ elements,
+  where $1\le j\le k$. Then
+  \[
+    \abs[\Big]{\PP\bigl(Y_i\ge p-3 \text{ for all } i\in J\bigr)
+    -\Bigl(\frac3p\Bigr)^{j}}\le\delta_j .
+  \]
+\item[\textup{(c)}] Let $\nu$ be an odd integer with $1\le\nu\le k$, and
+  let $\mathcal G$ be a subset of $\ZZ/n\ZZ$ with at most $2p$ elements.
+  Then
+  \[
+    \PP\bigl(Y_i\le p-4 \text{ for all } i\in\mathcal G\bigr)\ \ge\
+    \Bigl(1-\frac3p\Bigr)^{2p}-\frac{6^{\nu+1}}{(\nu+1)!}
+    -(2p+1)^{\nu}\,\delta_\nu .
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $U$ be a trigonometric polynomial with the properties stated in
+Lemma~\ref{lem:majorant} for the integer $r$, and let $g\in\ZZ/n\ZZ$. The
+elements of $\cR_n$ at which the coefficient of $U^{(g)}$ is different
+from $0$ have at most one term, and they belong to $\cR_n(k,r)$. Since
+$U(\xi)\ge1-\fp\xi$ for all $\xi$, Lemma~\ref{lem:uniformcomparison},
+applied to $P=U^{(g)}$, and~\eqref{eq:gridmean} give
+\[
+  \EE\fp{x(Y)_g}\ \ge\ 1-\EE\,U\bigl(x(Y)_g\bigr)
+  \ \ge\ 1-\widehat U(0)-\kappa\,\norm U_1
+  \ \ge\ \frac12-\frac1{r+1}-(4+\ln r)\,\kappa ;
+\]
+here Lemma~\ref{lem:majorant}(b) and Lemma~\ref{lem:arc} have been used.
+The assertion follows from~\eqref{eq:htx}, because $4+\ln r\le M$.
+
+(b) Let $\lambda=3/p$, let $\mathcal J=\mathcal J_\lambda$, and let $V^{+}$
+and $V^{-}$ be trigonometric polynomials as in Lemma~\ref{lem:arc} for $r$
+and $\lambda$. By Lemma~\ref{lem:units}(c) and Lemma~\ref{lem:digits}(a),
+the digits of an element $y\in\ZZ/N\ZZ$ are
+\[
+  y_i=D_{-1-i}\bigl(x(y)\bigr)=\floor[\big]{p\,\fp{x(y)_{-1-i}}},
+  \qquad i\in\ZZ/n\ZZ .
+\]
+Hence $y_i\ge p-3$ if and only if $x(y)_{-1-i}\in\mathcal J$. Let
+$g_1,\dots,g_j$ be the elements $-1-i$ with $i\in J$, and let
+\[
+  F(u)=\prod_{t=1}^{j}\mathbf 1_{\mathcal J}(u_{g_t})
+  \qquad(u\in\mathbb T_n).
+\]
+Then $F(x(y))$ is $1$ if $y_i\ge p-3$ for all $i\in J$, and $0$ otherwise.
+Hence the probability in~(b) is $\EE\,F(x(Y))$, and the mean value
+$\varrho$ of the numbers $F(x(z))$, $z\in\ZZ/N\ZZ$, is the proportion of
+the elements $z\in\ZZ/N\ZZ$ with $z_i\ge p-3$ for all $i\in J$. Let
+\[
+  P^{+}=\prod_{t=1}^{j}(V^{+})^{(g_t)},\qquad
+  R=M^{j-1}\sum_{t=1}^{j}\bigl(V^{+}-V^{-}\bigr)^{(g_t)} .
+\]
+It is claimed that
+\begin{equation}\label{eq:arcsandwich}
+  P^{+}(u)-R(u)\ \le\ F(u)\ \le\ P^{+}(u)
+  \qquad\text{for all } u\in\mathbb T_n .
+\end{equation}
+Let $u\in\mathbb T_n$, and for $1\le t\le j$ let
+$a_t=\mathbf 1_{\mathcal J}(u_{g_t})$ and $b_t=V^{+}(u_{g_t})$. By
+Lemma~\ref{lem:arc},
+\[
+  0\le a_t\le b_t\le M\qquad\text{and}\qquad
+  b_t-a_t\le\bigl(V^{+}-V^{-}\bigr)(u_{g_t}) .
+\]
+Now
+\[
+  P^{+}(u)-F(u)=\prod_{t=1}^{j}b_t-\prod_{t=1}^{j}a_t
+  =\sum_{t=1}^{j}\Bigl(\prod_{t'<t}a_{t'}\Bigr)(b_t-a_t)
+  \Bigl(\prod_{t'>t}b_{t'}\Bigr),
+\]
+and the term with the index $t$ lies between $0$ and
+$M^{j-1}(V^{+}-V^{-})(u_{g_t})$, because $a_{t'}\le1$, $b_{t'}\le M$ and
+$M\ge1$. This proves~\eqref{eq:arcsandwich}.
+
+The elements $W\in\cR_n$ at which the coefficient of $P^{+}$ or of $R$ is
+different from $0$ have the form $\sum_{t=1}^{j}l_t\,X^{g_t}$ with integers
+$l_t$ such that $\abs{l_t}\le r$. They belong to $\cR_n(j,r)$, which is
+contained in $\cR_n(k,r)$, so that Lemma~\ref{lem:uniformcomparison}
+applies to $P^{+}$ and to $R$. By~\eqref{eq:trigproduct} and
+Lemma~\ref{lem:arc}(c),
+\[
+  \norm{P^{+}}_1\le M^{j},\qquad\norm R_1\le2j\,M^{j} .
+\]
+Let $\overline{P^{+}}$ and $\overline R$ denote the mean values of the
+numbers $P^{+}(x(z))$ and $R(x(z))$, $z\in\ZZ/N\ZZ$.
+By~\eqref{eq:gridmean} and Lemma~\ref{lem:arc}(b),
+\[
+  \overline R=M^{j-1}\,j\,
+  \bigl(\widehat{V^{+}}(0)-\widehat{V^{-}}(0)\bigr)
+  \le\frac{4j\,M^{j-1}}{r+1} .
+\]
+By~\eqref{eq:arcsandwich} and Lemma~\ref{lem:uniformcomparison},
+\[
+  \overline{P^{+}}-\overline R\ \le\ \varrho\ \le\ \overline{P^{+}},\qquad
+  \overline{P^{+}}-\overline R-(2j+1)\,M^{j}\kappa\ \le\
+  \EE\,F\bigl(x(Y)\bigr)\ \le\ \overline{P^{+}}+M^{j}\kappa .
+\]
+Therefore
+\begin{equation}\label{eq:uniformdigits}
+  \abs[\big]{\EE\,F\bigl(x(Y)\bigr)-\varrho}
+  \le\frac{4j\,M^{j-1}}{r+1}+(2j+1)\,M^{j}\kappa .
+\end{equation}
+
+It remains to compute $\varrho$. The integers $x$ with $0\le x\le p^{n}-1$
+correspond bijectively to the sequences of their $n$ digits in base $p$.
+Exactly $3^{j}p^{n-j}$ of these integers have digits that are at least
+$p-3$ at the $j$ places that belong to $J$. One of them is the integer
+$N$, all of whose digits are $p-1$; the others are the representatives of
+the elements of $\ZZ/N\ZZ$ in question. Hence
+\[
+  \varrho=\frac{3^{j}p^{n-j}-1}{N},\qquad
+  \Bigl(\frac3p\Bigr)^{j}-\varrho=\frac{1-(3/p)^{j}}{N}
+  \in\Bigl[0,\frac1N\Bigr],
+\]
+and~(b) follows from~\eqref{eq:uniformdigits}.
+
+(c) Let $k'\le2p$ be the number of elements of $\mathcal G$. For
+$i\in\mathcal G$ let $v_i$ be the random variable that is $1$ if
+$Y_i\ge p-3$, and $0$ otherwise. Then $\prod_{i\in\mathcal G}(1-v_i)$ is
+$1$ if $Y_i\le p-4$ for all $i\in\mathcal G$, and $0$ otherwise. By the
+first inequality in~\eqref{eq:bonferroni}, applied to the values of the
+random variables $v_i$, and by taking expectations,
+\[
+  \PP\bigl(Y_i\le p-4 \text{ for all } i\in\mathcal G\bigr)\ \ge\
+  \sum_{j=0}^{\nu}(-1)^{j}\sum_{\substack{J\subset\mathcal G\\ \abs J=j}}
+  \PP\bigl(Y_i\ge p-3 \text{ for all } i\in J\bigr) .
+\]
+The term with $j=0$ is $1$. For $1\le j\le\nu$ the probabilities on the
+right differ from $(3/p)^{j}$ by at most $\delta_j$, by~(b), and
+$\delta_j\le\delta_\nu$ because $M\ge1$. The set $\mathcal G$ has at most
+$(k')^{j}$ subsets with $j$ elements, and
+\[
+  \sum_{j=1}^{\nu}(k')^{j}\le\sum_{j=0}^{\nu}\binom{\nu}{j}(k')^{j}
+  =(k'+1)^{\nu}\le(2p+1)^{\nu} .
+\]
+Hence
+\[
+  \PP\bigl(Y_i\le p-4 \text{ for all } i\in\mathcal G\bigr)\ \ge\
+  \sum_{j=0}^{\nu}(-1)^{j}\binom{k'}{j}\Bigl(\frac3p\Bigr)^{j}
+  -(2p+1)^{\nu}\,\delta_\nu .
+\]
+By the second inequality in~\eqref{eq:bonferroni}, applied to a set $I$
+with $k'$ elements and to the numbers $v_l=3/p$,
+\[
+  \sum_{j=0}^{\nu}(-1)^{j}\binom{k'}{j}\Bigl(\frac3p\Bigr)^{j}
+  \ \ge\ \Bigl(1-\frac3p\Bigr)^{k'}
+  -\binom{k'}{\nu+1}\Bigl(\frac3p\Bigr)^{\nu+1}
+  \ \ge\ \Bigl(1-\frac3p\Bigr)^{2p}-\frac{6^{\nu+1}}{(\nu+1)!},
+\]
+because $k'\le2p$ and $\binom{k'}{\nu+1}\le(2p)^{\nu+1}/(\nu+1)!$. This
+proves~(c).
+\end{proof}
+
+% ======================================================================
+\section{Proof of Proposition~\ref{prop:primefactors}}
+\label{sec:primefactorsproof}
+
+The following lemma describes the elements with periodic digits that were
+mentioned at the beginning of the chapter. No random elements occur in it.
+The lemma is a further instance of the device that was described in the
+idea of the proof of Theorem~\ref{thm:lifting} in
+Section~\ref{sec:lifting}; its use in~\cite{BB25}, in the case $q=2$, is
+mentioned there.
+
+\begin{lemma}\label{lem:periodic}
+Let $q$ and $h$ be positive integers with $n=qh$, and let $d\in\ZZ/N\ZZ$
+be an element that satisfies~\eqref{eq:upper} and whose image in
+$\ZZ/N_h\ZZ$ is $p^{a}+p^{b}$ with $a,b\in\ZZ/h\ZZ$. Let
+$\Xi\in\cR_n^{+}$, let $y=d\,\Xi(p)$, and let $y_j$, $j\in\ZZ/n\ZZ$, be the
+digits of $\rep y$ in base $p$. For $i\in\ZZ/h\ZZ$ let $\mathcal G_i$ be
+the set of all $j\in\ZZ/n\ZZ$ whose residue modulo $h$ is $i+a$ or $i+b$,
+and let
+\[
+  t_i=
+  \begin{cases}
+    1 & \text{if $y_j\le p-4$ for all $j\in\mathcal G_i$,}\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Then every set $\mathcal G_i$ has at most $2q$ elements, and
+\begin{equation}\label{eq:periodic}
+  w(y)+q\sum_{i\in\ZZ/h\ZZ}t_i\ \le\ \frac{n(p-1)}{2}+\norm\Xi_1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\in\ZZ/n\ZZ$ let $\bar\jmath\in\ZZ/h\ZZ$ denote the residue of $j$
+modulo $h$. Every element of $\ZZ/h\ZZ$ is the residue of exactly $q$
+elements of $\ZZ/n\ZZ$, which gives the first assertion. Let
+$\mu\colon\ZZ/N_h\ZZ\to\ZZ/N\ZZ$ be the homomorphism that is induced by
+multiplication by the integer $N/N_h=\sum_{0\le l<q}p^{lh}$, as in
+Lemma~\ref{lem:cyclic}(c), and for $i\in\ZZ/h\ZZ$ let $\mu_i=\mu(p^{i})$.
+Then
+\begin{equation}\label{eq:mui}
+  \mu_i=\sum_{\substack{j\in\ZZ/n\ZZ\\ \bar\jmath=i}}p^{j},\qquad
+  d\,\mu_i=\mu_{i+a}+\mu_{i+b}\qquad\text{for all } i\in\ZZ/h\ZZ .
+\end{equation}
+The first formula follows from the definition of $\mu$. For the second one
+let $d'=p^{a}+p^{b}$ be the image of $d$ in $\ZZ/N_h\ZZ$. Then
+$d\,\mu(z')=\mu(d'z')$ for all $z'\in\ZZ/N_h\ZZ$, because an integer that
+represents $d$ also represents $d'$, and therefore
+$d\,\mu_i=\mu(p^{i+a}+p^{i+b})$.
+
+Let
+\[
+  \Xi'=\sum_{j\in\ZZ/n\ZZ}t_{\bar\jmath}\,X^{j}\ \in\cR_n^{+},\qquad
+  z=\Xi(p),\qquad z'=\Xi'(p)=\sum_{i\in\ZZ/h\ZZ}t_i\,\mu_i ,
+\]
+and for $i\in\ZZ/h\ZZ$ let $s_i=t_{i-a}+t_{i-b}$. By~\eqref{eq:mui},
+\[
+  dz'=\sum_{i\in\ZZ/h\ZZ}t_i\,(\mu_{i+a}+\mu_{i+b})
+  =\sum_{i\in\ZZ/h\ZZ}s_i\,\mu_i=\sum_{j\in\ZZ/n\ZZ}s_{\bar\jmath}\,p^{j},
+\]
+and therefore
+\begin{equation}\label{eq:carryfree}
+  d\,(z+z')=y+dz'
+  =\sum_{j\in\ZZ/n\ZZ}\bigl(y_j+s_{\bar\jmath}\bigr)\,p^{j}
+  \qquad\text{in }\ZZ/N\ZZ .
+\end{equation}
+
+It is claimed that the integers $y_j+s_{\bar\jmath}$ lie between $0$ and
+$p-1$ and that they are not all equal to $p-1$. Let $j\in\ZZ/n\ZZ$. If
+$s_{\bar\jmath}=0$, then $y_j+s_{\bar\jmath}=y_j\le p-1$. Let
+$s_{\bar\jmath}>0$. Then $t_i=1$ for $i=\bar\jmath-a$ or for
+$i=\bar\jmath-b$. In both cases $j$ belongs to $\mathcal G_i$, so that
+$y_j\le p-4$ by the definition of $t_i$, and
+$y_j+s_{\bar\jmath}\le p-2$. Finally, if all the integers
+$y_j+s_{\bar\jmath}$ were equal to $p-1$, then all the numbers
+$s_{\bar\jmath}$ would vanish and all digits of $\rep y$ would be equal to
+$p-1$, which is impossible because $\rep y<N$. This proves the claim.
+
+By the claim, the integer
+$\sum_{j=0}^{n-1}(y_j+s_{\bar\jmath})\,p^{j}$, in which $j$ also stands for
+its class in $\ZZ/n\ZZ$, lies between $0$ and $N-1$, and its digits are the
+integers $y_j+s_{\bar\jmath}$. By~\eqref{eq:carryfree} it is the
+representative of $d\,(z+z')$. Hence
+\[
+  w\bigl(d\,(z+z')\bigr)=w(y)+\sum_{j\in\ZZ/n\ZZ}s_{\bar\jmath}
+  =w(y)+q\sum_{i\in\ZZ/h\ZZ}s_i=w(y)+2q\sum_{i\in\ZZ/h\ZZ}t_i .
+\]
+On the other hand, $z+z'=(\Xi+\Xi')(p)$, and the second inequality
+in~\eqref{eq:subadditive} gives
+\[
+  w(z+z')\le\norm{\Xi+\Xi'}_1=\norm\Xi_1+q\sum_{i\in\ZZ/h\ZZ}t_i .
+\]
+By~\eqref{eq:upper}, applied to the element $z+z'$,
+$w(d\,(z+z'))-w(z+z')\le n(p-1)/2$, and~\eqref{eq:periodic} follows.
+\end{proof}
+
+In the proof of Proposition~\ref{prop:primefactors} the lemma is applied
+to the values of a random element $\Xi$ for which
+Proposition~\ref{prop:digits} is available. Each of the digits $y_j$ is
+then one of the three largest digits with a probability of about $3/p$. If
+$q\le p$, the sets $\mathcal G_i$ have at most $2p$ elements, and
+Proposition~\ref{prop:digits}(c) shows that for large $p$ the probability
+of the event $t_i=1$ is bounded from below by a positive constant. This is
+the only place where the hypothesis $q\le p$ is used. Two numerical
+choices are made in the proof: the Bonferroni inequalities are used at the
+order $\nu=19$, for which $6^{\nu+1}/(\nu+1)!<e^{-6}$, and
+Proposition~\ref{prop:largeE} is applied with $c=21$, so that the error
+term of Proposition~\ref{prop:digits}(c), which contains the factor
+$(2p+1)^{19}$, tends to $0$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:primefactors}]
+Let $\nu=19$. Then
+\begin{equation}\label{eq:nineteen}
+  \frac{6^{\nu+1}}{(\nu+1)!}=\frac{6^{20}}{20!}<\frac{16}{10^{4}}
+  <\frac{24}{10^{4}}<e^{-6} .
+\end{equation}
+Let $p_6(19,21)$ be the integer of Proposition~\ref{prop:largeE} for
+$k=19$ and $c=21$. Suppose that Proposition~\ref{prop:primefactors} is
+false. Then there are arbitrarily large primes $p$ for which there is a
+minimal counterexample $(n,d)$ at $p$ such that $n$ has a prime factor
+that is not greater than $p$. Let $p\ge p_6(19,21)$ be such a prime, let
+$(n,d)$ be such a minimal counterexample at $p$, let $q\le p$ be a prime
+factor of $n$, and let $h=n/q$. Let
+\[
+  r=p^{21},\qquad M=9+2\ln r=9+42\ln p,\qquad
+  \kappa=\exp\bigl(-p^{17}/64\bigr) .
+\]
+
+\emph{The random element.} By Proposition~\ref{prop:largeE},
+\begin{equation}\label{eq:Elarge}
+  E_p\bigl(dA(p)\bigr)>p^{19}\qquad\text{for all }
+  A\in\cR_n^{*}(19,r),
+\end{equation}
+and $n>p^{19}$, so that $N>r$. Let $\Xi$ be the random element of
+Lemma~\ref{lem:randominput} for the element $d$ and for $\tau=p$ and
+$\alpha=p^{-3/2}$, and let
+\[
+  Z=\Xi(p),\qquad Y=dZ .
+\]
+By Lemma~\ref{lem:randominput}(a),
+\begin{equation}\label{eq:inputmean}
+  \EE\norm\Xi_1\le2\,p^{-3/2}\,n(p-1) .
+\end{equation}
+By Lemma~\ref{lem:randominput}(b), applied to $f=A(p)$, and
+by~\eqref{eq:Elarge},
+\[
+  \abs[\big]{\EE\,e\bigl(A(p)\,Y/N\bigr)}
+  \le\exp\bigl(-\tfrac1{64}\,p^{-3/2}\,E_p(dA(p))\bigr)\le\kappa
+  \qquad\text{for all } A\in\cR_n^{*}(19,r) .
+\]
+Thus the random element $Y$ satisfies~\eqref{eq:kappa} with $k=19$ and
+with the numbers $r$ and $\kappa$ just defined, and
+Proposition~\ref{prop:digits} applies to it.
+
+\emph{The elements with periodic digits.} Since $h$ is a proper divisor of
+$n$, the image of $d$ in $\ZZ/N_h\ZZ$ is a DO exponent by
+Lemma~\ref{lem:minimal}; let it be $p^{a}+p^{b}$ with $a,b\in\ZZ/h\ZZ$. As
+$d$ is an admissible exponent, it satisfies~\eqref{eq:upper}. Let the sets
+$\mathcal G_i$, $i\in\ZZ/h\ZZ$, be as in Lemma~\ref{lem:periodic}, and let
+$T_i$ be the random variable that is $1$ if $Y_j\le p-4$ for all
+$j\in\mathcal G_i$, and $0$ otherwise. Lemma~\ref{lem:periodic}, applied to
+the values of $\Xi$, shows that
+\[
+  w(Y)+q\sum_{i\in\ZZ/h\ZZ}T_i\ \le\ \frac{n(p-1)}{2}+\norm\Xi_1 .
+\]
+Since $w(Y)=n(p-1)\,\hgt(Y)$, taking expectations and
+using~\eqref{eq:inputmean} gives
+\begin{equation}\label{eq:expectation}
+  n(p-1)\,\EE\,\hgt(Y)+q\sum_{i\in\ZZ/h\ZZ}\PP(T_i=1)
+  \ \le\ n(p-1)\Bigl(\frac12+2\,p^{-3/2}\Bigr) .
+\end{equation}
+
+\emph{The contradiction.} By Proposition~\ref{prop:digits}(a),
+$\EE\,\hgt(Y)\ge\frac12-\frac1r-M\kappa$. Every set $\mathcal G_i$ has at
+most $2q\le2p$ elements. Hence Proposition~\ref{prop:digits}(c), applied
+with $\nu=19$, gives
+\[
+  \PP(T_i=1)\ \ge\ \Bigl(1-\frac3p\Bigr)^{2p}-\frac{6^{20}}{20!}
+  -(2p+1)^{19}\,\delta_{19}\qquad\text{for all } i\in\ZZ/h\ZZ ,
+\]
+where $\delta_{19}=76\,M^{18}/(r+1)+39\,M^{19}\kappa+1/N$. Inserting these
+bounds into~\eqref{eq:expectation} and dividing by $n=qh$, one obtains
+\begin{equation}\label{eq:finalineq}
+  \Bigl(1-\frac3p\Bigr)^{2p}-\frac{6^{20}}{20!}\ \le\
+  (2p+1)^{19}\,\delta_{19}+p\,\Bigl(\frac1r+M\kappa\Bigr)
+  +\frac2{\sqrt p} .
+\end{equation}
+Since $1/N<1/r=p^{-21}$ and $M\ge1$,
+\[
+  (2p+1)^{19}\,\delta_{19}\le(3p)^{19}\,
+  \bigl(77\,M^{18}\,p^{-21}+39\,M^{19}\kappa\bigr) .
+\]
+Thus the right side of~\eqref{eq:finalineq} is bounded by a function of
+$p$ alone. This function tends to $0$ when $p$ tends to infinity, because
+$M=9+42\ln p$ and because $\kappa=\exp(-p^{17}/64)$ decreases faster than
+every power of $p$. The left side of~\eqref{eq:finalineq} tends to
+$e^{-6}-6^{20}/20!$, which is positive by~\eqref{eq:nineteen}.
+As~\eqref{eq:finalineq} holds for arbitrarily large primes $p$, this is a
+contradiction, and the proposition is proved.
+\end{proof}

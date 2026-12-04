@@ -1,0 +1,1227 @@
+\chapter{The lifting theorem}\label{ch:lifting}
+
+In this chapter Theorem~\ref{thm:lifting} and Lemma~\ref{lem:cancellation}
+are proved. Both are deduced from the general form of the lifting theorem
+that was described in Section~\ref{sec:lifting}; it is stated in
+Section~\ref{sec:general} as Theorem~\ref{thm:general}. The proof of
+Theorem~\ref{thm:general} occupies
+Sections~\ref{sec:measures}--\ref{sec:proofgeneral}. It is a proof by
+contradiction: a sequence of subgroups that satisfy the hypotheses for
+primes tending to infinity is considered, and weak limits of probability
+measures on tori are formed. For this reason the proof provides no values
+for the constants. The main step is Lemma~\ref{lem:main}, which excludes
+certain limits. It implies that the subgroup in question is the graph of a
+homomorphism (Section~\ref{sec:graphproperty}) and that this homomorphism
+is given by an integral circulant with bounded coefficients
+(Section~\ref{sec:integralcirculant}). In Section~\ref{sec:transfer} the
+height inequality is transferred to this circulant, to which
+Theorem~\ref{thm:circulant} then applies. Theorem~\ref{thm:lifting} is
+deduced in Section~\ref{sec:proofgeneral}, and
+Lemma~\ref{lem:cancellation} in Section~\ref{sec:cancellation}.
+
+% ======================================================================
+\section{The general form of the lifting theorem}\label{sec:general}
+
+Throughout this chapter $p$ denotes an odd prime, and the notation and
+terminology of Chapter~\ref{ch:digits} are used.
+
+Let $G$ be a finite cyclic group of order $t$. A \emph{circulant on $G$} is
+a linear map of $\RR^{G}$ of the form $\Gamma=\sum_{a\in G}c_aS^{a}$ with
+real numbers $c_a$; it is \emph{integral} if the coefficients $c_a$ are
+integers. The circulants on $\ZZ/t\ZZ$ are the circulants of size $t$ of
+Chapter~\ref{ch:circulants}. If $\varphi\colon\ZZ/t\ZZ\to G$ is an
+isomorphism, then the map
+$\varphi^{*}\colon x\mapsto(x_{\varphi(i)})_{i\in\ZZ/t\ZZ}$ is an
+isomorphism from $\RR^{G}$ onto $\RR^{\ZZ/t\ZZ}$ that preserves heights
+and satisfies $\varphi^{*}S^{\varphi(a)}=S^{a}\varphi^{*}$ for all
+$a\in\ZZ/t\ZZ$. By means of this map the definitions and results of
+Chapter~\ref{ch:circulants} carry over to circulants on $G$. This applies
+in particular to the support of a circulant, to the notion of a
+$\Gamma$-generic vector (Definition~\ref{def:generic}), to
+Theorem~\ref{thm:circulant} and to Proposition~\ref{prop:converse}. An
+integral circulant $\Gamma=\sum_ac_aS^{a}$ on $G$ also acts on
+$(\RR/\ZZ)^{G}$, and by Lemma~\ref{lem:Hgroup}(a) it maps the group
+$H_{G,\sigma}$ into itself for every $\sigma\in G$. Moreover, for
+$\sigma\in G$ and $\sigma_1=\varphi^{-1}(\sigma)$, the map $\varphi^{*}$ of
+Lemma~\ref{lem:pullback} is an isomorphism from $H_{G,\sigma}$ onto
+$H_{\ZZ/t\ZZ,\sigma_1}$; it satisfies
+$\varphi^{*}S^{\varphi(a)}=S^{a}\varphi^{*}$, and it preserves heights,
+lower heights and upper heights, because it only renames the coordinates.
+
+\begin{definition}\label{def:datum}
+Let $r\ge1$ be an integer and $\varepsilon\ge0$ a real number. A
+\emph{lifting datum of index $r$ and defect $\varepsilon$} is a quadruple
+$(p,G,\sigma,U)$ consisting of an odd prime $p$, a finite cyclic group $G$
+whose order is divisible by $r$, an element $\sigma\in G$, and a subgroup
+$U$ of $H_{G,\sigma}\times H_{G,\sigma}$, where $H_{G,\sigma}$ is the group
+of $p$-configurations on $(G,\sigma)$, such that the following conditions
+are satisfied.
+\begin{enumerate}
+\item[\textup{(L1)}] $(S^{a}x,S^{a}y)\in U$ for all $(x,y)\in U$ and all
+  $a\in G$.
+\item[\textup{(L2)}] $\abs U\ge\abs{H_{G,\sigma}}$.
+\item[\textup{(L3)}] $U$ satisfies the height inequality with defect
+  $\varepsilon$.
+\item[\textup{(L4)}] There are elements $i_0,j_0\in G$ such that
+  $(x,\,S^{i_0}x+S^{j_0}x)\in U$ for every configuration
+  $x\in H_{G,\sigma}$ that is constant on the cosets of the subgroup of
+  order $r$ of $G$.
+\end{enumerate}
+\end{definition}
+
+As in Lemma~\ref{lem:pullback}, a family $x\in(\RR/\ZZ)^{G}$ is said to be
+constant on the cosets of a subgroup $K$ of $G$ if $x_{g+b}=x_g$ for all
+$g\in G$ and $b\in K$. It is clear from Definition~\ref{def:defect} that a
+lifting datum of index $r$ and defect $\varepsilon$ is also a lifting datum
+of index $r$ and defect $\varepsilon'$ for every $\varepsilon'\ge\varepsilon$.
+
+\begin{theorem}[General form of the lifting theorem]\label{thm:general}
+For every integer $r\ge1$ there are an integer $p(r)\ge5$ and real numbers
+$\varepsilon(r)>0$ and $M(r)\ge2$ with the following property. Let
+$(p,G,\sigma,U)$ be a lifting datum of index $r$ and defect
+$\varepsilon(r)$ with $p\ge p(r)$, and let $H=H_{G,\sigma}$.
+\begin{enumerate}
+\item[\textup{(a)}] There is an integral circulant
+  $\Gamma=\sum_{a\in G}c_aS^{a}$ on $G$ with $\sum_ac_a=2$ and
+  $\sum_a\abs{c_a}\le M(r)$ such that
+  \[
+    U=\{(x,\Gamma x):\ x\in H\}
+  \]
+  and such that
+  \[
+    \hgt(x)+\hgt(-\Gamma x)\ \ge\ \frac12
+    \qquad\text{for every $\Gamma$-generic vector } x\in\RR^{G}.
+  \]
+\item[\textup{(b)}] If $r=1$, or if $\abs G$ is odd, or if some circulant
+  $\Gamma$ with the properties stated in~\textup{(a)} is invertible, then
+  there are $i,j\in G$ such that
+  \[
+    U=\{(x,\,S^{i}x+S^{j}x):\ x\in H\}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+In particular, $U$ is the graph of a homomorphism from $H$ to $H$ that
+commutes with all shifts; this is the statement that was announced in
+Section~\ref{sec:lifting}. The circulant $\Gamma$ in~(a) is not determined
+by $U$: for example, the integral circulant $p\,S^{0}-S^{\sigma}$ vanishes
+on $H$ by Lemma~\ref{lem:Hgroup}(a).
+
+% ======================================================================
+\section{Probability measures on tori}\label{sec:measures}
+
+Let $m\ge1$ be an integer. The group $(\RR/\ZZ)^{m}$ is compact, and
+$(u,u')\mapsto\max_i\norm{u_i-u'_i}$ is a metric on it that is invariant
+under translations. In this chapter a \emph{measure} on $(\RR/\ZZ)^{m}$ is
+a Borel probability measure. For $u\in\RR/\ZZ$ let
+$e(u)=\exp(2\pi\mathrm i\,\tilde u)$, where $\tilde u$ is any real number
+representing $u$, and for $b\in\ZZ^{m}$ and $u\in(\RR/\ZZ)^{m}$ let
+$b\cdot u=\sum_ib_iu_i\in\RR/\ZZ$. The \emph{Fourier coefficients} of a
+measure $\mu$ on $(\RR/\ZZ)^{m}$ are the numbers
+\[
+  \widehat\mu(b)=\int e(b\cdot u)\,d\mu(u),\qquad b\in\ZZ^{m}.
+\]
+A sequence $(\mu_\nu)_{\nu\ge1}$ of measures on $(\RR/\ZZ)^{m}$
+\emph{converges weakly} to a measure $\mu$ if
+$\int f\,d\mu_\nu\to\int f\,d\mu$ for every continuous function
+$f\colon(\RR/\ZZ)^{m}\to\RR$. The \emph{support} $\supp\mu$ of a measure
+$\mu$ is the set of all points $u$ such that every open neighbourhood of
+$u$ has positive measure. It is a closed set, and $\mu(\supp\mu)=1$,
+because the complement of $\supp\mu$ is the union of countably many open
+sets of measure $0$.
+
+\begin{lemma}\label{lem:weak}
+Let $\mu$ and $\mu_\nu$, $\nu\ge1$, be measures on $(\RR/\ZZ)^{m}$.
+\begin{enumerate}
+\item[\textup{(a)}] The sequence $(\mu_\nu)$ has a subsequence that
+  converges weakly to a measure on $(\RR/\ZZ)^{m}$.
+\item[\textup{(b)}] The sequence $(\mu_\nu)$ converges weakly to $\mu$ if
+  and only if $\widehat{\mu_\nu}(b)\to\widehat\mu(b)$ for every
+  $b\in\ZZ^{m}$. In particular, a measure is determined by its Fourier
+  coefficients.
+\item[\textup{(c)}] Suppose that $(\mu_\nu)$ converges weakly to $\mu$.
+  Then $\limsup_\nu\mu_\nu(A)\le\mu(A)$ for every closed set $A$, and
+  $\liminf_\nu\mu_\nu(O)\ge\mu(O)$ for every open set $O$. Moreover
+  $\int f\,d\mu_\nu\to\int f\,d\mu$ for every bounded Borel function $f$ on
+  $(\RR/\ZZ)^{m}$ whose set of points of discontinuity has $\mu$-measure
+  $0$.
+\item[\textup{(d)}] For $b\in\ZZ^{m}$ one has $\widehat\mu(b)=1$ if and
+  only if $e(b\cdot u)=1$ for all $u\in\supp\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assertions~(a) and~(c) are standard facts about weak convergence;
+see~\cite[Sections~2 and~5]{Bil99}. For~(a) note that on a compact metric
+space every sequence of probability measures is tight.
+
+(b) If $(\mu_\nu)$ converges weakly to $\mu$, then the Fourier coefficients
+converge, because the real and the imaginary part of the function
+$u\mapsto e(b\cdot u)$ are continuous. Conversely, suppose that the Fourier
+coefficients converge. Then $\int P\,d\mu_\nu\to\int P\,d\mu$ for every
+function $P$ that is a real linear combination of real and imaginary parts
+of functions $u\mapsto e(b\cdot u)$. By the Weierstrass approximation
+theorem every continuous function $f\colon(\RR/\ZZ)^{m}\to\RR$ is a uniform
+limit of such functions $P$, and
+\[
+  \abs[\Big]{\int f\,d\mu_\nu-\int f\,d\mu}
+  \le2\sup\abs{f-P}+\abs[\Big]{\int P\,d\mu_\nu-\int P\,d\mu}.
+\]
+Hence $\int f\,d\mu_\nu\to\int f\,d\mu$. If two measures have the same
+Fourier coefficients, the criterion shows that they assign the same
+integral to every continuous function, and therefore they are equal.
+
+(d) The function $f(u)=1-\operatorname{Re}e(b\cdot u)$ is continuous and
+nonnegative, and $\widehat\mu(b)=1$ if and only if $\int f\,d\mu=0$,
+because $\abs{\widehat\mu(b)}\le1$. If $\int f\,d\mu=0$, then the open set
+of all $u$ with $f(u)>0$ has measure $0$ and is therefore disjoint from
+$\supp\mu$. Conversely, if $f$ vanishes on $\supp\mu$, then
+$\int f\,d\mu=0$, because $\mu(\supp\mu)=1$. Finally, $f(u)=0$ if and only
+if $e(b\cdot u)=1$.
+\end{proof}
+
+Random variables are defined on a fixed probability space; probabilities
+and expectations are denoted by $\PP$ and $\EE$. A \emph{random element} of
+a finite set, of a torus $(\RR/\ZZ)^{m}$ or of the interval $[0,1)$ is a
+random variable with values in this set. The \emph{distribution} of a
+random element $X$ of $(\RR/\ZZ)^{m}$ is the measure
+$A\mapsto\PP(X\in A)$; its Fourier coefficients are the numbers
+$\EE\,e(b\cdot X)$. If $X$ and $X'$ are independent random elements of
+$(\RR/\ZZ)^{m}$ with the distributions $\mu$ and $\mu'$, then
+\begin{equation}\label{eq:convolution}
+  \EE\,e\bigl(b\cdot(X+X')\bigr)=\widehat\mu(b)\,\widehat{\mu'}(b)
+  \qquad\text{and}\qquad
+  \EE\,e\bigl(b\cdot(X-X')\bigr)
+  =\widehat\mu(b)\,\overline{\widehat{\mu'}(b)}
+\end{equation}
+for all $b\in\ZZ^{m}$.
+
+The closed subgroups of $\RR/\ZZ$ are $\RR/\ZZ$ itself and, for every
+integer $h\ge1$, the group $L_h$ of all $u\in\RR/\ZZ$ with $hu=0$, which is
+cyclic of order $h$. For a closed subgroup $L$ of $\RR/\ZZ$ let $\lambda_L$
+denote the Haar measure of $L$, regarded as a measure on $\RR/\ZZ$. Thus
+$\lambda_{L_h}$ is the uniform distribution on $L_h$, and
+$\lambda_{\RR/\ZZ}$ is the Lebesgue measure. For $b\in\ZZ$,
+\begin{equation}\label{eq:haar}
+  \widehat{\lambda_L}(b)=
+  \begin{cases}
+    1 & \text{if } bu=0 \text{ for all } u\in L,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+Part~(b) of the following lemma is a simple case of the theorem of Kawada
+and It\^o~\cite{KI40} on the convolution powers of a probability measure on
+a compact group: by~\eqref{eq:convolution} the numbers $\widehat\mu(b)^{k}$
+are the Fourier coefficients of the distribution of a sum of $k$
+independent random elements with the distribution $\mu$, that is, of the
+$k$-th convolution power of $\mu$.
+
+\begin{lemma}\label{lem:haar}
+\begin{enumerate}
+\item[\textup{(a)}] Let $(h_\nu)_{\nu\ge1}$ be a sequence of positive
+  integers with $h_\nu\to\infty$. Then the measures $\lambda_{L_{h_\nu}}$
+  converge weakly to $\lambda_{\RR/\ZZ}$.
+\item[\textup{(b)}] Let $\mu$ be a measure on $\RR/\ZZ$ such that
+  $0\le\widehat\mu(b)\le1$ for all $b\in\ZZ$ and $\widehat\mu(1)<1$, and
+  let $L$ be the closed subgroup of $\RR/\ZZ$ that is generated by
+  $\supp\mu$. Then $L\ne\{0\}$, and
+  $\widehat\mu(b)^{k}\to\widehat{\lambda_L}(b)$ as $k\to\infty$ for every
+  $b\in\ZZ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:haar}, the Fourier coefficient of $\lambda_{L_h}$ at $b$
+is $1$ for $b=0$ and $0$ for $0<\abs b<h$. The assertion therefore follows
+from Lemma~\ref{lem:weak}(b).
+
+(b) Let $b\in\ZZ$. The set of all $u\in\RR/\ZZ$ with $bu=0$ is a closed
+subgroup of $\RR/\ZZ$. By Lemma~\ref{lem:weak}(d), $\widehat\mu(b)=1$ if and
+only if this subgroup contains $\supp\mu$, that is, if and only if it
+contains $L$; by~\eqref{eq:haar} this is the case if and only if
+$\widehat{\lambda_L}(b)=1$. If $\widehat\mu(b)=1$, then
+$\widehat\mu(b)^{k}=1=\widehat{\lambda_L}(b)$ for all $k$. Otherwise
+$0\le\widehat\mu(b)<1$ and $\widehat{\lambda_L}(b)=0$, and
+$\widehat\mu(b)^{k}\to0$. Since $\widehat\mu(1)<1$, the group $L$ contains
+an element $u\ne0$.
+\end{proof}
+
+% ======================================================================
+\section{The main lemma}\label{sec:mainlemma}
+
+The following lemma is the main step in the proof of
+Theorem~\ref{thm:general}. It concerns random elements $(z,w)$ of the
+groups $U$ for which all coordinates of $z$ are close to $0$. In its proof
+a configuration that is constant on the cosets of the subgroup of order $r$
+is added to $z$, as in the first step of the idea that was described in
+Section~\ref{sec:lifting}; for $r=2$ and graphs of multiplications, test
+elements of this kind are used in~\cite[Section~4]{BB25}.
+
+\begin{lemma}\label{lem:main}
+Let $r\ge1$ be an integer. For every $\nu\ge1$ let
+$(p_\nu,G_\nu,\sigma_\nu,U_\nu)$ be a lifting datum of index $r$ and
+defect $\varepsilon_\nu$, let $\kappa_\nu\ge0$ be a real number, and let
+$(z^{(\nu)},w^{(\nu)})$ be a random element of $U_\nu$ with the following
+properties.
+\begin{enumerate}
+\item[\textup{(i)}] For every $a\in G_\nu$ the random elements
+  $(S^{a}z^{(\nu)},S^{a}w^{(\nu)})$ and $(z^{(\nu)},w^{(\nu)})$ of $U_\nu$
+  have the same distribution.
+\item[\textup{(ii)}] $\norm[\big]{z^{(\nu)}_g}\le\kappa_\nu$ for all
+  $g\in G_\nu$.
+\end{enumerate}
+Let $\mu_\nu$ be the distribution of the coordinate $w^{(\nu)}_0$. Suppose
+that $p_\nu\to\infty$, $\varepsilon_\nu\to0$ and $\kappa_\nu\to0$ as
+$\nu\to\infty$, and that the sequence $(\mu_\nu)$ converges weakly to the
+Haar measure $\lambda_L$ of a closed subgroup $L$ of $\RR/\ZZ$. Then
+$L=\{0\}$.
+\end{lemma}
+
+\begin{proof}
+By~(i) every coordinate $w^{(\nu)}_g$, $g\in G_\nu$, has the distribution
+$\mu_\nu$. Suppose that $L\ne\{0\}$. A contradiction will be derived in
+several steps.
+
+\emph{Differences.} For every $\nu$ let $K_\nu$ be the subgroup of order
+$r$ of $G_\nu$, let $i_0$ and $j_0$ be elements of $G_\nu$ as in~(L4), and
+let $g_1,\dots,g_{2r}$ be elements of $G_\nu$ such that $g_1,\dots,g_r$ are
+the elements of the coset $-i_0+K_\nu$ and $g_{r+1},\dots,g_{2r}$ are those
+of the coset $-j_0+K_\nu$. Let $(z',w')$ and $(z'',w'')$ be independent
+random elements of $U_\nu$ that have the distribution of
+$(z^{(\nu)},w^{(\nu)})$, and let
+\[
+  (z,w)=(z'-z'',\,w'-w'').
+\]
+This is a random element of $U_\nu$, because $U_\nu$ is a group. It has
+property~(i), and $\norm{z_g}\le2\kappa_\nu$ for all $g\in G_\nu$. Let
+$\varrho_\nu$ be the distribution of the random element
+$(w'_{g_1},\dots,w'_{g_{2r}})$ of $(\RR/\ZZ)^{2r}$. By
+Lemma~\ref{lem:weak}(a) it may be assumed, after passing to a subsequence,
+that $(\varrho_\nu)$ converges weakly to a measure $\varrho$ on
+$(\RR/\ZZ)^{2r}$. Let $X$ and $X'$ be independent random elements of
+$(\RR/\ZZ)^{2r}$ with the distribution $\varrho$, and let
+\[
+  W=(W_1,\dots,W_{2r})=X-X'.
+\]
+By~\eqref{eq:convolution}, the distribution of
+$(w_{g_1},\dots,w_{g_{2r}})$ has the Fourier coefficients
+$\abs{\widehat{\varrho_\nu}(b)}^{2}$, and the distribution of $W$ has the
+Fourier coefficients $\abs{\widehat\varrho(b)}^{2}$. Hence, by
+Lemma~\ref{lem:weak}(b),
+\begin{equation}\label{eq:panellimit}
+  \text{the distributions of $(w_{g_1},\dots,w_{g_{2r}})$ converge weakly
+  to the distribution of $W$.}
+\end{equation}
+The coordinates of $(w'_{g_1},\dots,w'_{g_{2r}})$ have the distribution
+$\mu_\nu$. Considering the Fourier coefficients of $\varrho_\nu$ at the
+multiples of the unit vectors of $\ZZ^{2r}$, one sees that every coordinate
+of $X$ has the distribution $\lambda_L$. Since
+$\abs{\widehat{\lambda_L}(b)}^{2}=\widehat{\lambda_L}(b)$
+by~\eqref{eq:haar}, it follows from~\eqref{eq:convolution} that
+\begin{equation}\label{eq:Wmarginal}
+  \text{each of the random variables $W_1,\dots,W_{2r}$ has the
+  distribution $\lambda_L$.}
+\end{equation}
+
+\emph{A construction.} Fix $\nu$, and write $p$, $G$, $\sigma$, $U$, $K$,
+$\varepsilon$ for $p_\nu$, $G_\nu$, $\sigma_\nu$, $U_\nu$, $K_\nu$,
+$\varepsilon_\nu$, and $H$ for $H_{G,\sigma}$. Let $\kappa=2\kappa_\nu$, and
+let $\alpha$ and $\delta$ be real numbers with $0<\alpha<\frac12$ and
+$0<\delta\le\alpha/2$. Suppose that
+\begin{equation}\label{eq:nularge}
+  \frac2p+\kappa\ \le\ \frac\alpha2
+  \qquad\text{and}\qquad \kappa\le\frac14 .
+\end{equation}
+Let $(z,w)$ be an element of $U$ such that $\norm{z_g}\le\kappa$ for all
+$g\in G$. For $g\in G$ let
+\[
+  v_g=\fp{w_g+2\alpha},\qquad
+  K_g=(g-i_0+K)\cup(g-j_0+K),\qquad
+  t_g=\tfrac14\min_{g'\in K_g}(1-v_{g'}).
+\]
+Then $0<t_g\le\frac14$, and $t_{g+b}=t_g$ for all $b\in K$, because
+$K_{g+b}=K_g$. Let
+\[
+  a_g=\floor{p(\alpha+t_g)}-1 .
+\]
+By~\eqref{eq:nularge}, $p\alpha\ge4$, and $p(\alpha+t_g)<\frac34p$; hence
+$0\le a_g\le p-1$. The family $a=(a_g)_{g\in G}$ of integers is constant on
+the cosets of $K$. Therefore its value $\tilde x=\Lambda(a)\in H$ is
+constant on the cosets of $K$, because $\lambda_{g+b}(a)=\lambda_g(a)$ for
+$b\in K$. By Lemma~\ref{lem:reading}(c) and the definition of $a_g$,
+\begin{equation}\label{eq:digitbounds}
+  \alpha+t_g-\frac2p\ \le\ \frac{a_g}{p}\ \le\ \lambda_g(a)
+  \ \le\ \frac{a_g+1}{p}\ \le\ \alpha+t_g
+  \qquad\text{for all } g\in G .
+\end{equation}
+By~(L4), $(\tilde x,\,S^{i_0}\tilde x+S^{j_0}\tilde x)\in U$. Hence the
+pair
+\[
+  (x,y)=\bigl(z+\tilde x,\ w+S^{i_0}\tilde x+S^{j_0}\tilde x\bigr)
+\]
+belongs to $U$.
+
+\emph{The coordinates of $x$.} Let $g\in G$, and let $\tilde z_g$ be the
+real number with $\abs{\tilde z_g}=\norm{z_g}$ that represents $z_g$. The
+coordinate $x_g$ is represented by the real number
+$\lambda_g(a)+\tilde z_g$. By~\eqref{eq:digitbounds}
+and~\eqref{eq:nularge},
+\[
+  \frac\alpha2\ \le\ \alpha+t_g-\frac2p-\kappa\ \le\ \lambda_g(a)+\tilde z_g
+  \ \le\ \alpha+t_g+\kappa\ <\ 1 .
+\]
+Hence $\fp{x_g}=\lambda_g(a)+\tilde z_g\ge\delta$, and
+Lemma~\ref{lem:smoothed}(a) gives
+\begin{equation}\label{eq:inputbound}
+  \ufp{x_g}=\fp{x_g}\ \le\ \alpha+t_g+\kappa .
+\end{equation}
+
+\emph{The coordinates of $y$.} For $g\in G$ let
+\[
+  \bar y_g=v_g+t_{g+i_0}+t_{g+j_0} .
+\]
+The element $g$ belongs to $K_{g+i_0}$ and to $K_{g+j_0}$. By the
+definition of the numbers $t_g$ this implies that
+$t_{g+i_0}\le\frac14(1-v_g)$ and $t_{g+j_0}\le\frac14(1-v_g)$, so that
+\begin{equation}\label{eq:ybar}
+  v_g\ <\ \bar y_g\ \le\ \tfrac12(1+v_g)\ <\ 1 .
+\end{equation}
+The coordinate $y_g=w_g+\tilde x_{g+i_0}+\tilde x_{g+j_0}$ is represented
+by the real number
+$v_g-2\alpha+\lambda_{g+i_0}(a)+\lambda_{g+j_0}(a)=\bar y_g-\rho_g$, where
+\[
+  \rho_g=\bigl(\alpha+t_{g+i_0}-\lambda_{g+i_0}(a)\bigr)
+  +\bigl(\alpha+t_{g+j_0}-\lambda_{g+j_0}(a)\bigr),
+  \qquad 0\le\rho_g\le\frac4p ,
+\]
+by~\eqref{eq:digitbounds}. Let $\chi_g=1$ if $v_g>1-2\delta$, and
+$\chi_g=0$ otherwise. Then
+\begin{equation}\label{eq:outputbound}
+  \lfp{y_g}\ \ge\ \bar y_g-\frac4p-\chi_g .
+\end{equation}
+Indeed, if $\chi_g=1$, the right side is negative by~\eqref{eq:ybar}. Let
+$\chi_g=0$. Then $\bar y_g\le\frac12(1+v_g)\le1-\delta$
+by~\eqref{eq:ybar}. If $\bar y_g-\rho_g\ge0$, then
+$\fp{y_g}=\bar y_g-\rho_g\le1-\delta$, and Lemma~\ref{lem:smoothed}(a)
+gives $\lfp{y_g}=\fp{y_g}\ge\bar y_g-4/p$. If $\bar y_g-\rho_g<0$, then
+$\bar y_g-4/p<0\le\lfp{y_g}$.
+
+\emph{The height inequality.} By~(L3),
+$\hgt^{-}_{\delta}(y)-\hgt^{+}_{\delta}(x)\le\frac12+\varepsilon/\delta$.
+The sums $\sum_gt_{g+i_0}$ and $\sum_gt_{g+j_0}$ are equal to $\sum_gt_g$.
+Hence~\eqref{eq:outputbound} and~\eqref{eq:inputbound} give
+\[
+  \hgt^{-}_{\delta}(y)-\hgt^{+}_{\delta}(x)
+  \ \ge\ \frac1{\abs G}\sum_{g\in G}\Bigl(v_g+2t_g-\frac4p-\chi_g\Bigr)
+  -\frac1{\abs G}\sum_{g\in G}\bigl(\alpha+t_g+\kappa\bigr),
+\]
+and therefore
+\begin{equation}\label{eq:pointwise}
+  \frac1{\abs G}\sum_{g\in G}\bigl(v_g+t_g-\chi_g\bigr)
+  \ \le\ \frac12+\alpha+\kappa+\frac4p+\frac{\varepsilon}{\delta} .
+\end{equation}
+
+\emph{Expectations.} Now let $(z,w)$ be the random element of $U$ that was
+defined in the first step, so that $v_g$, $t_g$ and $\chi_g$ are random
+variables. For $g\in G$ the random variables $v_g$, $t_g$ and $\chi_g$
+arise from $v_0$, $t_0$ and $\chi_0$ when $w$ is replaced by $S^{g}w$,
+because $K_g=g+K_0$. By property~(i) they have the same expectations as
+$v_0$, $t_0$ and $\chi_0$, and the same expectations as $v_{g_1}$,
+$t_{g_1}$ and $\chi_{g_1}$. Taking expectations in~\eqref{eq:pointwise}
+therefore gives
+\begin{equation}\label{eq:expect}
+  \EE\,v_{g_1}+\EE\,t_0-\PP\bigl(v_{g_1}>1-2\delta\bigr)
+  \ \le\ \frac12+\alpha+\kappa+\frac4p+\frac{\varepsilon}{\delta} .
+\end{equation}
+This inequality holds for all $\alpha$, $\delta$ as above and for all $\nu$
+that satisfy~\eqref{eq:nularge}.
+
+\emph{Passage to the limit.} For $u\in(\RR/\ZZ)^{2r}$ let
+\[
+  \psi_\alpha(u)=\min_{1\le i\le2r}\bigl(1-\fp{u_i+2\alpha}\bigr) .
+\]
+Since $K_0=\{g_1,\dots,g_{2r}\}$,
+\[
+  v_{g_1}=\fp{w_{g_1}+2\alpha},\qquad
+  t_0=\tfrac14\,\psi_\alpha(w_{g_1},\dots,w_{g_{2r}}) .
+\]
+Let $\alpha$ be such that $\lambda_L(\{-2\alpha\})=0$. The functions
+$u\mapsto\fp{u_1+2\alpha}$ and $\psi_\alpha$ on $(\RR/\ZZ)^{2r}$ are
+bounded, and they are continuous at every point $u$ with $u_i\ne-2\alpha$
+for all $i$. By~\eqref{eq:Wmarginal} the set of the remaining points has
+measure $0$ with respect to the distribution of $W$. Moreover
+$v_{g_1}>1-2\delta$ implies that $\norm{w_{g_1}+2\alpha}\le2\delta$, and
+the set of all $u$ with $\norm{u_1+2\alpha}\le2\delta$ is closed.
+By~\eqref{eq:panellimit} and Lemma~\ref{lem:weak}(c), as $\nu\to\infty$,
+\[
+  \EE\,v_{g_1}\to\EE\fp{W_1+2\alpha}
+  \qquad\text{and}\qquad
+  \EE\,t_0\to\tfrac14\,\EE\,\psi_\alpha(W),
+\]
+and
+\[
+  \limsup_{\nu\to\infty}\PP\bigl(v_{g_1}>1-2\delta\bigr)
+  \ \le\ \PP\bigl(\norm{W_1+2\alpha}\le2\delta\bigr).
+\]
+Since $p_\nu\to\infty$, $\kappa_\nu\to0$ and $\varepsilon_\nu\to0$, the
+conditions~\eqref{eq:nularge} hold for all large $\nu$,
+and~\eqref{eq:expect} gives in the limit
+\[
+  \EE\fp{W_1+2\alpha}+\tfrac14\,\EE\,\psi_\alpha(W)
+  -\PP\bigl(\norm{W_1+2\alpha}\le2\delta\bigr)\ \le\ \frac12+\alpha
+\]
+for every $\delta$ with $0<\delta\le\alpha/2$. As $\delta\to0$, the
+probability on the left tends to $\PP(W_1=-2\alpha)=0$. Consequently
+\begin{equation}\label{eq:limitineq}
+  \EE\fp{W_1+2\alpha}+\tfrac14\,\EE\,\psi_\alpha(W)\ \le\ \frac12+\alpha
+\end{equation}
+for every real number $\alpha$ with $0<\alpha<\frac12$ and
+$\lambda_L(\{-2\alpha\})=0$.
+
+\emph{The case $L=\RR/\ZZ$.} In this case~\eqref{eq:limitineq} holds for
+all $\alpha\in(0,\frac12)$, and $\EE\fp{W_1+2\alpha}=\frac12$
+by~\eqref{eq:Wmarginal}. Thus $\EE\,\psi_\alpha(W)\le4\alpha$. For every
+$u\in(\RR/\ZZ)^{2r}$ one has $\fp{u_i+2\alpha}=\fp{u_i}+2\alpha$ for all
+$i$ as soon as $\alpha$ is small enough, and therefore
+$\psi_\alpha(u)\to\psi_0(u)=\min_i(1-\fp{u_i})$ as $\alpha\to0$. Since
+$0<\psi_\alpha\le1$, the theorem on dominated convergence shows that
+$\EE\,\psi_0(W)=\lim_{\alpha\to0}\EE\,\psi_\alpha(W)=0$. This is
+impossible, because $\psi_0(u)>0$ for all $u$.
+
+\emph{The case $L=L_h$ with $h\ge2$.} Let $0<\alpha<1/(2h)$. Then
+$-2\alpha\notin L$, so that~\eqref{eq:limitineq} holds.
+By~\eqref{eq:Wmarginal}, $W_1$ is uniformly distributed on $L_h$. For
+$u\in L_h$ one has $\fp u\le1-1/h$ and hence
+$\fp{u+2\alpha}=\fp u+2\alpha$. Therefore
+\[
+  \EE\fp{W_1+2\alpha}=\frac1h\sum_{l=0}^{h-1}\frac lh+2\alpha
+  =\frac12-\frac1{2h}+2\alpha ,
+\]
+and~\eqref{eq:limitineq} gives
+$\EE\,\psi_\alpha(W)\le4\bigl(\frac1{2h}-\alpha\bigr)$. On the other hand,
+$\psi_\alpha(0)=1-2\alpha\ge\frac12$, so that
+$\EE\,\psi_\alpha(W)\ge\frac12\,\PP(W=0)$. Letting $\alpha$ tend to
+$1/(2h)$, one obtains $\PP(W=0)=0$. But the measure $\varrho$ is
+concentrated on the finite set $L_h^{2r}$, because the coordinates of $X$
+have the distribution $\lambda_{L_h}$, and therefore
+\[
+  \PP(W=0)=\PP(X=X')=\sum_{u\in L_h^{2r}}\varrho(\{u\})^{2}>0 .
+\]
+This contradiction completes the proof.
+\end{proof}
+
+% ======================================================================
+\section{The graph property}\label{sec:graphproperty}
+
+\begin{proposition}\label{prop:graphprop}
+For every integer $r\ge1$ there are an integer $p_1(r)$ and a real number
+$\varepsilon_1(r)>0$ with the following property. Let $(p,G,\sigma,U)$ be
+a lifting datum of index $r$ and defect $\varepsilon_1(r)$ with
+$p\ge p_1(r)$, and let $H=H_{G,\sigma}$. Then there is a homomorphism
+$F\colon H\to H$ such that
+\[
+  U=\{(x,F(x)):\ x\in H\}
+  \qquad\text{and}\qquad
+  F(S^{a}x)=S^{a}F(x)\quad\text{for all } x\in H,\ a\in G .
+\]
+If $r=1$ and $i_0,j_0\in G$ are as in~\textup{(L4)}, then
+$F(x)=S^{i_0}x+S^{j_0}x$ for all $x\in H$.
+\end{proposition}
+
+\begin{proof}
+For a lifting datum $(p,G,\sigma,U)$ of index $r$ let $Y$ denote the group
+of all $y\in H$ with $(0,y)\in U$. Suppose that $Y=\{0\}$. Then the
+projection $(x,y)\mapsto x$ from $U$ to $H$ is injective, and by~(L2) it is
+bijective. Hence $U$ is the graph of a map $F\colon H\to H$. This map is a
+homomorphism because $U$ is a subgroup, and it commutes with the shifts
+by~(L1). If $r=1$, then~(L4) states that $(x,S^{i_0}x+S^{j_0}x)\in U$ for
+all $x\in H$, so that $F(x)=S^{i_0}x+S^{j_0}x$. It therefore suffices to
+show that there are $p_1(r)$ and $\varepsilon_1(r)>0$ such that
+$Y=\{0\}$ for every lifting datum of index $r$ and defect
+$\varepsilon_1(r)$ with $p\ge p_1(r)$.
+
+Suppose that this is not the case. Then for every $\nu\ge1$ there is a
+lifting datum $(p_\nu,G_\nu,\sigma_\nu,U_\nu)$ of index $r$ and defect
+$1/\nu$ with $p_\nu\ge\nu$ for which the corresponding group $Y_\nu$ is
+different from $\{0\}$. By~(L1) every shift maps $Y_\nu$ into itself, and hence onto
+itself. Let $w^{(\nu)}$ be a uniformly distributed random element of
+$Y_\nu$, and let $z^{(\nu)}=0$. Then $(z^{(\nu)},w^{(\nu)})$ is a random
+element of $U_\nu$ that has the properties~(i) and~(ii) of
+Lemma~\ref{lem:main} with $\kappa_\nu=0$. The map $y\mapsto y_0$ is a
+homomorphism from $Y_\nu$ onto a finite subgroup $L_{h_\nu}$ of $\RR/\ZZ$,
+and the distribution $\mu_\nu$ of $w^{(\nu)}_0$ is the uniform distribution
+$\lambda_{L_{h_\nu}}$ on this subgroup. Moreover $h_\nu\ge2$: there are
+$y\in Y_\nu$ and $g\in G_\nu$ with $y_g\ne0$, and the element $S^{g}y$ of
+$Y_\nu$ has the coordinate $(S^{g}y)_0=y_g$. After passing to a
+subsequence, either there is an integer $h\ge2$ with $h_\nu=h$ for all
+$\nu$, or $h_\nu\to\infty$. In the first case $\mu_\nu=\lambda_{L_h}$ for
+all $\nu$. In the second case $(\mu_\nu)$ converges weakly to
+$\lambda_{\RR/\ZZ}$ by Lemma~\ref{lem:haar}(a). Both cases contradict
+Lemma~\ref{lem:main}.
+\end{proof}
+
+% ======================================================================
+\section{The integral circulant}\label{sec:integralcirculant}
+
+Let $r\ge1$ be an integer, and let $p_1(r)$ and $\varepsilon_1(r)$ be as in
+Proposition~\ref{prop:graphprop}. Let $(p,G,\sigma,U)$ be a lifting datum
+of index $r$ and defect $\varepsilon_1(r)$ with $p\ge p_1(r)$, let
+$H=H_{G,\sigma}$, and let $F\colon H\to H$ be the homomorphism of
+Proposition~\ref{prop:graphprop}. For $j\in G$ let $u^{(j)}\in H$ be the
+elementary configuration at $j$ (Definition~\ref{def:elementary}), and let
+$\theta_j$ be the real number with
+\[
+  -\tfrac12\le\theta_j<\tfrac12
+  \qquad\text{that represents the coordinate } F(u^{(j)})_0\in\RR/\ZZ .
+\]
+Let
+\[
+  \Theta=\sum_{j\in G}\theta_j^{2} .
+\]
+In the situation of Theorem~\ref{thm:lifting}, where $G=\ZZ/n\ZZ$,
+$\sigma=1$ and $U$ is the graph of $d$, Lemma~\ref{lem:units}(c) shows that
+$F(u^{(j)})=x(d\,p^{-1-j})$, so that
+$\Theta=\sum_{g\in\ZZ/n\ZZ}\norm{p^{g}\rep d/N}^{2}$; this is the quantity
+that was considered in Section~\ref{sec:lifting}.
+
+\begin{lemma}\label{lem:thetabound}
+For every integer $r\ge1$ there are an integer $p_2(r)\ge p_1(r)$ and real
+numbers $\varepsilon_2(r)$ and $M_0(r)$ with
+$0<\varepsilon_2(r)\le\varepsilon_1(r)$ such that
+\[
+  p^{2}\,\Theta\ \le\ M_0(r)
+\]
+for every lifting datum $(p,G,\sigma,U)$ of index $r$ and defect
+$\varepsilon_2(r)$ with $p\ge p_2(r)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that the assertion is false. Then for every $\nu\ge1$ there is a
+lifting datum $(p_\nu,G_\nu,\sigma_\nu,U_\nu)$ of index $r$ and defect
+$\varepsilon_\nu=\min\{1/\nu,\varepsilon_1(r)\}$ with
+$p_\nu\ge\max\{\nu,p_1(r)\}$ for which the corresponding number
+$\Theta_\nu$ satisfies $p_\nu^{2}\Theta_\nu>\nu$.
+
+\emph{A random element.} Fix $\nu$, and omit the index $\nu$ from the
+notation. Since $p^{2}\Theta>\nu$, the number $\Theta$ is positive. Let
+\[
+  m=\max\bigl\{1,\ \floor[\big]{1/(2\sqrt\Theta)}\bigr\}.
+\]
+This positive integer has the following properties:
+\begin{equation}\label{eq:mbounds}
+  \frac m{p-1}\le\frac1{p-1}+\frac1{p\sqrt\Theta},\qquad
+  m^{2}\Theta\ge\frac1{16},\qquad
+  \abs{m\theta_j}\le\frac12\quad\text{for all } j\in G .
+\end{equation}
+Indeed, $m\le1+1/(2\sqrt\Theta)$ and $2(p-1)\ge p$, which gives the first
+inequality. If $m=1$, then $1/(2\sqrt\Theta)<2$, hence $\Theta>\frac1{16}$,
+and $\abs{\theta_j}\le\frac12$. If $m\ge2$, then
+$m=\floor{1/(2\sqrt\Theta)}$, so that
+$1/(4\sqrt\Theta)\le m\le1/(2\sqrt\Theta)$; this gives
+$m^{2}\Theta\ge\frac1{16}$ and, since $\abs{\theta_j}\le\sqrt\Theta$, also
+$\abs{m\theta_j}\le\frac12$.
+
+Let $B_j$ and $B'_j$, $j\in G$, be independent random variables each of
+which takes the values $0$ and $1$ with probability $\frac12$, and let
+\[
+  \zeta=\sum_{j\in G}m\,(B_j-B'_j)\,u^{(j)}\ \in H .
+\]
+By Lemma~\ref{lem:units}(b), $\zeta$ is the value of the family
+$\bigl(m(B_j-B'_j)\bigr)_{j\in G}$, which consists of integers of absolute
+value at most $m$. Hence Lemma~\ref{lem:reading}(a) gives
+\begin{equation}\label{eq:zetasmall}
+  \norm{\zeta_g}\le\frac m{p-1}\qquad\text{for all } g\in G .
+\end{equation}
+For $a\in G$, Lemma~\ref{lem:units}(a) shows that
+\[
+  S^{a}\zeta=\sum_{j\in G}m\,(B_j-B'_j)\,u^{(j-a)}
+  =\sum_{j\in G}m\,(B_{j+a}-B'_{j+a})\,u^{(j)} .
+\]
+The family $(B_{j+a},B'_{j+a})_{j\in G}$ has the same distribution as the
+family $(B_j,B'_j)_{j\in G}$. Hence $S^{a}\zeta$ and $\zeta$ have the same
+distribution. Since $F$ commutes with the shifts, the random element
+$(\zeta,F(\zeta))$ of $U$ has property~(i) of Lemma~\ref{lem:main}.
+
+Let $\mu$ be the distribution of the coordinate $F(\zeta)_0$. As $F$ is a
+homomorphism, $F(\zeta)_0$ is represented by the real number
+$\sum_jm(B_j-B'_j)\theta_j$. Therefore, for $b\in\ZZ$,
+\begin{equation}\label{eq:fourierprod}
+  \widehat\mu(b)
+  =\prod_{j\in G}\EE\,e(bm\theta_jB_j)\,\overline{\EE\,e(bm\theta_jB'_j)}
+  =\prod_{j\in G}\abs[\Big]{\frac{1+e(bm\theta_j)}{2}}^{2}
+  =\prod_{j\in G}\cos^{2}(\pi bm\theta_j) .
+\end{equation}
+In particular $0\le\widehat\mu(b)\le1$ for all $b\in\ZZ$. Since
+$\sin(\pi\abs\xi)\ge2\abs\xi$ for all real numbers $\xi$ with
+$\abs\xi\le\frac12$, it follows from~\eqref{eq:fourierprod}
+and~\eqref{eq:mbounds} that
+\begin{equation}\label{eq:firstcoefficient}
+  \widehat\mu(1)=\prod_{j\in G}\bigl(1-\sin^{2}(\pi m\theta_j)\bigr)
+  \le\prod_{j\in G}\bigl(1-4m^{2}\theta_j^{2}\bigr)
+  \le\exp(-4m^{2}\Theta)\le e^{-1/4} .
+\end{equation}
+
+\emph{A limit.} The index $\nu$ is now restored: the objects just
+constructed are denoted by $m_\nu$, $\zeta^{(\nu)}$, $F_\nu$ and $\mu_\nu$.
+Since $p_\nu\to\infty$ and $p_\nu\sqrt{\Theta_\nu}>\sqrt\nu$, the first
+inequality in~\eqref{eq:mbounds} shows that
+\begin{equation}\label{eq:mnu}
+  \frac{m_\nu}{p_\nu-1}\longrightarrow0\qquad(\nu\to\infty).
+\end{equation}
+By Lemma~\ref{lem:weak}(a) there is an infinite set $\mathcal N$ of
+indices such that $\mu_\nu$ converges weakly to a measure $\mu$ on
+$\RR/\ZZ$ as $\nu\to\infty$ in $\mathcal N$. By Lemma~\ref{lem:weak}(b)
+and by~\eqref{eq:fourierprod} and~\eqref{eq:firstcoefficient},
+$0\le\widehat\mu(b)\le1$ for all $b\in\ZZ$, and
+$\widehat\mu(1)\le e^{-1/4}<1$. Let $L$ be the closed subgroup of
+$\RR/\ZZ$ that is generated by $\supp\mu$. By Lemma~\ref{lem:haar}(b),
+\begin{equation}\label{eq:powers}
+  L\ne\{0\}\qquad\text{and}\qquad
+  \widehat\mu(b)^{k}\to\widehat{\lambda_L}(b)\quad(k\to\infty)
+  \quad\text{for every } b\in\ZZ .
+\end{equation}
+
+\emph{Sums of independent copies.} For every integer $k\ge1$ choose an
+index $\nu_k\in\mathcal N$ such that $\nu_1<\nu_2<\cdots$ and
+\begin{equation}\label{eq:choice}
+  \frac{k\,m_{\nu_k}}{p_{\nu_k}-1}\le\frac1k,\qquad
+  \abs[\big]{\widehat{\mu_{\nu_k}}(b)^{k}-\widehat\mu(b)^{k}}\le\frac1k
+  \quad\text{for all } b\in\ZZ \text{ with } \abs b\le k .
+\end{equation}
+This is possible: for fixed $k$ both conditions hold for all sufficiently
+large $\nu\in\mathcal N$, the first one by~\eqref{eq:mnu}, the second one
+because $\widehat{\mu_\nu}(b)\to\widehat\mu(b)$ for every $b$. Let
+$\zeta_{(1)},\dots,\zeta_{(k)}$ be independent random elements of
+$H_{G_{\nu_k},\sigma_{\nu_k}}$ that have the distribution of
+$\zeta^{(\nu_k)}$, and let
+\[
+  z^{[k]}=\zeta_{(1)}+\dots+\zeta_{(k)},\qquad
+  w^{[k]}=F_{\nu_k}\bigl(z^{[k]}\bigr).
+\]
+Then $(z^{[k]},w^{[k]})$ is a random element of $U_{\nu_k}$. It has
+property~(i) of Lemma~\ref{lem:main}, because each of the independent
+random elements $(\zeta_{(l)},F_{\nu_k}(\zeta_{(l)}))$, $1\le l\le k$, has
+this property.
+By~\eqref{eq:zetasmall} and~\eqref{eq:choice},
+$\norm[\big]{z^{[k]}_g}\le k\,m_{\nu_k}/(p_{\nu_k}-1)\le1/k$ for all $g$.
+The coordinate $w^{[k]}_0$ is the sum of the independent random variables
+$F_{\nu_k}(\zeta_{(l)})_0$, $1\le l\le k$, each of which has the distribution
+$\mu_{\nu_k}$. By~\eqref{eq:convolution} its distribution has the Fourier
+coefficients $\widehat{\mu_{\nu_k}}(b)^{k}$, and by~\eqref{eq:choice}
+and~\eqref{eq:powers} these tend to $\widehat{\lambda_L}(b)$ as
+$k\to\infty$, for every $b\in\ZZ$. By Lemma~\ref{lem:weak}(b) the
+distributions of the coordinates $w^{[k]}_0$ converge weakly to
+$\lambda_L$.
+
+Thus the lifting data with the indices $\nu_k$, $k\ge1$, whose primes tend
+to infinity and whose defects tend to $0$, and the random elements
+$(z^{[k]},w^{[k]})$ satisfy the hypotheses of Lemma~\ref{lem:main} with the
+bounds $1/k$ in place of $\kappa_\nu$. The lemma shows that $L=\{0\}$,
+which contradicts~\eqref{eq:powers}.
+\end{proof}
+
+\begin{proposition}\label{prop:intcirc}
+For every integer $r\ge1$ there are an integer $p_3(r)$ and real numbers
+$\varepsilon_2(r)>0$ and $M(r)\ge2$ with the following property. Let
+$(p,G,\sigma,U)$ be a lifting datum of index $r$ and defect
+$\varepsilon_2(r)$ with $p\ge p_3(r)$, and let $H=H_{G,\sigma}$. Then
+there is an integral circulant $\Gamma=\sum_{a\in G}c_aS^{a}$ on $G$ with
+\[
+  \sum_{a\in G}c_a=2,\qquad\sum_{a\in G}\abs{c_a}\le M(r),\qquad
+  U=\{(x,\Gamma x):\ x\in H\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $p_2(r)$, $\varepsilon_2(r)$ and $M_0(r)$ be as in
+Lemma~\ref{lem:thetabound}, and let
+\[
+  M(r)=\max\{2,\,4M_0(r)\},\qquad p_3(r)=\max\{p_2(r),\,M(r)+4\}.
+\]
+Let $(p,G,\sigma,U)$ be a lifting datum of index $r$ and defect
+$\varepsilon_2(r)$ with $p\ge p_3(r)$, and let $F$, $\theta_j$ and $\Theta$
+be as at the beginning of this section. For $a\in G$ let
+\[
+  c_a=p\,\theta_a-\theta_{a-\sigma} .
+\]
+
+\emph{The numbers $c_a$ are integers.} By Lemma~\ref{lem:units}(a),
+$p\,u^{(a)}=u^{(a-\sigma)}$, hence $p\,F(u^{(a)})=F(u^{(a-\sigma)})$.
+Comparing the coordinates at $0$, one sees that $p\,\theta_a$ and
+$\theta_{a-\sigma}$ represent the same element of $\RR/\ZZ$. Thus
+$c_a\in\ZZ$. Since $c_a^{2}\le2p^{2}\theta_a^{2}+2\theta_{a-\sigma}^{2}$,
+Lemma~\ref{lem:thetabound} gives
+\begin{equation}\label{eq:cbound}
+  \sum_{a\in G}\abs{c_a}\le\sum_{a\in G}c_a^{2}\le2(p^{2}+1)\,\Theta
+  \le4p^{2}\,\Theta\le4M_0(r)\le M(r).
+\end{equation}
+
+\emph{The graph of $\Gamma$.} Let $\Gamma=\sum_{a\in G}c_aS^{a}$, and let
+$x\in H$. By Lemma~\ref{lem:units}(b), $x=\sum_{a}D_a(x)\,u^{(a)}$, so that
+the coordinate $F(x)_0$ is represented by the real number
+$\sum_aD_a(x)\,\theta_a$. By the definition of the digits,
+\[
+  \sum_{a\in G}D_a(x)\,\theta_a
+  =\sum_{a\in G}\bigl(p\fp{x_a}-\fp{x_{a+\sigma}}\bigr)\theta_a
+  =\sum_{a\in G}\fp{x_a}\bigl(p\,\theta_a-\theta_{a-\sigma}\bigr)
+  =\sum_{a\in G}c_a\fp{x_a},
+\]
+and the last sum represents the coordinate $(\Gamma x)_0$. Thus
+$F(x)_0=(\Gamma x)_0$ for all $x\in H$. For $g\in G$ it follows that
+\[
+  F(x)_g=\bigl(S^{g}F(x)\bigr)_0=F(S^{g}x)_0=(\Gamma S^{g}x)_0
+  =(\Gamma x)_g .
+\]
+Hence $F(x)=\Gamma x$ for all $x\in H$, and $U=\{(x,\Gamma x):x\in H\}$.
+
+\emph{The sum of the coefficients.} Let $\omega\in(\RR/\ZZ)^{G}$ be the
+family all of whose coordinates are equal to the class of $1/(p-1)$. Since
+$p/(p-1)=1+1/(p-1)$, this family is a configuration, and it is constant on
+the cosets of every subgroup of $G$. By~(L4),
+$(\omega,\,S^{i_0}\omega+S^{j_0}\omega)=(\omega,2\omega)$ belongs to $U$, so
+that $\Gamma\omega=2\omega$. All coordinates of $\Gamma\omega$ are equal to
+the class of $\sum_ac_a/(p-1)$. Hence $\sum_ac_a\equiv2\pmod{p-1}$.
+By~\eqref{eq:cbound}, $\abs{\sum_ac_a-2}\le M(r)+2<p-1$, and therefore
+$\sum_ac_a=2$.
+\end{proof}
+
+% ======================================================================
+\section{The inequality for the circulant}\label{sec:transfer}
+
+It remains to show that the circulant of Proposition~\ref{prop:intcirc}
+satisfies the hypothesis of Theorem~\ref{thm:circulant}. The height
+inequality with defect $\varepsilon$ yields this hypothesis only up to an
+error. The error is removed by comparing circulants that belong to
+different primes; the cyclic groups on which they are defined may have
+different orders.
+
+\begin{proposition}\label{prop:transfer}
+Let $M\ge1$ be a real number. For every $\nu\ge1$ let $p_\nu$ be an odd
+prime, $t_\nu\ge1$ an integer, $\sigma_\nu$ an element of
+$\ZZ/t_\nu\ZZ$, $\varepsilon_\nu\ge0$ a real number, and $\Gamma_\nu$ an
+integral circulant of size $t_\nu$ such that the sum of the absolute values
+of its coefficients is at most $M$. Let $H_\nu$ be the group of
+$p_\nu$-configurations on $(\ZZ/t_\nu\ZZ,\sigma_\nu)$. Suppose that for
+every $\nu$ the set
+\[
+  \{(x,\Gamma_\nu x):\ x\in H_\nu\}
+\]
+satisfies the height inequality with defect $\varepsilon_\nu$, and that
+$p_\nu\to\infty$ and $\varepsilon_\nu\to0$ as $\nu\to\infty$. Then for all
+but finitely many $\nu$,
+\begin{equation}\label{eq:transfergoal}
+  \hgt(x)+\hgt(-\Gamma_\nu x)\ \ge\ \frac12
+  \qquad\text{for every $\Gamma_\nu$-generic vector }
+  x\in\RR^{\ZZ/t_\nu\ZZ}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose that~\eqref{eq:transfergoal} fails for infinitely many $\nu$.
+After passing to a subsequence it may be assumed that it fails for all
+$\nu$. The zero circulant has no generic vectors and therefore
+satisfies~\eqref{eq:transfergoal}; hence $\Gamma_\nu\ne0$ for all $\nu$.
+The support of $\Gamma_\nu$ has at most $M$ elements, and the nonzero
+coefficients of $\Gamma_\nu$ are integers of absolute value at most $M$.
+After passing to a further subsequence it may therefore be assumed that
+there are an integer $s\ge1$ and nonzero integers $c_1,\dots,c_s$ with
+$\sum_i\abs{c_i}\le M$ such that for every $\nu$
+\begin{equation}\label{eq:commonshape}
+  \Gamma_\nu=\sum_{i=1}^{s}c_i\,S^{h_{i,\nu}}
+  \qquad\text{with elements } h_{1,\nu},\dots,h_{s,\nu}\in\ZZ/t_\nu\ZZ .
+\end{equation}
+
+\emph{A limit measure.} For an integer $t\ge1$ and $a\in\ZZ/t\ZZ$ let
+$a/t$ denote the class in $\RR/\ZZ$ of $\tilde a/t$, where $\tilde a$ is
+any integer representing $a$. Let
+\[
+  \vartheta_\nu=\bigl(h_{1,\nu}/t_\nu,\dots,h_{s,\nu}/t_\nu\bigr)
+  \in(\RR/\ZZ)^{s} .
+\]
+The multiples $q\,\vartheta_\nu$, $q\in\ZZ$, form a finite subgroup of
+$(\RR/\ZZ)^{s}$; let $\mu_\nu$ be the uniform distribution on this
+subgroup. For $m\in\ZZ^{s}$ the function $u\mapsto e(m\cdot u)$ is a
+character of this subgroup, and therefore
+\begin{equation}\label{eq:char}
+  \widehat{\mu_\nu}(m)=
+  \begin{cases}
+    1 & \text{if } m\cdot\vartheta_\nu=0,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+By Lemma~\ref{lem:weak}(a) it may be assumed, after passing to a
+subsequence, that $(\mu_\nu)$ converges weakly to a measure $\mu$ on
+$(\RR/\ZZ)^{s}$. By Lemma~\ref{lem:weak}(b) and~\eqref{eq:char},
+$\widehat\mu(m)\in\{0,1\}$ for all $m\in\ZZ^{s}$, and for every
+$m\in\ZZ^{s}$
+\begin{equation}\label{eq:eventually}
+  \widehat{\mu_\nu}(m)=\widehat\mu(m)
+  \qquad\text{for all sufficiently large } \nu .
+\end{equation}
+Let $R$ be the set of all $m\in\ZZ^{s}$ with $\widehat\mu(m)=1$. By
+Lemma~\ref{lem:weak}(d), $R$ consists of those $m$ for which
+$e(m\cdot u)=1$ for all $u\in\supp\mu$; hence $R$ is a subgroup of
+$\ZZ^{s}$. Every subgroup of $\ZZ^{s}$ is generated by finitely many
+elements. Applying~\eqref{eq:eventually} and~\eqref{eq:char} to generators
+of $R$, one obtains an index $\nu_0$ such that
+\begin{equation}\label{eq:annihilate}
+  m\cdot\vartheta_\nu=0
+  \qquad\text{for all } m\in R \text{ and all } \nu\ge\nu_0 .
+\end{equation}
+
+Fix an index $\nu_*\ge\nu_0$, and write $t_*$, $\Gamma_*$, $h_{i,*}$ and
+$\vartheta_*$ for $t_{\nu_*}$, $\Gamma_{\nu_*}$, $h_{i,\nu_*}$ and
+$\vartheta_{\nu_*}$. It will be shown that $\Gamma_*$
+satisfies~\eqref{eq:transfergoal}. This contradicts the assumption and
+proves the proposition.
+
+\emph{Invariance of $\mu$.} Let $\mu'$ be the image of $\mu$ under the
+translation $u\mapsto u+\vartheta_*$. Then
+$\widehat{\mu'}(m)=e(m\cdot\vartheta_*)\,\widehat\mu(m)$ for all
+$m\in\ZZ^{s}$. If $\widehat\mu(m)=0$, then $\widehat{\mu'}(m)=0$. If
+$\widehat\mu(m)=1$, then $m\in R$, and $e(m\cdot\vartheta_*)=1$
+by~\eqref{eq:annihilate}. Thus $\mu'$ and $\mu$ have the same Fourier
+coefficients, and $\mu'=\mu$ by Lemma~\ref{lem:weak}(b). Consequently
+$\supp\mu$ is mapped onto itself by the translation
+$u\mapsto u+\vartheta_*$.
+
+\emph{Approximation of $\vartheta_*$.} Let $0<\eta<\frac12$. Choose a point
+$u_0\in\supp\mu$; then $u_0+\vartheta_*\in\supp\mu$. Let $O$ and $O'$ be
+the open balls of radius $\eta/(2t_*)$ around $u_0$ and around
+$u_0+\vartheta_*$, with respect to the metric of
+Section~\ref{sec:measures}. Both have positive $\mu$-measure. By
+Lemma~\ref{lem:weak}(c), $\mu_\nu(O)>0$ and $\mu_\nu(O')>0$ for all
+sufficiently large $\nu$. For such $\nu$ there are integers $q'$ and $q''$
+with $q'\vartheta_\nu\in O$ and $q''\vartheta_\nu\in O'$, and the integer
+$q=q''-q'$ satisfies
+\begin{equation}\label{eq:approx}
+  \norm[\Big]{\frac{q\,h_{i,\nu}}{t_\nu}-\frac{h_{i,*}}{t_*}}
+  <\frac\eta{t_*}\qquad\text{for } 1\le i\le s .
+\end{equation}
+
+\emph{A map from $\ZZ/t_\nu\ZZ$ to $\ZZ/t_*\ZZ$.} Fix an index $\nu$ and an
+integer $q$ for which~\eqref{eq:approx} holds, and write $t$, $p$,
+$\varepsilon$, $\Gamma$, $h_i$ and $H$ for $t_\nu$, $p_\nu$,
+$\varepsilon_\nu$, $\Gamma_\nu$, $h_{i,\nu}$ and $H_\nu$. For a real number
+$V$ with $0\le V<1$ and for $g\in\ZZ/t\ZZ$ let
+\[
+  \phi_g=\fp{V+qg/t}\in[0,1),\qquad
+  \ell_g=\floor{t_*\phi_g}\in\{0,1,\dots,t_*-1\},
+\]
+and regard $\ell_g$ as an element of $\ZZ/t_*\ZZ$. An element
+$g\in\ZZ/t\ZZ$ is called \emph{good} for $V$ if
+\[
+  \ell_{g+h_i}=\ell_g+h_{i,*}\quad\text{in }\ZZ/t_*\ZZ
+  \qquad\text{for } 1\le i\le s .
+\]
+Let $V$ be a uniformly distributed random element of $[0,1)$. Then, for
+every $g\in\ZZ/t\ZZ$, the random element $\ell_g$ of $\ZZ/t_*\ZZ$ is
+uniformly distributed, and
+\begin{equation}\label{eq:goodprob}
+  \PP(g\text{ is not good for }V)\ \le\ s\,\eta .
+\end{equation}
+To prove this, note first that $\phi_g$ is uniformly distributed on
+$[0,1)$. Hence so is the number $f_g=t_*\phi_g-\ell_g=\fp{t_*\phi_g}$, and
+$\ell_g$ is uniformly distributed on $\{0,\dots,t_*-1\}$. Let
+$1\le i\le s$, and let $\tilde h_i\in\{0,\dots,t_*-1\}$ be the integer that
+represents $h_{i,*}$. By~\eqref{eq:approx} there is a real number $\beta_i$
+with $\abs{\beta_i}<\eta/t_*$ such that $q\,h_i/t$ is the class of
+$\tilde h_i/t_*+\beta_i$. Then $\phi_{g+h_i}$ is the fractional part of
+the real number
+\[
+  \phi_g+\frac{\tilde h_i}{t_*}+\beta_i
+  =\frac{\ell_g+\tilde h_i+f_g+t_*\beta_i}{t_*} .
+\]
+Suppose that $0\le f_g+t_*\beta_i<1$. Then the integral part of
+$t_*(\phi_g+\tilde h_i/t_*+\beta_i)$ is $\ell_g+\tilde h_i$. Since a real
+number and its fractional part differ by an integer, it follows that
+$\ell_{g+h_i}\equiv\ell_g+\tilde h_i\pmod{t_*}$. Thus
+$\ell_{g+h_i}=\ell_g+h_{i,*}$ unless $f_g<-t_*\beta_i$ or
+$f_g\ge1-t_*\beta_i$. As $\abs{t_*\beta_i}<\eta$, the set of all
+$f\in[0,1)$ that satisfy one of these two inequalities is an interval of
+length less than $\eta$. Since $f_g$ is uniformly distributed, the
+probability that $\ell_{g+h_i}\ne\ell_g+h_{i,*}$ is at most $\eta$, and
+\eqref{eq:goodprob} follows by summation over $i$.
+
+\emph{A configuration.} Let $x\in\RR^{\ZZ/t_*\ZZ}$ be a $\Gamma_*$-generic
+vector. Choose a real number $\delta$ with $0<\delta<\frac12$ such that
+\begin{equation}\label{eq:deltachoice}
+  \delta\le\norm{x_l}\quad\text{and}\quad
+  \delta\le\norm{(\Gamma_*x)_l}
+  \qquad\text{for all } l\in\ZZ/t_*\ZZ ;
+\end{equation}
+this is possible because $x$ is $\Gamma_*$-generic. Then
+$\delta\le\fp{x_l}\le1-\delta$ and
+$\delta\le\fp{(\Gamma_*x)_l}\le1-\delta$, and Lemma~\ref{lem:smoothed}(a)
+gives
+\begin{equation}\label{eq:nojump}
+  \ufp{x_l}=\fp{x_l},\qquad
+  \lfp{(\Gamma_*x)_l}=\fp{(\Gamma_*x)_l}
+  \qquad\text{for all } l\in\ZZ/t_*\ZZ .
+\end{equation}
+Let $0\le V<1$, and for $g\in\ZZ/t\ZZ$ let
+\[
+  a_g=\floor{p\fp{x_{\ell_g}}} .
+\]
+Then $0\le a_g\le p-1$. Let $\zeta=\Lambda(a)\in H$ be the value of the
+family $a=(a_g)_{g\in\ZZ/t\ZZ}$. By Lemma~\ref{lem:reading}(c) the numbers
+$\lambda_g(a)$ and $\fp{x_{\ell_g}}$ both lie in the interval
+$[a_g/p,(a_g+1)/p]$. Hence
+\begin{equation}\label{eq:firstdigit}
+  \norm{\zeta_g-x_{\ell_g}}\le\frac1p
+  \qquad\text{for all } g\in\ZZ/t\ZZ ,
+\end{equation}
+where $x_{\ell_g}$ stands for the class of the real number $x_{\ell_g}$ in
+$\RR/\ZZ$.
+
+Let $g\in\ZZ/t\ZZ$ be good for $V$. By~\eqref{eq:commonshape},
+$(\Gamma\zeta)_g=\sum_ic_i\,\zeta_{g+h_i}$, and by~\eqref{eq:firstdigit}
+the coordinate $\zeta_{g+h_i}$ differs from the class of
+$x_{\ell_{g+h_i}}=x_{\ell_g+h_{i,*}}$ by an element of norm at most $1/p$.
+As $\sum_ic_i\,x_{\ell_g+h_{i,*}}=(\Gamma_*x)_{\ell_g}$
+by~\eqref{eq:commonshape}, it follows that
+$\norm{(\Gamma\zeta)_g-(\Gamma_*x)_{\ell_g}}\le M/p$. Now
+Lemma~\ref{lem:smoothed}(c), together with~\eqref{eq:firstdigit}
+and~\eqref{eq:nojump}, gives
+\[
+  \lfp{(\Gamma\zeta)_g}-\ufp{\zeta_g}\ \ge\
+  \fp{(\Gamma_*x)_{\ell_g}}-\fp{x_{\ell_g}}-\frac{M+1}{p\,\delta}
+  \qquad\text{if $g$ is good for $V$.}
+\]
+If $g$ is not good for $V$, then
+\[
+  \lfp{(\Gamma\zeta)_g}-\ufp{\zeta_g}\ \ge\ -1\ \ge\
+  \fp{(\Gamma_*x)_{\ell_g}}-\fp{x_{\ell_g}}-2 .
+\]
+The pair $(\zeta,\Gamma\zeta)$ belongs to a set that satisfies the height
+inequality with defect $\varepsilon$. Therefore
+$\hgt^{-}_{\delta}(\Gamma\zeta)-\hgt^{+}_{\delta}(\zeta)
+\le\frac12+\varepsilon/\delta$. Let $b(V)$ denote the number of elements of
+$\ZZ/t\ZZ$ that are not good for $V$. The last two estimates yield
+\begin{equation}\label{eq:transferineq}
+  \frac1t\sum_{g\in\ZZ/t\ZZ}
+  \bigl(\fp{(\Gamma_*x)_{\ell_g}}-\fp{x_{\ell_g}}\bigr)
+  \ \le\ \frac12+\frac{\varepsilon}{\delta}+\frac{M+1}{p\,\delta}
+  +\frac{2\,b(V)}t .
+\end{equation}
+
+\emph{Conclusion.} The inequality~\eqref{eq:transferineq} holds for every
+$V\in[0,1)$, and both sides are piecewise constant functions of $V$. Let
+$V$ be a uniformly distributed random element of $[0,1)$, and take
+expectations. By~\eqref{eq:goodprob}, for every $g\in\ZZ/t\ZZ$,
+\[
+  \EE\bigl(\fp{(\Gamma_*x)_{\ell_g}}-\fp{x_{\ell_g}}\bigr)
+  =\frac1{t_*}\sum_{l\in\ZZ/t_*\ZZ}
+  \bigl(\fp{(\Gamma_*x)_l}-\fp{x_l}\bigr)
+  =\hgt(\Gamma_*x)-\hgt(x),
+\]
+and $\EE\,b(V)\le t\,s\,\eta$. Hence
+\[
+  \hgt(\Gamma_*x)-\hgt(x)\ \le\ \frac12
+  +\frac{\varepsilon_\nu}{\delta}+\frac{M+1}{p_\nu\,\delta}+2s\,\eta .
+\]
+This holds for every $\eta\in(0,\frac12)$ and all sufficiently large
+$\nu$. Letting first $\nu$ tend to infinity and then $\eta$ tend to $0$,
+one obtains $\hgt(\Gamma_*x)-\hgt(x)\le\frac12$. Since no coordinate of
+$\Gamma_*x$ is an integer, $\hgt(-\Gamma_*x)=1-\hgt(\Gamma_*x)$, and
+therefore $\hgt(x)+\hgt(-\Gamma_*x)\ge\frac12$. As $x$ was an arbitrary
+$\Gamma_*$-generic vector, $\Gamma_*$ satisfies~\eqref{eq:transfergoal}.
+\end{proof}
+
+% ======================================================================
+\section{Proof of the lifting theorem}\label{sec:proofgeneral}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $r\ge1$, and let $p_3(r)$, $\varepsilon_2(r)$ and $M(r)$ be as in
+Proposition~\ref{prop:intcirc}. For a lifting datum $(p,G,\sigma,U)$ of
+index $r$ and defect $\varepsilon_2(r)$ with $p\ge p_3(r)$ let
+$\Gamma=\sum_{a\in G}c_aS^{a}$ be the integral circulant with the
+coefficients $c_a=p\,\theta_a-\theta_{a-\sigma}$ that was constructed in
+the proof of Proposition~\ref{prop:intcirc}. It has all the properties
+stated in~(a), except possibly the last one. It is claimed that there are
+an integer $p(r)\ge\max\{p_3(r),5\}$ and a real number $\varepsilon(r)$
+with $0<\varepsilon(r)\le\varepsilon_2(r)$ such that
+\begin{equation}\label{eq:finalgoal}
+  \hgt(x)+\hgt(-\Gamma x)\ \ge\ \frac12
+  \qquad\text{for every $\Gamma$-generic vector } x\in\RR^{G}
+\end{equation}
+whenever the lifting datum has defect $\varepsilon(r)$ and $p\ge p(r)$.
+
+Suppose that this is not the case. Then for every $\nu\ge1$ there is a
+lifting datum $(p_\nu,G_\nu,\sigma_\nu,U_\nu)$ of index $r$ and defect
+$\varepsilon_\nu=\min\{1/\nu,\varepsilon_2(r)\}$ with
+$p_\nu\ge\max\{\nu,p_3(r),5\}$ whose circulant $\Gamma_\nu$ does not
+satisfy~\eqref{eq:finalgoal}. Let $t_\nu$ be the order of $G_\nu$, and
+choose an isomorphism $\varphi_\nu\colon\ZZ/t_\nu\ZZ\to G_\nu$. As
+explained at the beginning of Section~\ref{sec:general}, $\varphi_\nu$
+transforms $\Gamma_\nu$ into an integral circulant $\Gamma'_\nu$ of size
+$t_\nu$ with the same coefficients in a different order, and it transforms
+$U_\nu$ into the set of all pairs $(x,\Gamma'_\nu x)$, where $x$ runs
+through the group of $p_\nu$-configurations on
+$(\ZZ/t_\nu\ZZ,\varphi_\nu^{-1}(\sigma_\nu))$. By~(L3) this set satisfies
+the height inequality with defect $\varepsilon_\nu$. Thus the hypotheses of
+Proposition~\ref{prop:transfer} are satisfied with $M=M(r)$, and the
+proposition shows that $\Gamma'_\nu$ satisfies~\eqref{eq:transfergoal} for
+all but finitely many $\nu$. Then $\Gamma_\nu$
+satisfies~\eqref{eq:finalgoal} for these $\nu$, which is a contradiction.
+This proves~(a).
+
+(b) Let $\Gamma$ be a circulant with the properties stated in~(a). If
+$\abs G$ is odd or $\Gamma$ is invertible, then
+Theorem~\ref{thm:circulant}, in the form for circulants on $G$, shows that
+$\Gamma=S^{i}+S^{j}$ for some $i,j\in G$. If $r=1$, the assertion is
+contained in Proposition~\ref{prop:graphprop}, because
+$p(r)\ge p_1(r)$ and $\varepsilon(r)\le\varepsilon_1(r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lifting}]
+Let $r\ge1$, and let $p(r)$ be as in Theorem~\ref{thm:general}. Let
+$p\ge p(r)$ be a prime, let $h\ge1$ be an integer, $n=rh$ and $N=N_n$, and
+let $d\in\ZZ/N\ZZ$ be an admissible exponent whose image $d'$ in
+$\ZZ/N_h\ZZ$ is a DO exponent. By Proposition~\ref{prop:graph}(b), applied
+to $d'$, there are $i',j'\in\ZZ/h\ZZ$ such that the graph $U_{d'}$ of $d'$
+is the set of all pairs $(x',\,S^{i'}x'+S^{j'}x')$ with $x'\in H_h$.
+
+\emph{The graph of $d$ is a lifting datum.} It is claimed that
+$(p,\ZZ/n\ZZ,1,U_d)$ is a lifting datum of index $r$ and defect $0$.
+Conditions~(L1) and~(L2) hold by Proposition~\ref{prop:graph}(a),
+and~(L3) holds by Proposition~\ref{prop:graph}(c). Let
+$\pi\colon\ZZ/n\ZZ\to\ZZ/h\ZZ$ be the reduction modulo $h$; its kernel is
+the subgroup of order $r$ of $\ZZ/n\ZZ$. Choose $i_0,j_0\in\ZZ/n\ZZ$ with
+$\pi(i_0)=i'$ and $\pi(j_0)=j'$. Let $x\in H_n$ be constant on the cosets
+of the kernel of $\pi$. By Lemma~\ref{lem:pullback}(b), $x=\pi^{*}x'$ for
+some $x'\in H_h$, and by Lemma~\ref{lem:pullback}(a),
+\[
+  S^{i_0}x+S^{j_0}x=\pi^{*}\bigl(S^{i'}x'+S^{j'}x'\bigr).
+\]
+Since $(x',\,S^{i'}x'+S^{j'}x')\in U_{d'}$,
+Proposition~\ref{prop:graph}(d) shows that
+$(x,\,S^{i_0}x+S^{j_0}x)\in U_d$. This is~(L4).
+
+\emph{A circulant.} By Theorem~\ref{thm:general}(a) there is an integral
+circulant $\Gamma=\sum_{a\in\ZZ/n\ZZ}c_aS^{a}$ of size $n$, with the
+properties stated there, such that $U_d$ is the set of all pairs
+$(x,\Gamma x)$ with $x\in H_n$. By Proposition~\ref{prop:graph}(b),
+\begin{equation}\label{eq:drep}
+  d=\sum_{a\in\ZZ/n\ZZ}c_a\,p^{a}\qquad\text{in }\ZZ/N\ZZ .
+\end{equation}
+
+\emph{The circulant is invertible.} Let
+$C(X)=\sum_{a=0}^{n-1}c_aX^{a}\in\ZZ[X]$, where the index $a$ is identified
+with its class in $\ZZ/n\ZZ$. For a complex number $\xi$ with $\xi^{n}=1$
+the vector $(\xi^{g})_{g\in\ZZ/n\ZZ}$ is an eigenvector of $\Gamma$, acting
+on $\mathbb C^{\ZZ/n\ZZ}$, with the eigenvalue $C(\xi)$. These $n$ vectors
+are linearly independent. Hence the determinant of $\Gamma$ is the product
+of the numbers $C(\xi)$. Suppose that $\Gamma$ is not invertible. Then
+$C(\xi)=0$ for some $\xi$ with $\xi^{n}=1$. Let $k$ be the order of $\xi$,
+and let $\Phi_k\in\ZZ[X]$ be the $k$-th cyclotomic polynomial. It is monic,
+and it is the minimal polynomial of $\xi$ over $\QQ$. Division with
+remainder by the monic polynomial $\Phi_k$ in $\ZZ[X]$ therefore shows that
+$\Phi_k$ divides $C$ in $\ZZ[X]$, so that the integer $\Phi_k(p)$ divides
+$C(p)$. Since $k$ divides $n$, the polynomial $\Phi_k$ divides $X^{n}-1$ in
+$\ZZ[X]$, and $\Phi_k(p)$ divides $N$. By~\eqref{eq:drep} the integer
+$C(p)$ represents $d$. Hence $\Phi_k(p)$ divides $\gcd(d,N)$, which is
+equal to $2$ by~\Atwo. On the other hand, $\Phi_k(p)$ is the product of the
+numbers $p-\xi'$, where $\xi'$ runs through the primitive $k$-th roots of
+unity, and $\abs{p-\xi'}\ge p-1\ge4$. This is a contradiction. Thus
+$\Gamma$ is invertible.
+
+\emph{Conclusion.} By Theorem~\ref{thm:general}(b) there are
+$i,j\in\ZZ/n\ZZ$ such that $U_d$ is the set of all pairs
+$(x,\,S^{i}x+S^{j}x)$ with $x\in H_n$. By Proposition~\ref{prop:graph}(b),
+$d$ is a DO exponent.
+\end{proof}
+
+% ======================================================================
+\section{Proof of the cancellation lemma}\label{sec:cancellation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cancellation}]
+Let $p(1)$ and $\varepsilon(1)$ be as in Theorem~\ref{thm:general} for
+$r=1$, and let
+\[
+  p_0=p(1),\qquad\eta=\tfrac13\,\varepsilon(1).
+\]
+Let $p\ge p_0$ be a prime, let $n\ge1$ and $N=N_n$, let $d\in\ZZ/N\ZZ$ be
+an admissible exponent and $Q\in\ZZ/N\ZZ$ a DO exponent, and let $c$ be an
+integer with $1\le c\le p^{\eta n-1}$ and $c\,(d-Q)=0$. Let $m$ be the
+least positive integer with $m\,(d-Q)=0$ in $\ZZ/N\ZZ$. Then $m$ divides
+$N$ and $c$, so that $m\le p^{\eta n-1}$, and the integer
+\[
+  k=\ceil{\log_pm}
+\]
+satisfies $0\le k<\eta n$. By Proposition~\ref{prop:graph}(b) there are
+$i_0,j_0\in\ZZ/n\ZZ$ such that the graph $U_Q$ of $Q$ is the set of all
+pairs $(x,\,S^{i_0}x+S^{j_0}x)$ with $x\in H_n$.
+
+Let
+\[
+  U=\bigl\{\bigl(x(z),\,x(Qz+l\,(d-Q))\bigr):\ z\in\ZZ/N\ZZ,\ l\in\ZZ\bigr\}
+  \subset H_n\times H_n .
+\]
+It is claimed that $(p,\ZZ/n\ZZ,1,U)$ is a lifting datum of index $1$ and
+defect $3k/n$. By Lemma~\ref{lem:cyclic}(a), $U$ is a subgroup of
+$H_n\times H_n$. It contains $U_Q$, which has $N=\abs{H_n}$ elements and
+consists of the pairs $(x,\,S^{i_0}x+S^{j_0}x)$ with $x\in H_n$;
+hence~(L2) holds, and so does~(L4) for the index $1$. For $a\in\ZZ/n\ZZ$,
+Lemma~\ref{lem:cyclic}(b)
+gives
+\[
+  \bigl(S^{a}x(z),\,S^{a}x(Qz+l\,(d-Q))\bigr)
+  =\bigl(x(p^{a}z),\,x(Qp^{a}z+l\,\tilde p\,(d-Q))\bigr)\in U,
+\]
+where $\tilde p$ is a positive integer that represents $p^{a}$. This
+is~(L1).
+
+It remains to verify~(L3). Let $z\in\ZZ/N\ZZ$ and $l\in\ZZ$, and let
+$y=Qz+l\,(d-Q)$. There is an integer $u$ with $0\le u<m$ such that
+$\rep z+u\equiv l\pmod m$. The class of $u$ in
+$\ZZ/N\ZZ$ is again denoted by $u$. Then $z+u-l$ is a multiple of $m$ in
+$\ZZ/N\ZZ$, and therefore
+\[
+  d\,(z+u)-(y+Qu)=(z+u-l)\,(d-Q)=0 .
+\]
+Thus the pair $(x(z+u),\,x(y+Qu))$ belongs to the graph $U_d$ of $d$. As
+$d$ is admissible, $U_d$ satisfies the height inequality with defect $0$ by
+Proposition~\ref{prop:graph}(c); that is,
+\begin{equation}\label{eq:shifted}
+  \hgt^{-}_{\delta}\bigl(x(y+Qu)\bigr)
+  -\hgt^{+}_{\delta}\bigl(x(z+u)\bigr)\ \le\ \frac12
+  \qquad\text{for } 0<\delta<\tfrac12 .
+\end{equation}
+The integer $u$ satisfies $0\le u<p^{k}$ and $u<N$. Hence $\rep u=u$ has at
+most $k$ nonzero digits in base $p$, so that $w(u)\le k(p-1)$. Since
+$\norm\xi\le\fp\xi$ for all $\xi\in\RR/\ZZ$, Lemma~\ref{lem:heights}(d)
+gives
+\[
+  \frac1n\sum_{g\in\ZZ/n\ZZ}\norm{x(u)_g}\ \le\ \hgt(x(u))
+  =\frac{w(u)}{n(p-1)}\ \le\ \frac kn .
+\]
+Moreover $x(Qu)=S^{i_0}x(u)+S^{j_0}x(u)$, and therefore
+\[
+  \frac1n\sum_{g\in\ZZ/n\ZZ}\norm{x(Qu)_g}
+  \ \le\ \frac1n\sum_{g\in\ZZ/n\ZZ}
+  \bigl(\norm{x(u)_{g+i_0}}+\norm{x(u)_{g+j_0}}\bigr)\ \le\ \frac{2k}n .
+\]
+Now $x(z+u)=x(z)+x(u)$ and $x(y+Qu)=x(y)+x(Qu)$. By
+Lemma~\ref{lem:smoothed}(c), applied to every coordinate,
+\[
+  \hgt^{+}_{\delta}\bigl(x(z+u)\bigr)
+  \le\hgt^{+}_{\delta}\bigl(x(z)\bigr)+\frac k{n\delta},
+  \qquad
+  \hgt^{-}_{\delta}\bigl(x(y+Qu)\bigr)
+  \ge\hgt^{-}_{\delta}\bigl(x(y)\bigr)-\frac{2k}{n\delta} .
+\]
+Together with~\eqref{eq:shifted} this gives
+\[
+  \hgt^{-}_{\delta}\bigl(x(y)\bigr)-\hgt^{+}_{\delta}\bigl(x(z)\bigr)
+  \ \le\ \frac12+\frac{3k}{n\delta}
+  \qquad\text{for } 0<\delta<\tfrac12 ,
+\]
+which is~(L3) with the defect $3k/n$.
+
+Since $3k/n<3\eta=\varepsilon(1)$ and $p\ge p(1)$,
+Theorem~\ref{thm:general}(b) applies with $r=1$. It shows that $U$ is the
+graph of a map from $H_n$ to $H_n$. As $U$ contains the graph $U_Q$ of such
+a map, $U=U_Q$. The pair $(x(0),\,x(d-Q))$ belongs to $U$; hence
+$x(d-Q)=x(Q\cdot0)=0$, and $d=Q$ by Lemma~\ref{lem:cyclic}(a).
+\end{proof}

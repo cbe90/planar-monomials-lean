@@ -1,0 +1,403 @@
+\chapter{Sparse relations}\label{ch:sparse}
+
+In this chapter Theorem~\ref{thm:sparse} is deduced from the Fourier
+inequality of Chapter~\ref{ch:fourier}. In
+Section~\ref{sec:randominput} random elements $\Xi$ of $\cR_n^{+}$ are
+constructed for which the Fourier coefficients in~\eqref{eq:smallcoeff}
+are small as soon as the numbers $E_\tau(dA'(p))$,
+$A'\in\mathcal A(\ceil E)$, $A'(p)\ne0$, are large; here $\tau\ge p$ is a
+parameter of the construction. With these random elements the Fourier
+inequality becomes a statement about the numbers $E_T(dA(p))$ alone
+(Lemma~\ref{lem:consequence}). In Section~\ref{sec:minima} this statement
+is applied to elements $A$ for which $E_T(dA(p))$ is minimal, first for
+$T=p$ and then for $T=p^{K}$. This yields an element $A$ with at most $7$
+terms for which $E_{p^{K}}(dA(p))$ is less than a constant multiple of
+$K^{2}$ (Proposition~\ref{prop:smallE}). In Section~\ref{sec:sparseproof}
+it is shown that $dA(p)$ is then the value at $p$ of an element of $\cR_n$
+with few terms, and Theorem~\ref{thm:sparse} follows.
+
+Throughout this chapter $p\ge11$ is a prime, $n\ge2$ is an integer and
+$N=N_n$. The notation of Chapter~\ref{ch:fourier} is used.
+
+% ======================================================================
+\section{Random elements with few digits}\label{sec:randominput}
+
+\begin{lemma}\label{lem:dirichlet}
+Let $m\ge2$ be an integer, and for $\xi\in\RR/\ZZ$ let
+$D_m(\xi)=\frac1m\sum_{j=0}^{m-1}e(j\xi)$. Then
+\[
+  1-\abs{D_m(\xi)}\ \ge\ \tfrac1{64}\min\bigl(1,\ m^{2}\norm\xi^{2}\bigr)
+  \qquad\text{for all } \xi\in\RR/\ZZ .
+\]
+\end{lemma}
+
+\begin{proof}
+If $\norm\xi\ge1/m$, then
+$\abs{D_m(\xi)}\le1/(m\abs{\sin(\pi\xi)})\le1/(2m\norm\xi)\le\frac12$.
+Let $\norm\xi<1/m$. Then
+\[
+  1-\abs{D_m(\xi)}^{2}
+  =\frac1{m^{2}}\sum_{j,j'=0}^{m-1}\bigl(1-\cos(2\pi(j-j')\xi)\bigr) .
+\]
+All terms of this sum are nonnegative. For every integer $i$ with
+$m/4\le i\le m/2$ there are $2(m-i)\ge m$ pairs $(j,j')$ with
+$\abs{j-j'}=i$, and for each of them $i\norm\xi\le\frac12$, hence
+\[
+  1-\cos(2\pi(j-j')\xi)=2\sin^{2}(\pi i\norm\xi)\ge8\,i^{2}\norm\xi^{2}
+  \ge\tfrac12\,m^{2}\norm\xi^{2} .
+\]
+The number of integers $i$ with $m/4\le i\le m/2$ is at least
+$(m-1)/4\ge m/8$. Therefore
+$1-\abs{D_m(\xi)}^{2}\ge\frac1{16}m^{2}\norm\xi^{2}$, and
+$1-\abs{D_m(\xi)}\ge\frac12(1-\abs{D_m(\xi)}^{2})
+\ge\frac1{32}m^{2}\norm\xi^{2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:randominput}
+Let $d\in\ZZ/N\ZZ$, and let $\tau\ge p$ and $\alpha$ be real numbers with
+$0<\alpha\le1$. There is a random element $\Xi$ of a finite subset of
+$\cR_n^{+}$ that has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] $\EE\norm\Xi_1\le\alpha\,(1+\log_p\tau)\,n(p-1)$.
+\item[\textup{(b)}] For every $f\in\ZZ/N\ZZ$,
+  \[
+    \abs[\big]{\EE\,e\bigl(f\,d\,\Xi(p)/N\bigr)}
+    \le\exp\bigl(-\tfrac1{64}\,\alpha\,E_\tau(df)\bigr) .
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $m=\ceil\tau$, and let $\zeta_g$, $g\in\ZZ/n\ZZ$, be independent random
+elements of the set $\{0,1,\dots,m-1\}$ such that
+\[
+  \PP(\zeta_g=j)=\frac\alpha m\quad\text{for } 1\le j\le m-1,\qquad
+  \PP(\zeta_g=0)=1-\alpha+\frac\alpha m .
+\]
+Let $k_0$ be the number of digits of $m-1$ in base $p$; since $m-1<\tau$,
+one has $k_0\le1+\log_p\tau$. Let
+$\zeta_g=\sum_{i=0}^{k_0-1}\delta_{g,i}\,p^{i}$ with
+$0\le\delta_{g,i}\le p-1$ be the expansion of $\zeta_g$ in base $p$, and
+let
+\[
+  \Xi=\sum_{g\in\ZZ/n\ZZ}\ \sum_{i=0}^{k_0-1}\delta_{g,i}\,X^{g+i}
+  \ \in\cR_n^{+} .
+\]
+Then $\Xi(p)=\sum_g\zeta_g\,p^{g}$. The sum of the coefficients of $\Xi$ is
+at most $k_0(p-1)$ times the number of elements $g$ with $\zeta_g\ne0$,
+and $\PP(\zeta_g\ne0)\le\alpha$. This gives~(a).
+
+(b) For $f\in\ZZ/N\ZZ$ the element $f\,d\,\Xi(p)/N$ of $\RR/\ZZ$ is equal
+to $\sum_g\zeta_g\,x(df)_g$. Since the $\zeta_g$ are independent, and since
+$\EE\,e(\zeta_g\xi)=1-\alpha+\alpha D_m(\xi)$ for $\xi\in\RR/\ZZ$,
+\[
+  \abs[\big]{\EE\,e\bigl(f\,d\,\Xi(p)/N\bigr)}
+  =\prod_{g}\abs[\big]{1-\alpha+\alpha D_m(x(df)_g)}
+  \le\prod_g\Bigl(1-\alpha\bigl(1-\abs{D_m(x(df)_g)}\bigr)\Bigr) .
+\]
+By Lemma~\ref{lem:dirichlet} and since $m\ge\tau$, the factor that belongs
+to $g$ is at most
+\[
+  1-\tfrac1{64}\,\alpha\min\bigl(1,\tau^{2}\norm{x(df)_g}^{2}\bigr)
+  \le\exp\Bigl(-\tfrac1{64}\,\alpha
+  \min\bigl(1,\tau^{2}\norm{x(df)_g}^{2}\bigr)\Bigr) .
+\]
+The assertion follows from the definition of $E_\tau(df)$.
+\end{proof}
+
+% ======================================================================
+\section{A consequence of the Fourier inequality}\label{sec:consequence}
+
+\begin{lemma}\label{lem:blocks}
+Let $B\ge1$ and $T\ge p$ be real numbers, let $A\in\mathcal A(B)$, and let
+$D$ be an integer with
+\[
+  D\ \ge\ 7+\log_pB+7\log_p(5T) .
+\]
+Then for every integer $\nu$ with $1\le\nu\le\ceil{4T}$ the element
+$\nu A(p)$ has a block decomposition of type $(7,D)$.
+\end{lemma}
+
+\begin{proof}
+Let $A=hX^{a}+W$ as in Definition~\ref{def:classA}. Then
+\[
+  \nu A(p)=\nu h\,p^{a}+\sum_{a'\in\supp W}\nu\,W_{a'}\,p^{a'} .
+\]
+The right side is the sum of the term $\nu h\,p^{a}$, which is omitted if
+$h=0$, and of $\norm W_1\le6$ terms of the form $\pm\nu\,p^{a'}$. A
+positive integer $c$ satisfies $c<p^{k}$, where $k\le1+\log_pc$ is the
+number of its digits in base $p$. Since $\nu\le5T$ and $\abs h\le B$, the
+terms just described form a block decomposition with at most $7$ blocks in
+which the sum of the numbers $k_b$ is at most
+$1+\log_p(5TB)+6\,(1+\log_p(5T))$.
+\end{proof}
+
+\begin{lemma}\label{lem:consequence}
+There are absolute constants $C_7\ge1$ and $L_0\ge2$ with the following
+property. Let $d\in\ZZ/N\ZZ$ satisfy~\Athree, let $T\ge p$ and $\tau\ge p$
+be real numbers, let $A\in\cR_n$, and let $s\ge0$ and $D\ge0$ be integers
+such that for every integer $\nu$ with $1\le\nu\le\ceil{4T}$ the element
+$\nu A(p)$ has a block decomposition of type $(s,D)$. Let
+$L=E_T(dA(p))$. Suppose that $L\ge L_0$ and that
+\begin{equation}\label{eq:largeE}
+  E_\tau\bigl(dA'(p)\bigr)\ge L
+  \qquad\text{for all } A'\in\mathcal A(\ceil L) \text{ with } A'(p)\ne0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:consequence}
+  1\ \le\ C_7\Bigl(\frac{D}{\sqrt L}
+  +\bigl(s+1+\log_p\tau\bigr)\,L^{-1/6}\ln(2L)\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $C_0$ and $E_0$ be the constants of Theorem~\ref{thm:fourier}, and let
+$L_0\ge E_0$ be so large that $256\ln(2L)\le L$ for all real numbers
+$L\ge L_0$. Let $\alpha=256\ln(2L)/L$, so that $0<\alpha\le1$, and let
+$\Xi$ be the random element of Lemma~\ref{lem:randominput} for $d$, $\tau$
+and $\alpha$. Let $Y_0=d\,\Xi(p)$ and $\gamma=\EE\norm\Xi_1/(n(p-1))$.
+Then
+\[
+  \gamma\le\alpha\,(1+\log_p\tau)=256\,(1+\log_p\tau)\,L^{-1}\ln(2L) .
+\]
+Let $A'\in\mathcal A(\ceil L)$ with $A'(p)\ne0$. By
+Lemma~\ref{lem:randominput}(b), applied to $f=A'(p)$, and
+by~\eqref{eq:largeE},
+\[
+  \abs[\big]{\EE\,e\bigl(A'(p)\,Y_0/N\bigr)}
+  \le\exp\bigl(-\tfrac1{64}\,\alpha L\bigr)=(2L)^{-4}\le L^{-4} .
+\]
+Thus the hypotheses of Theorem~\ref{thm:fourier} are satisfied with $E=L$,
+and~\eqref{eq:fourier} gives, after division by $\sqrt L$,
+\[
+  1\le C_0\Bigl(\frac D{\sqrt L}+\frac{s\,L^{-1/6}}{p-1}
+  +256\,(1+\log_p\tau)\,L^{-1/6}\ln(2L)+\frac{L^{5/6}}{n(p-1)}\Bigr).
+\]
+Since $L\le n$, the last term is at most $L^{-1/6}$.
+Hence~\eqref{eq:consequence} holds with $C_7=257\,C_0$.
+\end{proof}
+
+% ======================================================================
+\section{An element with small \texorpdfstring{$E_{p^{K}}$}{E}}
+\label{sec:minima}
+
+For a real number $B\ge1$ let $\mathcal A^{*}(B)$ denote the set of all
+$A\in\mathcal A(B)$ with $A(p)\ne0$. This set is finite, and it is not
+empty, because it contains the unit element of $\cR_n$. As in
+Definition~\ref{def:relation}, $K=K(p,n)=\ceil{\log_p(2n^{4})}+2$.
+
+\begin{proposition}\label{prop:smallE}
+There are absolute constants $C_*\ge8$ and $p_*\ge64$ with the following
+property. Let $p\ge p_*$ be a prime, let $n>p$ be an integer, and let
+$d\in\ZZ/N\ZZ$ satisfy~\Athree. Then there is an element
+$A\in\mathcal A^{*}(n^{4})$ such that
+\[
+  E_{p^{K}}\bigl(dA(p)\bigr)<C_*\,K^{2} .
+\]
+\end{proposition}
+
+The proof uses Lemma~\ref{lem:consequence} twice. The term $\log_p\tau$
+in~\eqref{eq:consequence} is harmless for $\tau=p$. For $\tau=p^{K}$ it is
+equal to $K$, and it is outweighed by the factor $L^{-1/6}$ only if $L$
+exceeds a certain power of $K$. For this reason the lemma is first applied
+with $T=\tau=p$; the result of this first step provides the
+hypothesis~\eqref{eq:largeE} in the second step, in which $T=p^{K}$, in
+the case that $L$ is small.
+
+\begin{proof}
+Let $C_7$ and $L_0$ be the constants of Lemma~\ref{lem:consequence}.
+Let $L_0'\ge L_0$ be a real number such that
+\begin{equation}\label{eq:Lzero}
+  27\,C_7\,L^{-1/6}\ln(2L)<1\qquad\text{and}\qquad
+  9\,C_7\,L^{-1/24}\ln(2L)<\tfrac13
+\end{equation}
+for all real numbers $L\ge L_0'$, and let
+\[
+  C_*=\max\bigl\{8L_0',\ (33\,C_7)^{2}\bigr\},\qquad p_*=64 .
+\]
+Let $p$, $n$ and $d$ be as in the proposition, and suppose that
+\begin{equation}\label{eq:contrary}
+  E_{p^{K}}\bigl(dA(p)\bigr)\ge C_*\,K^{2}
+  \qquad\text{for all } A\in\mathcal A^{*}(n^{4}) .
+\end{equation}
+A contradiction will be derived.
+
+\emph{Preliminaries.} Let $\lambda=\log_pn$, so that $\lambda>1$. Since
+$4\lambda<\log_p(2n^{4})\le4\lambda+1$, the integer $K$ satisfies
+\begin{equation}\label{eq:Kbounds}
+  7\le K\le4\lambda+4\le8\lambda,\qquad p^{K-2}\ge2n^{4} .
+\end{equation}
+Let $B_0=K^{8}$. As $8\lambda\le8^{\lambda}$ and $p\ge64$,
+\begin{equation}\label{eq:Bzero}
+  B_0\le8^{8\lambda}=2^{24\lambda}\le p^{4\lambda}=n^{4} ,
+\end{equation}
+so that $\mathcal A^{*}(B_0)\subset\mathcal A^{*}(n^{4})$. By
+Lemma~\ref{lem:ET}(b), applied with $T=p$ and $T'=p^{K}$,
+$E_{p^{K}}(z)\le4(K+2)\,E_p(z)\le8K\,E_p(z)$ for all $z\in\ZZ/N\ZZ$.
+Hence~\eqref{eq:contrary} gives
+\begin{equation}\label{eq:scalep}
+  E_p\bigl(dA(p)\bigr)\ge\tfrac18\,C_*\,K\ge L_0'\,K
+  \qquad\text{for all } A\in\mathcal A^{*}(n^{4}) .
+\end{equation}
+
+\emph{The first minimum.} Let $L_1$ be the minimum of the numbers
+$E_p(dA(p))$, $A\in\mathcal A^{*}(B_0)$, and let
+$A_1\in\mathcal A^{*}(B_0)$ be an element with $E_p(dA_1(p))=L_1$.
+By~\eqref{eq:scalep}, $L_1\ge K\ge7$ and $L_1\ge L_0'$. It is claimed that
+\begin{equation}\label{eq:firstmin}
+  L_1>B_0 .
+\end{equation}
+Suppose that $L_1\le B_0$. Lemma~\ref{lem:consequence} is applied with
+$T=\tau=p$ and $A=A_1$. By Lemma~\ref{lem:blocks} the elements
+$\nu A_1(p)$, $1\le\nu\le\ceil{4p}$, have block decompositions of type
+$(7,D)$ with
+\[
+  D=\ceil[\big]{7+\log_pB_0+7\log_p(5p)}\le22+8\ln K\le18\ln(2L_1) ,
+\]
+because $\log_pB_0=8\log_pK\le8\ln K$, $\log_p(5p)\le2$, $K\le L_1$ and
+$\ln(2L_1)\ge\ln14>\frac{22}{10}$. The hypothesis~\eqref{eq:largeE} holds:
+if
+$A'\in\mathcal A(\ceil{L_1})$ and $A'(p)\ne0$, then
+$A'\in\mathcal A^{*}(B_0)$, because $\ceil{L_1}\le B_0$, and therefore
+$E_p(dA'(p))\ge L_1$ by the definition of $L_1$.
+Now~\eqref{eq:consequence} gives
+\[
+  1\le C_7\Bigl(\frac{18\ln(2L_1)}{\sqrt{L_1}}
+  +9\,L_1^{-1/6}\ln(2L_1)\Bigr)\le27\,C_7\,L_1^{-1/6}\ln(2L_1),
+\]
+which contradicts~\eqref{eq:Lzero}. This proves~\eqref{eq:firstmin}.
+
+\emph{The second minimum.} Let $L_2$ be the minimum of the numbers
+$E_{p^{K}}(dA(p))$, $A\in\mathcal A^{*}(n^{4})$, and let
+$A_2\in\mathcal A^{*}(n^{4})$ be an element with $E_{p^{K}}(dA_2(p))=L_2$.
+By~\eqref{eq:contrary}, $L_2\ge C_*K^{2}\ge L_0'$.
+Lemma~\ref{lem:consequence} is applied with $T=p^{K}$ and $A=A_2$, and with
+a number $\tau$ that is chosen below. By Lemma~\ref{lem:blocks}
+and~\eqref{eq:Kbounds} the elements $\nu A_2(p)$,
+$1\le\nu\le\ceil{4p^{K}}$, have block decompositions of type $(7,D)$ with
+\[
+  D=\ceil[\big]{7+\log_p(n^{4})+7\log_p(5p^{K})}\le7+(K-2)+7(K+1)\le11K ,
+\]
+so that
+\[
+  \frac{D}{\sqrt{L_2}}\le\frac{11K}{\sqrt{C_*}\,K}=\frac{11}{\sqrt{C_*}} .
+\]
+Two cases are distinguished.
+\begin{itemize}
+\item Let $L_2\le B_0$, and let $\tau=p$. If
+  $A'\in\mathcal A(\ceil{L_2})$ and $A'(p)\ne0$, then
+  $A'\in\mathcal A^{*}(B_0)$, and
+  $E_p(dA'(p))\ge L_1>B_0\ge L_2$ by~\eqref{eq:firstmin}.
+  Thus~\eqref{eq:largeE} holds, and $7+1+\log_p\tau=9$.
+\item Let $L_2>B_0$, and let $\tau=p^{K}$. If
+  $A'\in\mathcal A(\ceil{L_2})$ and $A'(p)\ne0$, then
+  $A'\in\mathcal A^{*}(n^{4})$, because $\ceil{L_2}\le n$, and
+  $E_{p^{K}}(dA'(p))\ge L_2$ by the definition of $L_2$.
+  Thus~\eqref{eq:largeE} holds, and
+  $7+1+\log_p\tau=K+8\le3K<3L_2^{1/8}$.
+\end{itemize}
+In both cases $(7+1+\log_p\tau)\,L_2^{-1/6}\le9\,L_2^{-1/24}$,
+and~\eqref{eq:consequence} gives
+\[
+  1\le\frac{11\,C_7}{\sqrt{C_*}}+9\,C_7\,L_2^{-1/24}\ln(2L_2)
+  <\frac13+\frac13
+\]
+by the choice of $C_*$ and by~\eqref{eq:Lzero}. This contradiction shows
+that~\eqref{eq:contrary} is false.
+\end{proof}
+
+% ======================================================================
+\section{Proof of Theorem~\ref{thm:sparse}}\label{sec:sparseproof}
+
+\begin{lemma}\label{lem:fewterms}
+Let $K\ge1$ be an integer with $2K-1\le n$, let $C>0$ be a real number, and
+let $y\in\ZZ/N\ZZ$ be an element with $E_{p^{K}}(y)\le C\,K^{2}$. Then
+there is an element $B\in\cR_n$ with $B(p)=y$ that has at most $4CK$ terms
+and all of whose coefficients have absolute value at most $p^{2K-1}$.
+\end{lemma}
+
+\begin{proof}
+For $g\in\ZZ/n\ZZ$ let $\vartheta_g$ be the real number with
+$-\frac12\le\vartheta_g<\frac12$ that represents $x(y)_g$, and let
+\[
+  c_g=p\,\vartheta_g-\vartheta_{g+1} .
+\]
+Since $p\,x(y)_g=x(y)_{g+1}$, the numbers $c_g$ are integers, and
+$\abs{c_g}\le(p+1)/2$. For $0\le i\le n$ let $\vartheta_i$ and $c_i$ denote
+the numbers that belong to the class of $i$; thus
+$\vartheta_n=\vartheta_0$. Then
+\[
+  \sum_{i=0}^{n-1}c_i\,p^{n-1-i}
+  =\sum_{i=0}^{n-1}\vartheta_i\,p^{n-i}-\sum_{i=1}^{n}\vartheta_i\,p^{n-i}
+  =(p^{n}-1)\,\vartheta_0=N\vartheta_0 ,
+\]
+and $N\vartheta_0$ is an integer that represents $y$. Hence
+\begin{equation}\label{eq:centreddigits}
+  y=\sum_{g\in\ZZ/n\ZZ}c_g\,p^{-1-g}\qquad\text{in }\ZZ/N\ZZ .
+\end{equation}
+
+Let $g$ be an element with $c_g\ne0$. Then $\abs{\vartheta_g}\ge1/(2p)$,
+because otherwise $\abs{p\,\vartheta_g}<\frac12$, hence
+$\vartheta_{g+1}=p\,\vartheta_g$ and $c_g=0$. Since
+$\norm{p\,\xi}\le p\norm\xi$ for all $\xi\in\RR/\ZZ$, it follows that
+$\norm{x(y)_{g-i}}\ge p^{-i}\norm{x(y)_g}\ge\frac12p^{-K}$ for
+$0\le i\le K-1$. Thus each of the $K$ elements $g,g-1,\dots,g-K+1$
+contributes at least $\frac14$ to $E_{p^{K}}(y)$.
+
+For $g,g'\in\ZZ/n\ZZ$ let $g\sim g'$ mean that $g'-g$ is the class of an
+integer $i$ with $\abs i\le K-1$. Let $\mathfrak G$ be the set of all $g$
+with $c_g\ne0$, and let $\mathfrak G_0$ be a subset of $\mathfrak G$ that
+is maximal with respect to the property that $g\not\sim g'$ for any two
+different elements $g,g'$ of $\mathfrak G_0$. For different elements
+$g,g'\in\mathfrak G_0$ the sets $\{g,g-1,\dots,g-K+1\}$ and
+$\{g',g'-1,\dots,g'-K+1\}$ are disjoint. By the preceding paragraph,
+$\frac14K\,\abs{\mathfrak G_0}\le E_{p^{K}}(y)\le C\,K^{2}$, so that
+\[
+  \abs{\mathfrak G_0}\le4CK .
+\]
+By the maximality of $\mathfrak G_0$, for every $g\in\mathfrak G$ there is
+an element $\varrho(g)\in\mathfrak G_0$ with $g\sim\varrho(g)$, and since
+$2K-1\le n$ there is exactly one integer $i(g)$ with $\abs{i(g)}\le K-1$
+whose class is $g-\varrho(g)$. For $g_0\in\mathfrak G_0$ let
+\[
+  b_{g_0}=\sum_{\substack{g\in\mathfrak G\\ \varrho(g)=g_0}}
+  c_g\,p^{K-1-i(g)} .
+\]
+The exponents $K-1-i(g)$ that occur in this sum are distinct integers
+between $0$ and $2K-2$. Hence
+$\abs{b_{g_0}}\le\frac{p+1}2\cdot\frac{p^{2K-1}-1}{p-1}\le p^{2K-1}$.
+Since $-1-g=-g_0-K+(K-1-i(g))$ in $\ZZ/n\ZZ$ if $\varrho(g)=g_0$,
+\eqref{eq:centreddigits} gives
+\[
+  y=\sum_{g_0\in\mathfrak G_0}b_{g_0}\,p^{-g_0-K} .
+\]
+Thus the element $B=\sum_{g_0\in\mathfrak G_0}b_{g_0}X^{-g_0-K}$ of
+$\cR_n$ has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Let $C_*$ and $p_*$ be the constants of Proposition~\ref{prop:smallE}, and
+let
+\[
+  C_1=4\,C_*,\qquad p_1=p_* .
+\]
+Let $p\ge p_1$ be a prime, let $n>p$ be an integer, and let
+$d\in\ZZ/N\ZZ$ satisfy~\Athree. By Proposition~\ref{prop:smallE} there is
+an element $A\in\mathcal A^{*}(n^{4})$ with
+$E_{p^{K}}(dA(p))<C_*K^{2}$. It has at most $7$ terms, $A(p)\ne0$, and
+$\norm A_1\le n^{4}+6$. As in the proof of
+Proposition~\ref{prop:smallE}, the number $\lambda=\log_pn>1$ satisfies
+$7\le K\le4\lambda+4$ and $p^{K-2}\ge2n^{4}$, and therefore
+\[
+  2K-1\le8\lambda+7\le1+63\lambda\le64^{\lambda}\le n .
+\]
+By Lemma~\ref{lem:fewterms}, applied to $y=dA(p)$ and $C=C_*$, there is an
+element $B\in\cR_n$ with $B(p)=dA(p)$ that has at most $4C_*K=C_1K$ terms
+and satisfies $\norm B_1\le C_1K\,p^{2K-1}$. Thus $(A,B)$ is a relation for
+$d$. It is $C_1$-sparse: one has $\norm A_1\le n^{4}+6\le p^{K}$, and since
+$C_1K\le2^{C_1K/2}\le p^{C_1K/2}$ and $C_1\ge4$,
+\[
+  \norm A_1+\norm B_1\le p^{K}+p^{\,C_1K/2+2K-1}\le2\,p^{\,C_1K-1}
+  \le p^{\,C_1K} .
+\]
+\end{proof}

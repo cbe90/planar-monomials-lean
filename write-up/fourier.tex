@@ -1,0 +1,1034 @@
+\chapter{A Fourier inequality}\label{ch:fourier}
+
+This chapter contains the inequality on which the proof of
+Theorem~\ref{thm:sparse} is based. For an element $d\in\ZZ/N\ZZ$ that
+satisfies~\Athree{} and an element $A\in\cR_n$ it bounds the quantity
+$E_T(dA(p))$ of Section~\ref{sec:sparse} from above, provided that there is
+a random element of $\ZZ/N\ZZ$ with few nonzero digits for which certain
+Fourier coefficients of the distribution of its product with $d$ are small.
+The inequality is stated in Section~\ref{sec:fourierstatement} as
+Theorem~\ref{thm:fourier}; its proof, which was outlined in
+Section~\ref{sec:sparse}, occupies the rest of the chapter.
+Sections~\ref{sec:threelemmas} and~\ref{sec:trigpol} contain preparations.
+In Section~\ref{sec:weights} the integer $\nu$ and the weights that enter
+the construction are chosen. In Section~\ref{sec:update} the random element
+is modified at randomly chosen places by the elements $\pm p^{l}\nu A(p)$,
+and the Fourier coefficients of the result are computed up to small errors
+(Proposition~\ref{prop:coefficients}). In Section~\ref{sec:majorant} the
+mean value of the height that occurs in~\Athree{} is estimated with the help
+of a trigonometric polynomial that majorizes the function
+$\xi\mapsto1-\fp\xi$, and in Section~\ref{sec:fourierproof} the proof is
+completed by an application of~\Athree{} to the modified element.
+
+% ======================================================================
+\section{Statement of the inequality}\label{sec:fourierstatement}
+
+Throughout this chapter $p\ge11$ is a prime, $n\ge1$ is an integer and
+$N=N_n=p^{n}-1$. The notation of Section~\ref{sec:sparse} and of
+Chapter~\ref{ch:digits} is used. For $z\in\ZZ/N\ZZ$ let $z/N$ denote the
+class in $\RR/\ZZ$ of $\tilde z/N$, where $\tilde z$ is any integer
+representing $z$. The map $z\mapsto z/N$ is a homomorphism from $\ZZ/N\ZZ$
+to $\RR/\ZZ$, and the configuration $x(z)$ of
+Section~\ref{sec:configurations} has the coordinates
+\[
+  x(z)_g=p^{g}z/N,\qquad g\in\ZZ/n\ZZ .
+\]
+By Definition~\ref{def:heightconf} and Lemma~\ref{lem:heights}(d) the
+height of $z$ is
+\begin{equation}\label{eq:htx}
+  \hgt(z)=\frac1n\sum_{g\in\ZZ/n\ZZ}\fp{x(z)_g} .
+\end{equation}
+As in Section~\ref{sec:measures}, $e(u)=\exp(2\pi\mathrm i\,\tilde u)$ for
+$u\in\RR/\ZZ$, where $\tilde u$ is a real number representing $u$; the real
+part and the imaginary part of $e(u)$ are written $\cos(2\pi u)$ and
+$\sin(2\pi u)$, and $\abs{\sin(\pi u)}$ stands for
+$\abs{\sin(\pi\tilde u)}$, which does not depend on the choice of
+$\tilde u$. Random variables, random elements of finite sets, probabilities
+and expectations are used as explained in that section.
+
+For $y\in\ZZ/N\ZZ$ and a real number $T\ge p$ let
+\[
+  E_T(y)=\sum_{g\in\ZZ/n\ZZ}\min\bigl(1,\ T^{2}\norm{x(y)_g}^{2}\bigr),
+\]
+as in Section~\ref{sec:sparse}. Clearly $0\le E_T(y)\le n$. Let $\cR_n^{+}$
+denote the set of all elements of $\cR_n$ whose coefficients are
+nonnegative. For $\Xi\in\cR_n^{+}$ the number $\norm\Xi_1$ is the sum of the
+coefficients of $\Xi$.
+
+\begin{definition}\label{def:block}
+Let $z\in\ZZ/N\ZZ$, and let $s\ge0$ and $D\ge0$ be integers. A
+\emph{block decomposition of $z$ of type $(s,D)$} consists of an integer
+$s'$ with $0\le s'\le s$, nonzero integers $c_1,\dots,c_{s'}$, elements
+$j_1,\dots,j_{s'}$ of $\ZZ/n\ZZ$ and positive integers $k_1,\dots,k_{s'}$
+such that
+\[
+  z=\sum_{b=1}^{s'}c_b\,p^{j_b}\quad\text{in }\ZZ/N\ZZ,\qquad
+  \abs{c_b}<p^{k_b}\quad\text{for } 1\le b\le s',\qquad
+  \sum_{b=1}^{s'}k_b\le D .
+\]
+\end{definition}
+
+Thus $s$ bounds the number of the blocks $c_b\,p^{j_b}$, and $D$ bounds the
+total number of digits in base $p$ that are needed to write the integers
+$\abs{c_b}$.
+
+\begin{definition}\label{def:classA}
+For a real number $B\ge0$ let $\mathcal A(B)$ denote the set of all elements
+of $\cR_n$ of the form $hX^{a}+W$ with an integer $h$ such that
+$\abs h\le B$, an element $a\in\ZZ/n\ZZ$ and an element $W\in\cR_n$ such
+that $\norm W_1\le6$.
+\end{definition}
+
+Every element of $\mathcal A(B)$ has at most $7$ terms.
+
+\begin{theorem}[Fourier inequality]\label{thm:fourier}
+There are absolute constants $C_0\ge1$ and $E_0\ge2$ with the following
+property. Let $p\ge11$ be a prime, let $n\ge1$ be an integer, and let
+$d\in\ZZ/N\ZZ$ be an element that satisfies~\Athree. Let $T\ge p$ be a real
+number, let $A\in\cR_n$, let $y=d\,A(p)$, and suppose that
+\[
+  E=E_T(y)\ \ge\ E_0 .
+\]
+Let $s\ge0$ and $D\ge0$ be integers such that for every integer $\nu$ with
+$1\le\nu\le\ceil{4T}$ the element $\nu A(p)$ of $\ZZ/N\ZZ$ has a block
+decomposition of type $(s,D)$. Let $\Xi$ be a random element of a finite
+subset of $\cR_n^{+}$, let
+\[
+  \gamma=\frac{\EE\norm\Xi_1}{n(p-1)},\qquad Y_0=d\,\Xi(p),
+\]
+and suppose that
+\begin{equation}\label{eq:smallcoeff}
+  \abs[\big]{\EE\,e\bigl(A'(p)\,Y_0/N\bigr)}\le E^{-4}
+  \qquad\text{for all } A'\in\mathcal A(\ceil E) \text{ with } A'(p)\ne0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:fourier}
+  \sqrt E\ \le\ C_0\Bigl(D+\frac{s\,E^{1/3}}{p-1}
+  +E^{4/3}\Bigl(\gamma+\frac1{n(p-1)}\Bigr)\Bigr).
+\end{equation}
+\end{theorem}
+
+The numbers $\EE\,e(f\,Y_0/N)$, $f\in\ZZ/N\ZZ$, are the Fourier
+coefficients of the distribution of $Y_0$ on the group $\ZZ/N\ZZ$. In
+Chapter~\ref{ch:sparse} the theorem is applied with $s=7$ and with random
+elements $\Xi$ for which $\gamma E^{5/6}$ is small; if $E$ is large, the
+inequality~\eqref{eq:fourier} then bounds $\sqrt E$ by a constant multiple
+of $D$.
+
+% ======================================================================
+\section{Three lemmas}\label{sec:threelemmas}
+
+The first lemma is the form in which condition~\Athree{} is used.
+
+\begin{lemma}\label{lem:A3rep}
+Let $d\in\ZZ/N\ZZ$ satisfy~\Athree, let $\Xi$ be a nonzero element of
+$\cR_n^{+}$, and let $z=\Xi(p)$. Then
+\[
+  \frac{\norm\Xi_1}{n(p-1)}+\hgt(-dz)\ \ge\ \frac12 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $z\ne0$. By~\eqref{eq:subadditive},
+$w(z)\le\norm\Xi_1$, and by~\Athree,
+$w(z)+w(-dz)\ge n(p-1)/2$. Since $\hgt(-dz)=w(-dz)/(n(p-1))$, the
+assertion follows. Now let $z=0$. For $g\in\ZZ/n\ZZ$ let
+\[
+  m_g=\sum_{a\in\ZZ/n\ZZ}\Xi_a\,\rep{p^{a+g}} .
+\]
+This is a positive integer, and it represents the element $p^{g}z=0$ of
+$\ZZ/N\ZZ$. Hence $m_g\ge N$. For every $a$ the integers $\rep{p^{a+g}}$,
+$g\in\ZZ/n\ZZ$, are the numbers $1,p,\dots,p^{n-1}$ in some order.
+Summation over $g$ therefore gives
+\[
+  nN\le\sum_{g\in\ZZ/n\ZZ}m_g=\norm\Xi_1\,(1+p+\dots+p^{n-1})
+  =\norm\Xi_1\,\frac N{p-1},
+\]
+so that $\norm\Xi_1/(n(p-1))\ge1$.
+\end{proof}
+
+The second lemma expresses that the powers of $p$ satisfy no linear
+relation with small coefficients in $\ZZ/N\ZZ$.
+
+\begin{lemma}\label{lem:independent}
+Let $W\in\cR_n$ with $\norm W_1\le8$ and $W(p)=0$. Then $W=0$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i\le n-1$ let $W_i$ denote the coefficient of $W$ that belongs to
+the class of $i$. The integer $m=\sum_{i=0}^{n-1}W_i\,p^{i}$ is divisible
+by $N$, and $\abs m\le8p^{n-1}<N$, because $p\ge11$. Hence $m=0$. Suppose
+that $W\ne0$, and let $i_0$ be the least index with $W_{i_0}\ne0$. Then
+$p$ divides $W_{i_0}$, which is impossible, because
+$0<\abs{W_{i_0}}\le8<p$.
+\end{proof}
+
+The third lemma collects two properties of the quantities $E_T(y)$. It is
+formulated in terms of the following notion.
+
+\begin{definition}\label{def:marked}
+Let $y\in\ZZ/N\ZZ$, and let $T\ge p$ be a real number. An element
+$g\in\ZZ/n\ZZ$ is called \emph{marked} with respect to $y$ and $T$ if
+$\norm{x(y)_g}>1/(2T)$.
+\end{definition}
+
+\begin{lemma}\label{lem:ET}
+Let $y\in\ZZ/N\ZZ$, let $T\ge p$ be a real number, and let $k$ be the number
+of elements of $\ZZ/n\ZZ$ that are marked with respect to $y$ and $T$.
+\begin{enumerate}
+\item[\textup{(a)}] $\frac14\,k\le E_T(y)\le2k$.
+\item[\textup{(b)}] $E_{T'}(y)\le4\bigl(\log_p(T'/T)+3\bigr)E_T(y)$ for
+  every real number $T'\ge T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $t_g=\norm{x(y)_g}$. A marked element $g$ contributes at least
+$\frac14$ to $E_T(y)$; this gives the first inequality in~(a). If $g$ is
+not marked, then $p\,t_g\le p/(2T)\le\frac12$, and since
+$x(y)_{g+1}=p\,x(y)_g$, it follows that
+\begin{equation}\label{eq:unmarkedstep}
+  t_{g+1}=p\,t_g\qquad\text{if $g$ is not marked.}
+\end{equation}
+If no element is marked, then~\eqref{eq:unmarkedstep} gives
+$t_g=p^{n}t_g$ for all $g$, hence $t_g=0$ for all $g$, so that $k=0$ and
+$E_{T'}(y)=0$ for all $T'\ge T$. Suppose that $k\ge1$. For a marked element $g$
+let $m(g)\ge0$ be the largest integer such that none of the elements
+$g-1,\dots,g-m(g)$ is marked. Every element of $\ZZ/n\ZZ$ that is not
+marked is of the form $g-i$ with a unique marked element $g$ and a unique
+integer $i$ with $1\le i\le m(g)$. For such $g$ and $i$,
+\eqref{eq:unmarkedstep} gives
+\[
+  t_{g-i}=p^{-(i-1)}\,t_{g-1}\le\frac{p^{-(i-1)}}{2T} .
+\]
+Let $T'\ge T$, and let $i_0\ge0$ be the least integer with
+$p^{i_0}\ge T'/T$. For $i>i_0$ it follows that
+\[
+  T'^{2}\,t_{g-i}^{2}\le\frac14\Bigl(\frac{T'}{T}\Bigr)^{2}p^{-2(i-1)}
+  \le\frac14\,p^{-2(i-1-i_0)} .
+\]
+Therefore the elements $g,g-1,\dots,g-m(g)$ together contribute at most
+\[
+  1+i_0+\frac14\sum_{j\ge0}p^{-2j}\ \le\ i_0+2
+\]
+to $E_{T'}(y)$, and $E_{T'}(y)\le(i_0+2)\,k$. For $T'=T$ one has $i_0=0$,
+which gives the second inequality in~(a). In general
+$i_0\le\log_p(T'/T)+1$ and $k\le4E_T(y)$, which gives~(b).
+\end{proof}
+
+% ======================================================================
+\section{Trigonometric polynomials in several variables}
+\label{sec:trigpol}
+
+Let $\mathbb T_n=(\RR/\ZZ)^{\ZZ/n\ZZ}$. For $W\in\cR_n$ and
+$u\in\mathbb T_n$ let
+\[
+  W\cdot u=\sum_{a\in\ZZ/n\ZZ}W_a\,u_a\in\RR/\ZZ .
+\]
+The functions $u\mapsto e(W\cdot u)$, $W\in\cR_n$, are distinct characters
+of the compact group $\mathbb T_n$. Integrals over $\mathbb T_n$ are taken
+with respect to the Haar measure of total mass $1$.
+
+\begin{definition}\label{def:trigpol}
+A \emph{trigonometric polynomial} on $\mathbb T_n$ is a function of the
+form
+\[
+  P(u)=\sum_{W\in\cR_n}\widehat P(W)\,e(W\cdot u)
+\]
+with complex numbers $\widehat P(W)$, only finitely many of which are
+different from $0$. These numbers are determined by $P$, because
+$\widehat P(W)=\int_{\mathbb T_n}P(u)\,e(-W\cdot u)\,du$. The
+\emph{degree} $\deg P$ of $P\ne0$ is the largest of the numbers
+$\norm W_1$ with $\widehat P(W)\ne0$, and $\deg0=0$. The \emph{norm} of
+$P$ is the number $\norm P_1=\sum_W\abs{\widehat P(W)}$. For
+$f\in\ZZ/N\ZZ$ let
+\[
+  c_f(P)=\sum_{\substack{W\in\cR_n\\ W(p)=-f}}\widehat P(W) .
+\]
+\end{definition}
+
+For trigonometric polynomials $P$ and $P'$ on $\mathbb T_n$ one has
+\begin{equation}\label{eq:trigproduct}
+  \deg(PP')\le\deg P+\deg P',\qquad\norm{PP'}_1\le\norm P_1\,\norm{P'}_1 .
+\end{equation}
+For $z\in\ZZ/N\ZZ$ and $W\in\cR_n$,
+\begin{equation}\label{eq:charvalue}
+  e\bigl(W\cdot x(z)\bigr)=e\bigl(W(p)\,z/N\bigr),
+\end{equation}
+because $x(z)_a=p^{a}z/N$.
+
+\begin{lemma}\label{lem:trig}
+Let $P$ be a trigonometric polynomial on $\mathbb T_n$, and let
+$f\in\ZZ/N\ZZ$.
+\begin{enumerate}
+\item[\textup{(a)}]
+  $\displaystyle\frac1N\sum_{z\in\ZZ/N\ZZ}e(fz/N)\,P(x(z))=c_f(P)$.
+\item[\textup{(b)}] If $\deg P\le8$, then
+  $c_0(P)=\widehat P(0)=\int_{\mathbb T_n}P(u)\,du$.
+\item[\textup{(c)}] Suppose that $\deg P\le4$ and $f\ne0$. There is at most
+  one element $W\in\cR_n$ with $\norm W_1\le4$ and $W(p)=-f$. If there is
+  such an element $W$, then $W\ne0$ and $c_f(P)=\widehat P(W)$; otherwise
+  $c_f(P)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:charvalue}, $e(fz/N)\,e(W\cdot x(z))=e((f+W(p))z/N)$, and
+the mean value of $z\mapsto e(f'z/N)$ over $\ZZ/N\ZZ$ is $1$ if $f'=0$, and
+$0$ otherwise. (b) If $\widehat P(W)\ne0$ and $W(p)=0$, then
+$\norm W_1\le8$, and $W=0$ by Lemma~\ref{lem:independent}. (c) If $W$ and
+$W'$ are elements with $\norm W_1\le4$, $\norm{W'}_1\le4$ and
+$W(p)=W'(p)=-f$, then $W-W'=0$ by Lemma~\ref{lem:independent}. The
+remaining assertions are clear.
+\end{proof}
+
+Part~(a) says that the numbers $c_f(P)$ are the Fourier coefficients of
+the function $z\mapsto P(x(z))$ on $\ZZ/N\ZZ$. By parts~(b) and~(c) they
+can be read off from the coefficients of $P$ if the degree of $P$ is
+small.
+
+\begin{lemma}\label{lem:sixth}
+Let $r_g$, $g\in\ZZ/n\ZZ$, be real numbers with $\sum_gr_g^{2}\le1$, and
+let $\varphi(u)=\sum_gr_g\sin(2\pi u_g)$ for $u\in\mathbb T_n$. Then
+\[
+  \int_{\mathbb T_n}\bigl(1+\varphi(u)\bigr)^{6}\,du\ \le\ C_2,
+  \qquad\text{where } C_2=6!\cdot2\,e^{3/2} .
+\]
+\end{lemma}
+
+\begin{proof}
+For a real number $r$,
+\[
+  \int_{\RR/\ZZ}\exp\bigl(r\sin(2\pi\xi)\bigr)\,d\xi
+  =\sum_{j\ge0}\frac{r^{j}}{j!}\int_{\RR/\ZZ}\sin^{j}(2\pi\xi)\,d\xi .
+\]
+The terms with odd $j$ vanish, and the integrals of the even powers of the
+sine are at most $1$. Hence the left side is at most
+$\cosh r\le\exp(r^{2}/2)$. As the coordinates of $u$ are independent with
+respect to the Haar measure, it follows that
+\[
+  \int_{\mathbb T_n}\exp\bigl(\pm\varphi(u)\bigr)\,du
+  \le\exp\Bigl(\tfrac12\sum_gr_g^{2}\Bigr)\le e^{1/2} .
+\]
+Since $t^{6}\le6!\,e^{t}$ for all real numbers $t\ge0$,
+\[
+  (1+\varphi)^{6}\le6!\,e^{\abs{1+\varphi}}
+  \le6!\,e\,\bigl(e^{\varphi}+e^{-\varphi}\bigr),
+\]
+and the assertion follows by integration.
+\end{proof}
+
+% ======================================================================
+\section{The multiplier and the weights}\label{sec:weights}
+
+From now on, until the end of the chapter, the hypotheses of
+Theorem~\ref{thm:fourier} are assumed, except that the condition
+$E\ge E_0$ is replaced by $E\ge2$; the constant $E_0$ is chosen at the end
+of the proof. The following notation is used:
+\[
+  t_g=\norm{x(y)_g}\quad(g\in\ZZ/n\ZZ),\qquad
+  R=\ceil E,\qquad\theta=E^{-1},\qquad\rho=E^{-4/3} .
+\]
+Since $E\le n$, one has
+\begin{equation}\label{eq:Rsmall}
+  R\le n<N/2\qquad\text{and}\qquad R\le2E .
+\end{equation}
+The marked elements of $\ZZ/n\ZZ$ are those which are marked with respect
+to $y$ and $T$, and $k$ denotes their number. By Lemma~\ref{lem:ET}(a),
+\begin{equation}\label{eq:kE}
+  \tfrac12\,E\le k\le4E .
+\end{equation}
+For integers $\nu\ge1$ and $h$ and for $g\in\ZZ/n\ZZ$ let
+\[
+  s_h(g)=1-\cos\bigl(2\pi\,h\nu\,x(y)_g\bigr)\in[0,2],\qquad
+  S_h=\sum_{g\in\ZZ/n\ZZ}s_h(g) .
+\]
+These numbers depend on $\nu$.
+
+\begin{lemma}\label{lem:multiplier}
+The numbers $s_h(g)$ and $S_h$ have the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] There is an integer $\nu$ with $1\le\nu\le\ceil{4T}$
+  such that
+  \[
+    \sum_{g\ \textup{marked}}s_1(g)^{2}\ \ge\ \frac9{16}\,k .
+  \]
+\item[\textup{(b)}] For every integer $\nu$ with $1\le\nu\le\ceil{4T}$ and
+  every integer $h$ with $1\le\abs h\le R$,
+  \[
+    S_h\le C_3\,E\ln(2E),\qquad\text{where } C_3=40\pi^{2} .
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $M=\ceil{4T}$, let $g$ be marked, and let $\xi=x(y)_g$, so that
+$\norm\xi>1/(2T)$. Since $\abs{\sin(\pi\xi)}\ge2\norm\xi$,
+\[
+  \abs[\Big]{\frac1M\sum_{\nu=1}^{M}e(\nu\xi)}
+  \le\frac1{M\abs{\sin(\pi\xi)}}\le\frac1{2M\norm\xi}<\frac TM\le\frac14 .
+\]
+Hence the mean value of the numbers $1-\cos(2\pi\nu\xi)$,
+$1\le\nu\le M$, is at least $\frac34$, and by the Cauchy--Schwarz
+inequality the mean value of their squares is at least $\frac9{16}$.
+Summing over the marked elements $g$, one sees that the mean value over
+$\nu$ of the sums $\sum_{g\ \textup{marked}}s_1(g)^{2}$ is at least
+$\frac9{16}k$. Hence one of these sums is at least $\frac9{16}k$.
+
+(b) Since $\nu\le\ceil{4T}\le5T$, one has
+$\norm{h\nu\,x(y)_g}\le5\abs hT\,t_g$. As
+$1-\cos(2\pi\xi)=2\sin^{2}(\pi\xi)\le2\pi^{2}\norm\xi^{2}$ and
+$1-\cos(2\pi\xi)\le2$ for $\xi\in\RR/\ZZ$, it follows that
+$s_h(g)\le2\pi^{2}\min\bigl(1,(5\abs hT)^{2}t_g^{2}\bigr)$. Hence, by
+Lemma~\ref{lem:ET}(b),
+\[
+  S_h\le2\pi^{2}E_{5\abs hT}(y)\le8\pi^{2}\bigl(\log_p(5\abs h)+3\bigr)E .
+\]
+Now $\abs h\le R\le2E$ by~\eqref{eq:Rsmall}, so that
+$\log_p(5\abs h)+3\le\ln(2E)+\ln5+3\le5\ln(2E)$, because
+$\ln(2E)\ge\ln4$.
+\end{proof}
+
+From now on $\nu$ denotes a fixed integer with the property stated in
+Lemma~\ref{lem:multiplier}(a). Let
+\[
+  Q=\Bigl(\sum_{g\ \textup{marked}}s_1(g)^{2}\Bigr)^{1/2},\qquad
+  \beta_g=
+  \begin{cases}
+    s_1(g)/Q & \text{if $g$ is marked,}\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+By Lemma~\ref{lem:multiplier}(a) and~\eqref{eq:kE}, $Q^{2}\ge\frac9{32}E$,
+and by the Cauchy--Schwarz inequality and~\eqref{eq:kE},
+\begin{equation}\label{eq:beta}
+  \sum_g\beta_g^{2}=1,\qquad\sum_g\abs{\beta_g}\le\sqrt k\le2\sqrt E,\qquad
+  \sum_g\beta_g\,s_1(g)=Q\ge\tfrac12\sqrt E .
+\end{equation}
+For $l\in\ZZ/n\ZZ$ let $\varphi_l$ and $P_l$ be the trigonometric
+polynomials on $\mathbb T_n$ that are defined by
+\[
+  \varphi_l(u)=\sum_{g\in\ZZ/n\ZZ}\beta_{g+l}\,\sin(2\pi u_g),\qquad
+  P_l=(1+\varphi_l)^{2} .
+\]
+Since $\sin(2\pi u_g)=\bigl(e(u_g)-e(-u_g)\bigr)/(2\mathrm i)$, the
+polynomial $\varphi_l$ has degree at most $1$, and
+$\norm{1+\varphi_l}_1\le1+\sum_g\abs{\beta_g}\le3\sqrt E$
+by~\eqref{eq:beta}. By~\eqref{eq:trigproduct},
+\begin{equation}\label{eq:Gnorms}
+  \deg\bigl((1+\varphi_l)^{j}\bigr)\le j,\qquad
+  \norm[\big]{(1+\varphi_l)^{j}}_1\le\bigl(3\sqrt E\bigr)^{j}
+  \qquad\text{for all integers } j\ge0 .
+\end{equation}
+The polynomial $P_l$ takes nonnegative real values. Up to a normalization,
+its value at $x(Y)$ will be the probability with which a random element
+$Y$ is modified at the place $l$. The weights $\beta_g$ are chosen in view
+of part~(a) of the following lemma and of the last relation
+in~\eqref{eq:beta}, which together produce the main term in
+Proposition~\ref{prop:coefficients}(a).
+
+\begin{lemma}\label{lem:firstorder}
+The trigonometric polynomials $P_l$ have the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] $c_{p^{g}}(P_l)=\mathrm i\,\beta_{g+l}$ for all
+  $g,l\in\ZZ/n\ZZ$.
+\item[\textup{(b)}] Let $f\in\ZZ/N\ZZ$ be an element such that $f\ne0$ and
+  $f\ne\pm p^{g}$ for all $g\in\ZZ/n\ZZ$. Then
+  \[
+    \sum_{l\in\ZZ/n\ZZ}\tau_l\,\abs{c_f(P_l)}\le1
+  \]
+  for all real numbers $\tau_l$, $l\in\ZZ/n\ZZ$, with $0\le\tau_l\le2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As $P_l=1+2\varphi_l+\varphi_l^{2}$, a coefficient $\widehat{P_l}(W)$
+with $\norm W_1=1$ is the corresponding coefficient of $2\varphi_l$, and a
+coefficient $\widehat{P_l}(W)$ with $\norm W_1=2$ is the corresponding
+coefficient of $\varphi_l^{2}$.
+
+(a) By Lemma~\ref{lem:trig}(c), applied with $W=-X^{g}$, the number
+$c_{p^{g}}(P_l)$ is the coefficient of $e(-u_g)$ in $2\varphi_l$, which
+is $2\beta_{g+l}\cdot(-1/(2\mathrm i))=\mathrm i\,\beta_{g+l}$.
+
+(b) By Lemma~\ref{lem:trig}(c), $c_f(P_l)=0$ for all $l$ unless there is
+an element $W$ with $\norm W_1\le4$ and $W(p)=-f$; in that case
+$c_f(P_l)=\widehat{P_l}(W)$ for all $l$. By the hypothesis on $f$,
+$W\ne0$ and $\norm W_1\ne1$. As $\deg P_l\le2$, the coefficient
+$\widehat{P_l}(W)$ vanishes unless $\norm W_1=2$. Let $\norm W_1=2$. Then
+$W=\epsilon X^{a}+\epsilon'X^{a'}$ with $a,a'\in\ZZ/n\ZZ$ and
+$\epsilon,\epsilon'\in\{1,-1\}$, and the coefficient of $e(W\cdot u)$ in
+\[
+  \varphi_l^{2}=-\frac14\sum_{g,g'}\beta_{g+l}\,\beta_{g'+l}
+  \bigl(e(u_g)-e(-u_g)\bigr)\bigl(e(u_{g'})-e(-u_{g'})\bigr)
+\]
+has absolute value at most
+$\frac12\abs{\beta_{a+l}\,\beta_{a'+l}}$, because at most two pairs
+$(g,g')$ contribute to it. Therefore, by the Cauchy--Schwarz inequality
+and~\eqref{eq:beta},
+\[
+  \sum_l\tau_l\,\abs{c_f(P_l)}\le\sum_l\abs{\beta_{a+l}}\,\abs{\beta_{a'+l}}
+  \le\sum_g\beta_g^{2}=1 .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:secondorder}
+Let $f\in\ZZ/N\ZZ$ with $f\ne0$, and let $\tau_l$, $l\in\ZZ/n\ZZ$, be real
+numbers with $0\le\tau_l\le2$. Then
+\[
+  \sum_{\{l,l'\}}\tau_l\,\tau_{l'}\,\abs{c_f(P_lP_{l'})}\ \le\
+  C_4\,\Bigl(\sum_{l}\tau_l\Bigr)^{3/2},
+  \qquad\text{where } C_4=4\sqrt{C_2},
+\]
+and where the sum on the left extends over all subsets $\{l,l'\}$ of
+$\ZZ/n\ZZ$ with two elements.
+\end{lemma}
+
+\begin{proof}
+The polynomials $P_lP_{l'}$ have degree at most $4$. By
+Lemma~\ref{lem:trig}(c) it may be assumed that there is an element
+$W\ne0$ of $\cR_n$ such that $c_f(P_lP_{l'})$ is the coefficient of
+$e(W\cdot u)$ in $P_lP_{l'}$ for all $l$ and $l'$. Fix $a\in\ZZ/n\ZZ$ with
+$W_a\ne0$, and let
+\[
+  \varphi'_l(u)=\varphi_l(u)-\beta_{a+l}\sin(2\pi u_a),\qquad
+  P'_l=(1+\varphi'_l)^{2} .
+\]
+The functions $P'_l$ do not depend on the coordinate $u_a$. Hence the
+coefficient of $e(W\cdot u)$ in $P'_lP'_{l'}$ vanishes, and
+\[
+  c_f(P_lP_{l'})=\int_{\mathbb T_n}
+  \bigl(P_l(u)\,P_{l'}(u)-P'_l(u)\,P'_{l'}(u)\bigr)\,e(-W\cdot u)\,du .
+\]
+For a continuous real function $\phi$ on $\mathbb T_n$ and a real number
+$j\ge1$ let
+$\norm\phi_{L^{j}}=(\int_{\mathbb T_n}\abs\phi^{j}\,du)^{1/j}$. By
+Lemma~\ref{lem:sixth} and~\eqref{eq:beta}, the functions $1+\varphi_l$ and
+$1+\varphi'_l$ have $L^{6}$-norm at most $C_2^{1/6}$, and therefore also
+$L^{2}$-norm and $L^{4}$-norm at most $C_2^{1/6}$. Now
+\[
+  \abs{P_l-P'_l}=\abs{\varphi_l-\varphi'_l}\,\abs{2+\varphi_l+\varphi'_l}
+  \le\abs{\beta_{a+l}}\,\abs{2+\varphi_l+\varphi'_l},
+\]
+so that, by the Cauchy--Schwarz inequality,
+\[
+  \int_{\mathbb T_n}\abs{P_l-P'_l}\,P_{l'}\,du
+  \le\abs{\beta_{a+l}}\,\norm{2+\varphi_l+\varphi'_l}_{L^{2}}\,
+  \norm{1+\varphi_{l'}}_{L^{4}}^{2}\le2\sqrt{C_2}\,\abs{\beta_{a+l}} .
+\]
+In the same way
+$\int_{\mathbb T_n}P'_l\,\abs{P_{l'}-P'_{l'}}\,du
+\le2\sqrt{C_2}\,\abs{\beta_{a+l'}}$. Hence
+\[
+  \abs{c_f(P_lP_{l'})}\le2\sqrt{C_2}\,
+  \bigl(\abs{\beta_{a+l}}+\abs{\beta_{a+l'}}\bigr),
+\]
+and summation gives
+\[
+  \sum_{\{l,l'\}}\tau_l\,\tau_{l'}\,\abs{c_f(P_lP_{l'})}
+  \le2\sqrt{C_2}\,\sum_{l'}\tau_{l'}\sum_l\tau_l\,\abs{\beta_{a+l}}
+  \le2\sqrt{C_2}\,\sum_{l'}\tau_{l'}\,\Bigl(\sum_l\tau_l^{2}\Bigr)^{1/2},
+\]
+where the Cauchy--Schwarz inequality and~\eqref{eq:beta} have been used.
+The assertion follows because $\tau_l^{2}\le2\tau_l$.
+\end{proof}
+
+% ======================================================================
+\section{The modified random element}\label{sec:update}
+
+For $l\in\ZZ/n\ZZ$ let $q_l$ and $F_l$ be the functions on $\mathbb T_n$
+that are defined by
+\[
+  q_l=\frac{P_l}{4E^{1/3}}=\frac{(1+\varphi_l)^{2}}{4E^{1/3}},\qquad
+  F_l=\min(1,q_l) .
+\]
+By~\eqref{eq:Gnorms} and~\eqref{eq:trigproduct}, $q_l$ is a trigonometric
+polynomial of degree at most $2$ with $\norm{q_l}_1\le3E^{2/3}$, and
+$\norm{q_lq_{l'}}_1\le9E^{4/3}$ for all $l,l'\in\ZZ/n\ZZ$.
+
+The first lemma compares the distribution of a translate of $Y_0$ with the
+uniform distribution on $\ZZ/N\ZZ$; see Lemma~\ref{lem:trig}(a).
+
+\begin{lemma}\label{lem:comparison}
+Let $t\in\ZZ/N\ZZ$ and $Z=Y_0+t$. Let $P$ be a trigonometric polynomial on
+$\mathbb T_n$ with $\deg P\le6$, and let $f=h\,p^{g}$ with an integer $h$
+such that $\abs h\le R$ and with $g\in\ZZ/n\ZZ$. Then
+\[
+  \abs[\big]{\EE\bigl(e(fZ/N)\,P(x(Z))\bigr)-c_f(P)}\le E^{-4}\,\norm P_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:charvalue},
+\[
+  \EE\bigl(e(fZ/N)\,P(x(Z))\bigr)
+  =\sum_W\widehat P(W)\,\EE\,e\bigl((hX^{g}+W)(p)\,Z/N\bigr) .
+\]
+If $\widehat P(W)\ne0$, then $\norm W_1\le6$, so that
+$hX^{g}+W\in\mathcal A(R)$. If $(hX^{g}+W)(p)=0$, that is, if $W(p)=-f$,
+the corresponding expectation is $1$. Otherwise it has the absolute value
+$\abs{\EE\,e((hX^{g}+W)(p)\,Y_0/N)}$, which is at most $E^{-4}$
+by~\eqref{eq:smallcoeff}. The assertion follows from the definition of
+$c_f(P)$.
+\end{proof}
+
+\begin{lemma}\label{lem:moments}
+Let $t\in\ZZ/N\ZZ$ and $Z=Y_0+t$, and let $l,l',l''\in\ZZ/n\ZZ$. In the
+following statements $q_l$ and $F_l$ stand for $q_l(x(Z))$ and
+$F_l(x(Z))$, and $C_5=(C_2+729)/64$.
+\begin{enumerate}
+\item[\textup{(a)}] $\EE\,q_l^{3}\le C_5\,E^{-1}$.
+\item[\textup{(b)}] $\EE\,F_l\le\EE\,q_l\le C_5^{1/3}E^{-1/3}$.
+\item[\textup{(c)}] $0\le q_l-F_l\le q_l^{3}$ and
+  $0\le q_lq_{l'}-F_lF_{l'}\le q_l^{3}+q_{l'}^{3}$.
+\item[\textup{(d)}] $\EE\,F_lF_{l'}F_{l''}\le C_5\,E^{-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The trigonometric polynomial $(1+\varphi_l)^{6}$ has degree at most
+$6$, and $\norm{(1+\varphi_l)^{6}}_1\le729E^{3}$ by~\eqref{eq:Gnorms}. By
+Lemma~\ref{lem:comparison}, applied with $h=0$, and by
+Lemma~\ref{lem:trig}(b) and Lemma~\ref{lem:sixth},
+\[
+  \EE\bigl(1+\varphi_l(x(Z))\bigr)^{6}
+  \le\int_{\mathbb T_n}(1+\varphi_l)^{6}\,du+729\,E^{-1}\le C_2+729 .
+\]
+The assertion follows because $q_l^{3}=(1+\varphi_l)^{6}/(64E)$.
+
+(c) For a real number $q\ge0$ the number $q-\min(1,q)$ vanishes if
+$q\le1$, and it is at most $q$ if $q>1$; hence
+$0\le q-\min(1,q)\le\min(q^{2},q^{3})$. This gives the first statement.
+Moreover $0\le F_l\le q_l$, and therefore
+\[
+  0\le q_lq_{l'}-F_lF_{l'}=(q_l-F_l)\,q_{l'}+F_l\,(q_{l'}-F_{l'})
+  \le q_l^{2}q_{l'}+q_lq_{l'}^{2}\le q_l^{3}+q_{l'}^{3} ;
+\]
+the last inequality holds because
+$q_l^{3}+q_{l'}^{3}-q_l^{2}q_{l'}-q_lq_{l'}^{2}
+=(q_l+q_{l'})(q_l-q_{l'})^{2}$.
+
+(b) and (d) Since $0\le F_l\le q_l$, H\"older's inequality and~(a) give
+$\EE\,F_l\le\EE\,q_l\le(\EE\,q_l^{3})^{1/3}$ and
+$\EE\,F_lF_{l'}F_{l''}\le
+(\EE\,q_l^{3}\cdot\EE\,q_{l'}^{3}\cdot\EE\,q_{l''}^{3})^{1/3}$.
+\end{proof}
+
+The next lemma is a case of the Bonferroni
+inequalities~\cite[Chapter~IV]{Fel68}: it follows from them when they are
+applied to independent events with the probabilities $v_l$. A direct proof
+is included for the convenience of the reader.
+
+\begin{lemma}\label{lem:bonferroni}
+Let $I$ be a finite set, and let $v_l$, $l\in I$, be real numbers with
+$0\le v_l\le1$. Then
+\[
+  \abs[\Big]{\prod_{l\in I}(1-v_l)-1+\sum_{l\in I}v_l
+  -\sum_{\{l,l'\}\subset I}v_lv_{l'}}
+  \ \le\ \sum_{\{l,l',l''\}\subset I}v_lv_{l'}v_{l''},
+\]
+where the last two sums extend over the subsets of $I$ with two and with
+three elements.
+\end{lemma}
+
+\begin{proof}
+For $j\ge0$ let $\sigma_j(I)$ be the sum of the products
+$\prod_{l\in J}v_l$ over all subsets $J$ of $I$ with $j$ elements, and for
+$r\ge0$ let $B_r(I)=\sum_{j=0}^{r}(-1)^{j}\sigma_j(I)$. It suffices to show
+that
+\[
+  B_r(I)\le\prod_{l\in I}(1-v_l)\quad\text{for odd } r,\qquad
+  \prod_{l\in I}(1-v_l)\le B_r(I)\quad\text{for even } r,
+\]
+since the cases $r=3$ and $r=2$ give the assertion. This is proved by
+induction on the number of elements of $I$; it is clear if $I$ is empty.
+Let $I=I'\cup\{l_0\}$ with $l_0\notin I'$. Then
+$\sigma_j(I)=\sigma_j(I')+v_{l_0}\sigma_{j-1}(I')$ for $j\ge1$, hence
+$B_r(I)=B_r(I')-v_{l_0}B_{r-1}(I')$ for $r\ge1$, and
+$\prod_{l\in I}(1-v_l)=\prod_{l\in I'}(1-v_l)-v_{l_0}\prod_{l\in I'}(1-v_l)$.
+For $r\ge1$ the inequality for $I$ and $r$ therefore follows from the
+inequalities for $I'$ and $r$ and for $I'$ and $r-1$, because
+$v_{l_0}\ge0$. For $r=0$ the inequality $\prod_{l\in I}(1-v_l)\le1$ is
+clear.
+\end{proof}
+
+\emph{The construction.} By the hypothesis of Theorem~\ref{thm:fourier},
+the element $\nu A(p)$ has a block decomposition of type $(s,D)$; let
+$s'$, $c_b$, $j_b$ and $k_b$, $1\le b\le s'$, be as in
+Definition~\ref{def:block}, so that
+\begin{equation}\label{eq:blocks}
+  \nu A(p)=\sum_{b=1}^{s'}c_b\,p^{j_b},\qquad
+  0<\abs{c_b}<p^{k_b},\qquad s'\le s,\qquad\sum_{b=1}^{s'}k_b\le D .
+\end{equation}
+The following random elements are used.
+\begin{itemize}
+\item The random element $\Xi$ of Theorem~\ref{thm:fourier}, and
+  $Z_0=\Xi(p)$, $Y_0=dZ_0$.
+\item A random subset $I$ of $\ZZ/n\ZZ$ that is independent of $\Xi$ and
+  contains each element of $\ZZ/n\ZZ$ with probability $2\theta$,
+  independently of the other elements. Let
+  \[
+    Z=Z_0+1+\sum_{l\in I}\sum_{b=1}^{s'}p^{\,j_b+l+k_b},\qquad Y=dZ .
+  \]
+  Thus $Y=Y_0+t(I)$, where
+  $t(I)=d\,\bigl(1+\sum_{l\in I}\sum_bp^{\,j_b+l+k_b}\bigr)$ depends only on
+  $I$.
+\item Random elements $\eta_l$, $l\in\ZZ/n\ZZ$, of the set $\{1,-1,0\}$
+  such that $\eta_l=0$ for $l\notin I$ and such that, conditionally on
+  $\Xi$ and $I$, the elements $\eta_l$, $l\in I$, are independent with
+  \[
+    \PP(\eta_l=1)=\PP(\eta_l=-1)=\tfrac14\,F_l(x(Y)),\qquad
+    \PP(\eta_l=0)=1-\tfrac12\,F_l(x(Y)) .
+  \]
+  Let
+  \[
+    Z'=Z+\sum_{l\in I}\eta_l\,p^{l}\,\nu A(p),\qquad
+    Y'=dZ'=Y+\sum_{l\in I}\eta_l\,p^{l}\,\nu\,y .
+  \]
+\end{itemize}
+Since $2\theta\le1$ and $0\le F_l\le1$, such random elements exist. The
+element $Z'$ arises from $Z_0$ by adding $1$ and the elements
+$p^{\,j_b+l+k_b}$ for the places $l\in I$, and then, for some of these
+places, one of the two elements $\pm p^{l}\nu A(p)$. The elements
+$p^{\,j_b+l+k_b}$ are added in order that $Z'$ is the value at $p$ of an
+element of $\cR_n^{+}$ whose coefficients have a small sum, and the
+element $1$ ensures that this element of $\cR_n^{+}$ is different from
+$0$; see Section~\ref{sec:fourierproof}.
+
+Two facts about this construction will be used repeatedly. Let $J$ be a
+subset of $\ZZ/n\ZZ$ with $j$ elements, let $\mathbf 1_{J\subset I}$ be
+the random variable that is $1$ if $J\subset I$ and $0$ otherwise, and let
+$\Phi$ be a complex function on $\ZZ/N\ZZ$. Since $I$ is independent of
+$Y_0$, and since $J\subset I$ with probability $(2\theta)^{j}$,
+\begin{equation}\label{eq:conditioning}
+  \abs[\big]{\EE\bigl(\mathbf 1_{J\subset I}\,\Phi(Y)\bigr)
+  -(2\theta)^{j}\,c}
+  \le(2\theta)^{j}\,\sup_{t\in\ZZ/N\ZZ}\abs[\big]{\EE\,\Phi(Y_0+t)-c}
+\end{equation}
+for every complex number $c$. Secondly, let $f\in\ZZ/N\ZZ$. Conditionally
+on $\Xi$ and $I$,
+\[
+  \EE\,e\bigl(f\,\eta_l\,p^{l}\nu y/N\bigr)
+  =1-\tfrac12F_l(x(Y))\Bigl(1-\cos\bigl(2\pi\,f\,p^{l}\nu y/N\bigr)\Bigr)
+\]
+for $l\in I$, and therefore
+\begin{equation}\label{eq:product}
+  \EE\,e(fY'/N)=\EE\Bigl(e(fY/N)\prod_{l\in I}
+  \Bigl(1-\tfrac12F_l(x(Y))
+  \bigl(1-\cos(2\pi\,f\,p^{l}\nu y/N)\bigr)\Bigr)\Bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:coefficients}
+For $g\in\ZZ/n\ZZ$ and integers $h$ let
+\[
+  \chi_g(h)=\EE\,e\bigl(h\,p^{g}\,Y'/N\bigr)=\EE\,e\bigl(h\,x(Y')_g\bigr),
+\]
+and let $\Delta=E^{-1}\ln^{3}(2E)$. There is an absolute constant $C_6$
+such that the following holds for all $g\in\ZZ/n\ZZ$.
+\begin{enumerate}
+\item[\textup{(a)}]
+  $\abs[\big]{\chi_g(1)+\tfrac14\,\mathrm i\,\rho\,Q}\le C_6\,\Delta$.
+\item[\textup{(b)}] $\abs{\chi_g(h)}\le C_6\,\Delta$ for every integer
+  $h$ with $1\le h\le R$ that is not a power of $p$.
+\item[\textup{(c)}] $\chi_g(p^{c})=\chi_{g+c}(1)$ for every integer
+  $c\ge0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assertion~(c) is clear, because $p^{c}p^{g}=p^{g+c}$ in $\ZZ/N\ZZ$. Let
+$1\le h\le R$ and $f=h\,p^{g}$. Since $R<N/2$ by~\eqref{eq:Rsmall}, the
+element $f$ is different from $0$. Moreover, if $h$ is not a power of $p$,
+then
+\begin{equation}\label{eq:notpure}
+  f\ne\pm p^{a}\qquad\text{for all } a\in\ZZ/n\ZZ .
+\end{equation}
+Indeed, the elements $p^{a}$ are represented by the integers
+$1,p,\dots,p^{n-1}$, and the elements $-p^{a}$ by integers between
+$N-p^{n-1}$ and $N-1$, which are larger than $N/2$; hence an integer $h$
+with $1\le h<N/2$ represents an element $\pm p^{a}$ only if it is a power
+of $p$.
+
+For $l\in\ZZ/n\ZZ$ one has $f\,p^{l}\nu y/N=h\nu\,x(y)_{g+l}$, so that
+$1-\cos(2\pi fp^{l}\nu y/N)=s_h(g+l)$. Let
+\[
+  \tau_l=s_h(g+l),\qquad v_l=\tfrac12\,\tau_l\,F_l(x(Y)) .
+\]
+Then $0\le\tau_l\le2$, $\sum_l\tau_l=S_h$ and $0\le v_l\le1$.
+By~\eqref{eq:product} and Lemma~\ref{lem:bonferroni},
+\begin{equation}\label{eq:fourterms}
+  \chi_g(h)=\Sigma_0-\Sigma_1+\Sigma_2+\Sigma_3,
+\end{equation}
+where
+\[
+  \Sigma_0=\EE\,e(fY/N),\qquad
+  \Sigma_1=\EE\Bigl(e(fY/N)\sum_{l\in I}v_l\Bigr),\qquad
+  \Sigma_2=\EE\Bigl(e(fY/N)\sum_{\{l,l'\}\subset I}v_lv_{l'}\Bigr),
+\]
+and
+\[
+  \abs{\Sigma_3}\le\EE\sum_{\{l,l',l''\}\subset I}v_lv_{l'}v_{l''} .
+\]
+Let $\mathcal L=\ln(2E)$. By Lemma~\ref{lem:multiplier}(b),
+$\theta S_h\le C_3\,\mathcal L$. The four terms are estimated as follows.
+
+\emph{The term $\Sigma_0$.} Since $Y=Y_0+t(I)$ and $I$ is independent of
+$Y_0$, one has $\abs{\Sigma_0}\le\abs{\EE\,e(fY_0/N)}$, and this is at most
+$E^{-4}$ by~\eqref{eq:smallcoeff}, applied to
+$A'=hX^{g}\in\mathcal A(R)$.
+
+\emph{The term $\Sigma_3$.} By~\eqref{eq:conditioning} and
+Lemma~\ref{lem:moments}(d),
+\[
+  \abs{\Sigma_3}\le\sum_{\{l,l',l''\}}(2\theta)^{3}\,
+  \frac{\tau_l\tau_{l'}\tau_{l''}}{8}\cdot\frac{C_5}{E}
+  \le\frac{C_5\,(\theta S_h)^{3}}{6E}\le\frac{C_5C_3^{3}}{6}\,
+  \frac{\mathcal L^{3}}{E} .
+\]
+
+\emph{The term $\Sigma_1$.} Let $l\in\ZZ/n\ZZ$, $t\in\ZZ/N\ZZ$ and
+$Z=Y_0+t$. By Lemma~\ref{lem:moments}(c) and~(a) and by
+Lemma~\ref{lem:comparison}, applied to $q_l$,
+\[
+  \abs[\big]{\EE\bigl(e(fZ/N)\,F_l(x(Z))\bigr)-c_f(q_l)}
+  \le\EE\,q_l(x(Z))^{3}+E^{-4}\norm{q_l}_1\le\frac{C_5+3}{E} .
+\]
+Hence~\eqref{eq:conditioning}, applied to the sets $J=\{l\}$, gives
+\[
+  \abs[\Big]{\Sigma_1-\theta\sum_{l}\tau_l\,c_f(q_l)}
+  \le\theta S_h\,\frac{C_5+3}{E}\le C_3(C_5+3)\,\frac{\mathcal L}{E} .
+\]
+Now $c_f(q_l)=c_f(P_l)/(4E^{1/3})$ and $\theta E^{-1/3}=\rho$. If $h=1$,
+then $f=p^{g}$, and Lemma~\ref{lem:firstorder}(a) and~\eqref{eq:beta} give
+\[
+  \theta\sum_l\tau_l\,c_f(q_l)
+  =\frac{\rho}{4}\,\mathrm i\sum_ls_1(g+l)\,\beta_{g+l}
+  =\tfrac14\,\mathrm i\,\rho\,Q .
+\]
+If $h$ is not a power of $p$, then~\eqref{eq:notpure} and
+Lemma~\ref{lem:firstorder}(b) give
+$\abs{\theta\sum_l\tau_l\,c_f(q_l)}\le\frac14\rho\le E^{-1}$.
+
+\emph{The term $\Sigma_2$.} Let $\{l,l'\}$ be a subset of $\ZZ/n\ZZ$ with
+two elements, and let $t$ and $Z$ be as before. By
+Lemma~\ref{lem:moments}(c) and~(a) and by Lemma~\ref{lem:comparison},
+applied to $q_lq_{l'}$,
+\[
+  \abs[\big]{\EE\bigl(e(fZ/N)\,F_l(x(Z))\,F_{l'}(x(Z))\bigr)
+  -c_f(q_lq_{l'})}
+  \le\frac{2C_5}{E}+E^{-4}\norm{q_lq_{l'}}_1\le\frac{2C_5+9}{E} .
+\]
+Hence~\eqref{eq:conditioning}, applied to the sets $J=\{l,l'\}$, gives
+\[
+  \abs[\Big]{\Sigma_2-\theta^{2}\sum_{\{l,l'\}}\tau_l\tau_{l'}\,
+  c_f(q_lq_{l'})}
+  \le\frac{(\theta S_h)^{2}}{2}\cdot\frac{2C_5+9}{E}
+  \le C_3^{2}(C_5+5)\,\frac{\mathcal L^{2}}{E} .
+\]
+Since $c_f(q_lq_{l'})=c_f(P_lP_{l'})/(16E^{2/3})$ and $f\ne0$,
+Lemma~\ref{lem:secondorder} gives
+\[
+  \abs[\Big]{\theta^{2}\sum_{\{l,l'\}}\tau_l\tau_{l'}\,c_f(q_lq_{l'})}
+  \le\frac{\rho^{2}}{16}\,C_4\,S_h^{3/2}
+  \le\frac{C_4C_3^{3/2}}{16}\,E^{-7/6}\mathcal L^{3/2}
+  \le C_4C_3^{3/2}\,\frac{\mathcal L^{3}}{E} .
+\]
+
+Assertions~(a) and~(b) follow from~\eqref{eq:fourterms} and these
+estimates, because $\mathcal L\ge1$.
+\end{proof}
+
+% ======================================================================
+\section{The height of the modified element}\label{sec:majorant}
+
+For $\xi\in\RR/\ZZ$ one has $\fp{-\xi}\le1-\fp\xi$. The function
+$\xi\mapsto1-\fp\xi$ is majorized by a trigonometric polynomial whose
+Fourier coefficients are close to those of the function itself. This is a
+consequence of a theorem of Vaaler on the approximation of the function
+$\fp\xi-\frac12$ by trigonometric polynomials; majorants and minorants of
+this kind go back to Beurling and Selberg, see~\cite{Vaa85}.
+
+\begin{lemma}\label{lem:majorant}
+For every integer $r\ge1$ there are complex numbers $\widehat U(h)$,
+$h\in\ZZ$, $\abs h\le r$, such that the function
+\[
+  U(\xi)=\sum_{\abs h\le r}\widehat U(h)\,e(h\xi),\qquad\xi\in\RR/\ZZ,
+\]
+has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] The function $U$ is real, and $U(\xi)\ge1-\fp\xi$ for
+  all $\xi\in\RR/\ZZ$.
+\item[\textup{(b)}] $\abs{\widehat U(0)-\frac12}\le1/(r+1)$, and
+  $\abs{\widehat U(h)-1/(2\pi\mathrm ih)}\le1/(r+1)$ for
+  $1\le\abs h\le r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\varsigma\colon\RR/\ZZ\to\RR$ be the function with
+$\varsigma(\xi)=\fp\xi-\frac12$ for $\xi\ne0$ and $\varsigma(0)=0$, and
+let
+\[
+  \mathcal F_r(\xi)=\sum_{\abs h\le r}\Bigl(1-\frac{\abs h}{r+1}\Bigr)e(h\xi)
+\]
+be the Fej\'er kernel. By a theorem of
+Vaaler~\cite[Theorem~18]{Vaa85} there is a real trigonometric polynomial
+$\varsigma^{*}$ of degree at most $r$ on $\RR/\ZZ$ such that
+\[
+  \abs{\varsigma(\xi)-\varsigma^{*}(\xi)}\le\frac{1}{2r+2}\,\mathcal F_r(\xi)
+  \qquad\text{for all } \xi\in\RR/\ZZ .
+\]
+Let
+\[
+  U=\tfrac12-\varsigma^{*}+\frac{1}{2r+2}\,\mathcal F_r .
+\]
+This is a real trigonometric polynomial of degree at most $r$. For
+$\xi\ne0$ one has $U(\xi)\ge\frac12-\varsigma(\xi)=1-\fp\xi$. As $U$ is
+continuous and $1-\fp\xi$ tends to $1$ when $\xi$ tends to $0$ from one
+side, it follows that $U(0)\ge1$. This proves~(a). Let $H(\xi)=1-\fp\xi$.
+The integral of $\mathcal F_r$ over $\RR/\ZZ$ is $1$, and
+$H-\frac12=-\varsigma$ outside the point $0$. Hence
+\[
+  \int_{\RR/\ZZ}\bigl(U(\xi)-H(\xi)\bigr)\,d\xi
+  \le\int_{\RR/\ZZ}\abs{\varsigma-\varsigma^{*}}\,d\xi+\frac1{2r+2}
+  \le\frac1{r+1} .
+\]
+Since $U-H\ge0$, the Fourier coefficients of $U$ and of $H$ differ by at
+most $1/(r+1)$ in absolute value. The Fourier coefficients of $H$ are
+$\int_0^{1}(1-\xi)\,d\xi=\frac12$ and
+$\int_0^{1}(1-\xi)\,e(-h\xi)\,d\xi=1/(2\pi\mathrm ih)$ for $h\ne0$. This
+proves~(b).
+\end{proof}
+
+\begin{proposition}\label{prop:outputheight}
+There is an absolute constant $E_1\ge2$ such that, if $E\ge E_1$, then
+\[
+  \EE\,\hgt(-Y')\ \le\ \frac12-\frac{E^{-5/6}}{32\pi} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $U$ be the trigonometric polynomial of Lemma~\ref{lem:majorant} for
+$r=R$. Since $\fp{-\xi}\le1-\fp\xi\le U(\xi)$, it follows
+from~\eqref{eq:htx} that
+\[
+  \EE\,\hgt(-Y')=\frac1n\sum_{g\in\ZZ/n\ZZ}\EE\fp{-x(Y')_g}
+  \le\frac1n\sum_{g\in\ZZ/n\ZZ}\EE\,U\bigl(x(Y')_g\bigr)
+  =\sum_{\abs h\le R}\widehat U(h)\,\chi(h),
+\]
+where $\chi(h)=\frac1n\sum_g\chi_g(h)$ is the mean value of the numbers
+$\chi_g(h)$. As $U$ is real, $\widehat U(-h)=\overline{\widehat U(h)}$,
+and clearly $\chi(-h)=\overline{\chi(h)}$ and $\chi(0)=1$. Therefore
+\begin{equation}\label{eq:heightsum}
+  \EE\,\hgt(-Y')\le\widehat U(0)
+  +2\operatorname{Re}\sum_{h=1}^{R}\widehat U(h)\,\chi(h) .
+\end{equation}
+Let $\mathcal L=\ln(2E)$ and $\Delta=E^{-1}\mathcal L^{3}$, and let
+$C_6$ be the constant of Proposition~\ref{prop:coefficients}. By
+Lemma~\ref{lem:majorant}(b), $\widehat U(0)\le\frac12+E^{-1}$.
+
+\emph{Powers of $p$.} Let $\mathcal P$ be the set of all powers $p^{c}$,
+$c\ge0$, with $p^{c}\le R$, and let
+$a_R=\sum_{h\in\mathcal P}\widehat U(h)$. By
+Proposition~\ref{prop:coefficients}(c) and~(a), $\chi(h)=\chi(1)$
+for $h\in\mathcal P$, and
+$\abs{\chi(1)+\frac14\mathrm i\rho Q}\le C_6\Delta$. The set
+$\mathcal P$ contains $1$ and has at most $1+\ln R$ elements. Hence
+Lemma~\ref{lem:majorant}(b) gives
+\[
+  \operatorname{Im}a_R\le-\frac1{2\pi}+\frac{1+\ln R}{R+1},\qquad
+  \abs{a_R}\le\frac1{2\pi}\sum_{c\ge0}p^{-c}+\frac{1+\ln R}{R+1} .
+\]
+If $E$ is large enough, then $(1+\ln R)/(R+1)\le1/(4\pi)$, so that
+$\operatorname{Im}a_R\le-1/(4\pi)$ and $\abs{a_R}\le1$. Then
+\[
+  2\operatorname{Re}\sum_{h\in\mathcal P}\widehat U(h)\,\chi(h)
+  =2\operatorname{Re}\bigl(a_R\,\chi(1)\bigr)
+  \le\tfrac12\,\rho\,Q\operatorname{Im}a_R+2C_6\Delta
+  \le-\frac{\rho\,Q}{8\pi}+2C_6\Delta ,
+\]
+because
+$2\operatorname{Re}\bigl(a_R\cdot(-\frac14\mathrm i\rho Q)\bigr)
+=\frac12\rho\,Q\operatorname{Im}a_R$.
+
+\emph{The other terms.} For $1\le h\le R$, $h\notin\mathcal P$,
+Proposition~\ref{prop:coefficients}(b) gives
+$\abs{\chi(h)}\le C_6\Delta$, and by
+Lemma~\ref{lem:majorant}(b),
+\[
+  \sum_{h=1}^{R}\abs{\widehat U(h)}
+  \le\sum_{h=1}^{R}\frac1{2\pi h}+\frac R{R+1}\le2+\ln R\le2\mathcal L+2 .
+\]
+Hence these terms contribute at most $4C_6(\mathcal L+1)\Delta$
+to the right side of~\eqref{eq:heightsum}.
+
+\emph{Conclusion.} By~\eqref{eq:beta}, $\rho\,Q\ge\frac12E^{-5/6}$.
+Altogether
+\[
+  \EE\,\hgt(-Y')\le\frac12-\frac{E^{-5/6}}{16\pi}
+  +\frac{1+10\,C_6\,\mathcal L^{4}}{E} .
+\]
+If $E$ is large enough, the last term is at most $E^{-5/6}/(32\pi)$, and
+the assertion follows.
+\end{proof}
+
+% ======================================================================
+\section{Proof of the Fourier inequality}\label{sec:fourierproof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourier}]
+Let $E_0=E_1$ be the constant of Proposition~\ref{prop:outputheight}, and
+suppose that $E\ge E_0$. An element $\Xi'$ of $\cR_n^{+}$ with
+$\Xi'(p)=Z'$ is constructed as follows. For $l\in I$ and $1\le b\le s'$
+the integer $p^{k_b}+\eta_lc_b$ is positive by~\eqref{eq:blocks}; let
+\[
+  p^{k_b}+\eta_lc_b=\sum_{i\ge0}\delta_{l,b,i}\,p^{i},\qquad
+  0\le\delta_{l,b,i}\le p-1,
+\]
+be its expansion in base $p$, and let
+\[
+  \Xi'=\Xi+1+\sum_{l\in I}\sum_{b=1}^{s'}\sum_{i\ge0}
+  \delta_{l,b,i}\,X^{\,j_b+l+i}\ \in\cR_n^{+} .
+\]
+Then
+\[
+  \Xi'(p)=Z_0+1+\sum_{l\in I}\sum_{b=1}^{s'}
+  p^{\,j_b+l}\bigl(p^{k_b}+\eta_lc_b\bigr)
+  =Z+\sum_{l\in I}\eta_l\,p^{l}\,\nu A(p)=Z'
+\]
+by~\eqref{eq:blocks}. The element $\Xi'$ is different from $0$, because
+the coefficient of $X^{0}$ in $\Xi'$ is at least $1$. Hence Lemma~\ref{lem:A3rep}
+gives
+\begin{equation}\label{eq:pointwiseA3}
+  \frac{\norm{\Xi'}_1}{n(p-1)}+\hgt(-Y')\ \ge\ \frac12 .
+\end{equation}
+
+\emph{The sum of the coefficients of $\Xi'$.} The sum of the digits of
+the integer $p^{k_b}+\eta_lc_b$ is $1$ if $\eta_l=0$. If $\eta_lc_b<0$,
+this integer is positive and less than $p^{k_b}$, so that the sum of its
+digits is at most $k_b(p-1)$. If $\eta_lc_b>0$, it is the sum of $p^{k_b}$
+and a positive integer less than $p^{k_b}$, and the sum of its digits is
+at most $1+k_b(p-1)$. By~\eqref{eq:blocks} it follows that
+\[
+  \norm{\Xi'}_1\le\norm\Xi_1+1+s\,\abs I
+  +D\,(p-1)\,\abs{\{l\in I:\ \eta_l\ne0\}} .
+\]
+The expected number of elements of $I$ is $2\theta n$. For
+$l\in\ZZ/n\ZZ$, the probability that $l\in I$ and $\eta_l\ne0$ is
+$\EE\bigl(\mathbf 1_{\{l\}\subset I}\cdot\frac12F_l(x(Y))\bigr)$,
+and by~\eqref{eq:conditioning} and Lemma~\ref{lem:moments}(b) this is at
+most $\theta\,C_5^{1/3}E^{-1/3}=C_5^{1/3}\rho$. Hence
+\begin{equation}\label{eq:inputheight}
+  \frac{\EE\norm{\Xi'}_1}{n(p-1)}\le\gamma+\frac1{n(p-1)}
+  +\frac{2\theta s}{p-1}+C_5^{1/3}\,\rho\,D .
+\end{equation}
+
+\emph{Conclusion.} Taking expectations in~\eqref{eq:pointwiseA3} and
+using~\eqref{eq:inputheight} and Proposition~\ref{prop:outputheight}, one
+obtains
+\[
+  \frac{E^{-5/6}}{32\pi}\le\gamma+\frac1{n(p-1)}+\frac{2\theta s}{p-1}
+  +C_5^{1/3}\,\rho\,D .
+\]
+Since $\theta/\rho=E^{1/3}$, multiplication by $E^{4/3}=\rho^{-1}$
+gives~\eqref{eq:fourier} with $C_0=32\pi\max\{2,C_5^{1/3}\}$.
+\end{proof}

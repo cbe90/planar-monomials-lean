@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper,oneside,openany]{memoir}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,fit,patterns}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+% ---------------------------------------------------------------- layout
+\setlrmarginsandblock{3.3cm}{3.3cm}{*}
+\setulmarginsandblock{3.2cm}{3.4cm}{*}
+\checkandfixthelayout
+
+\chapterstyle{section}
+\renewcommand*{\chapnumfont}{\normalfont\LARGE\bfseries}
+\renewcommand*{\chaptitlefont}{\normalfont\LARGE\bfseries}
+\setsecnumdepth{section}
+\settocdepth{section}
+\setpnumwidth{2em}            % room for three-digit page numbers in the table of contents
+\setrmarg{3em}
+\setsecheadstyle{\normalfont\large\bfseries}
+\captionnamefont{\small\scshape}
+\captiontitlefont{\small}
+\captiondelim{. }
+
+% ---------------------------------------------------------------- theorems
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Informal sketches; these carry no end-of-proof mark on purpose.
+\newenvironment{idea}[1][Idea of the proof]%
+  {\begin{trivlist}\item[\hskip\labelsep\itshape #1.]}%
+  {\end{trivlist}}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}                      % probability
+\newcommand{\EE}{\mathbb{E}}                      % expectation
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fS}{\mathfrak{S}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bU}{\mathbf{U}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\hgt}{ht}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\rep}[1]{\langle #1\rangle}          % least non-negative residue
+\DeclarePairedDelimiter{\fp}{\{}{\}}             % fractional part
+\newcommand{\lfp}[2][\delta]{\fp{#2}^{-}_{#1}}    % minorant of the fractional part
+\newcommand{\ufp}[2][\delta]{\fp{#2}^{+}_{#1}}    % majorant of the fractional part
+\newcommand{\cres}[2]{[#1]_{#2}}                  % centred residue modulo #2
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\newcommand{\Pmin}{P^{-}}
+% the three conditions defining admissible exponents
+\newcommand{\Aone}{\textup{(A1)}}
+\newcommand{\Atwo}{\textup{(A2)}}
+\newcommand{\Athree}{\textup{(A3)}}
+
+\newcommand{\cm}[1]{\textcolor{red}{Author comment: #1} }
+
+% ---------------------------------------------------------------- title
+\title{Planar Monomials in Large Characteristic}
+\author{Fable 5.2 write up of the proof with ChatGPT and Claude}
+\date{}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\begin{NoHyper}\let\thefootnote\relax
+\footnotetext{This document is written with Fable 5.2 (Max) using about 9 hours of thinking/working time. It is not yet reviewed by any human.}
+\end{NoHyper}
+
+\begin{abstract}
+It is proven that the
+Dembowski--Ostrom conjecture for planar monomials holds in every sufficiently large
+characteristic. More precisely, there is an integer $k$ such that, for every prime $p\ge k$ and
+all positive integers $n$ and $d$, the function $x\mapsto x^{d}$ is planar on
+the field with $p^{n}$ elements if and only if $d\equiv p^{i}+p^{j}
+\pmod{p^{n}-1}$ for some $0\le i\le j<n$ with $n/\gcd(j-i,n)$ odd. The construction and optimization of an actual upper bound on $k$ is beyond the scope of this proof. 
+\end{abstract}
+
+\tableofcontents*
+
+\mainmatter
+
+\include{introduction}
+\include{overview}
+
+\include{digits}
+\include{circulants}
+\include{lifting}
+
+\include{fourier}
+\include{sparse}
+
+\include{strip}
+\include{criterion}
+
+\include{primefactors}
+
+\include{localization}
+
+\include{smallradical}
+
+\backmatter
+\bibliographystyle{amsalpha}
+\bibliography{references}
+
+\end{document}

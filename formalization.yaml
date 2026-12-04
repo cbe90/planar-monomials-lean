@@ -1,0 +1,113 @@
+version: "v0.4"
+
+project:
+  name: "Planar monomials in large characteristic"
+  description: >-
+    Lean 4 proof of the Dembowski–Ostrom conjecture for planar monomials
+    in all sufficiently large characteristics. The formalization proves the existence of an integer k such that
+    for every prime p ≥ k and all positive integers n and d, the power map x ↦ x^d on
+    the field with p^n elements is planar if and only if d ≡ p^i + p^j (mod p^n − 1)
+    for some 0 ≤ i ≤ j < n with n / gcd(j − i, n) odd.
+  authors: ["Christof Beierle", "Tim Beyne"]
+  responsible_maintainers: ["Christof Beierle", "Tim Beyne"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11T06", "05B25", "51E15"]
+
+sources:
+  - title: "Planar monomials in large characteristic: main theorem, first presented in this formalization"
+    type: original-proof
+    relationship: other
+    location: "Challenge.lean, DembowskiOstrom.planar_monomial_exponent_of_large_characteristic"
+    note: >-
+      The proof was found by AI agents and is established only by the Lean proof in this repository.
+  - title: "A degree bound for planar functions"
+    authors: ["Christof Beierle", "Tim Beyne"]
+    type: paper
+    relationship: other
+    id: "doi:10.5070/C65365565"
+    location: "Combinatorial Theory, 5(3), article 17 (2025)"
+    note: >-
+      The degree bound (Corollary 1.3 for monomials) is a main input of the proof and is formalized in PlanarDegreeBound/.
+  - title: "Planar functions and planes of Lenz–Barlotti class II"
+    authors: ["Robert S. Coulter", "Rex W. Matthews"]
+    type: paper
+    relationship: other
+    id: "doi:10.1023/A:1008292303803"
+    location: "Designs, Codes and Cryptography, 10, no. 2, pp. 167-184 (1997)"
+    note: >-
+      Theorem 3.3 is the "if" direction of the main theorem.
+  - title: "Classifying planar monomials over fields of order a prime cubed"
+    authors: ["Emily Bergman", "Robert S. Coulter", "Irene Villa"]
+    type: paper
+    relationship: background
+    id: "doi:10.1016/j.ffa.2021.101959"
+    location: "Finite Fields and Their Applications, 78, article 101959 (2022)"
+  - title: "The classification of planar monomials over fields of prime square order"
+    authors: ["Robert S. Coulter"]
+    type: paper
+    relationship: background
+    id: "doi:10.1090/S0002-9939-06-08346-8"
+    location: "Proc. Amer. Math. Soc., 134, pp. 3373-3378 (2006)"
+  - title: "On the classification of planar monomials over fields of square order"
+    authors: ["Robert S. Coulter", "Felix Lazebnik"]
+    type: paper
+    relationship: background
+    id: "doi:10.1016/j.ffa.2011.09.002"
+    location: "Finite Fields and Their Applications, 18, no. 2, pp. 316-336  (2012)"
+  - title: "Planes of order n with collineation groups of order n^2"
+    authors: ["Peter Dembowski", "T. G. Ostrom"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF01111042"
+    location: "Mathematische Zeitschrift, 103, pp. 239-258 (1968)"
+  - title: "Projective planes of prime order p that admit collineation groups of order p^2"
+    authors: ["Norman L. Johnson"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/BF01223263"
+    location: "Journal of Geometry, 30, pp. 49-68 (1987)"
+  - title: "Planar functions and perfect nonlinear monomials over finite fields"
+    authors: ["Michael E. Zieve"]
+    type: paper
+    relationship: background
+    id: "doi:10.1007/s10623-013-9890-8"
+    location: "Designs, Codes and Cryptography, 75, pp. 71-80 (2015)"
+
+status:
+  scope: >-
+    Proof formalization of a statement not previously established in the literature. The proof of the statement was found with OpenAI ChatGPT and Anthropic Claude. Proof development, simplification, and improving accessibility consumed about 270 agent-hours of thinking and working time. Formalization then took about 13 agent-hours.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "DembowskiOstrom.planar_monomial_exponent_of_large_characteristic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.5"]
+      tool_setup: "Proof development with AI agents in a research campaign on three open problems about planar functions. The work was split into runs. In each run, a chat model in ChatGPT or Claude received a shared research folder and coordinated researcher, verifier and auditor agents working in parallel. At the end of the run, it returned the updated folder for the next run. After every few runs, the prompts were updated slightly. This phase lasted from 18 to 26 November 2026 over 14 runs, consuming about 229.6 agent-hours in total. A few additional agent-hours were spent on project maintenance and post-run evaluations."
+    - method: "agent"
+      models: ["GPT-6.2 Astra", "GPT-6.2 Sol", "GPT-6 Astra Pro", "Claude Fable 5.2", "Claude Opus 5.5"]
+      tool_setup: "Proof simplification with AI agents. The work was split into runs from 26 to 29 November. Together, the runs consumed about 30.5 agent-hours in total."
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      tool_setup: "Write-up generation from the markdown files after the proof-simplification phase. This phase consumed about 9 agent-hours in total using multiple prompts."
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Formalization of the proof from the generated write-up only, with several
+        agents working in parallel on independent parts. The formalization took about 13 agent-hours.
+
+review:
+  status: "The authors reviewed the Challenge.lean file and the metadata. There was no human review of the proof itself."
+  notes: >-
+    We are in the process of forming a working group to get a collective understanding of the full proof.

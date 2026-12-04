@@ -1,0 +1,1113 @@
+\chapter{The case of small radical}\label{ch:smallradical}
+
+In this chapter Proposition~\ref{prop:smallradical} is proved. Let $(n,d)$
+be a minimal counterexample at $p$ with a $C$-sparse relation, let
+$R=\rad(n)$ and $n_0=n/R$, and suppose that $\ln R$ is at most a constant
+multiple of $K(p,n)$. By Chapter~\ref{ch:localization} there is then a
+relation for $d$ in which the residues modulo $n_0$ of all exponents belong
+to a set of bounded size. A lemma on simultaneous approximation
+(Section~\ref{sec:gcdapprox}) provides a factorization $n=hL$ and an
+integer $e$ such that the numbers $\abs{\cres{ey}h}$ are very small for the
+residues $y$ in question, and the construction of Chapter~\ref{ch:strip}
+is applied to a strip datum $(h,L,e,\alpha,\gamma)$. In general $h$ and $L$
+have common prime factors. Then the DO triple that supplied condition~(b)
+of Lemma~\ref{lem:tripling} in the proof of Theorem~\ref{thm:criterion} is
+not available, and this condition is obtained in a different way: the
+elements of period $1$ of the group $\bU$ are shown to form the graph of
+multiplication by an admissible exponent in $\ZZ/N_L\ZZ$, which is a DO
+exponent because $L<n$ (Section~\ref{sec:periodone}). The result is a
+variant of Theorem~\ref{thm:criterion} for strip data with common factors
+(Section~\ref{sec:twisted}). After a discussion of the lift of the relation
+of Chapter~\ref{ch:localization} (Section~\ref{sec:lifts}), the proof of
+Proposition~\ref{prop:smallradical} is completed in
+Section~\ref{sec:smallradicalproof}.
+
+Throughout this chapter $p$ is an odd prime, $n\ge1$ is an integer and
+$N=N_n$.
+
+% ======================================================================
+\section{Simultaneous approximation}\label{sec:gcdapprox}
+
+The following lemma is a variant of Dirichlet's theorem on simultaneous
+approximation~\cite[Chapter~II, Theorem~1A]{Sch80} in which the quality of
+the approximation improves with the
+greatest common divisor of the multiplier and a given integer. Two steps
+of its proof are known: Step~1 is Dirichlet's theorem, and Step~3 is a case
+of a lemma of Mahler and Weyl on bases of
+lattices~\cite[Chapter~V, Lemma~8]{Cas59}. Their short proofs are included
+in order to keep the exposition self-contained.
+
+\begin{lemma}\label{lem:gcdapprox}
+For every integer $k\ge1$ there is an integer $c(k)\ge1$ with the
+following property. Let $n_0\ge1$ and $R\ge2$ be integers such that every
+prime factor of $n_0$ divides $R$, let $\Lambda\ge2$ be an integer, and let
+$\alpha_1,\dots,\alpha_k$ be real numbers. Then there is an integer $b$
+with $1\le b\le(\Lambda R)^{c(k)}$ such that
+\[
+  \gcd(b,n_0)\cdot\norm{b\,\alpha_i}\ \le\ \frac1\Lambda
+  \qquad\text{for } 1\le i\le k .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_0=2$ and
+\[
+  E_{j+1}=(k+2)^{2}\,\Lambda R\,E_j^{2k}\qquad(0\le j\le k+1).
+\]
+These are integers with $2=E_0<E_1<\dots<E_{k+2}$. Let $Q=E_{k+1}^{k}$.
+For an element $P=(q,v)$ of $\RR^{k+1}=\RR\times\RR^{k}$, where
+$v=(v_1,\dots,v_k)$, let
+\[
+  q(P)=q,\qquad\nu(P)=\max_{1\le i\le k}\abs{q\,\alpha_i-v_i} .
+\]
+Then $\nu(P+P')\le\nu(P)+\nu(P')$ and $\nu(cP)=\abs c\,\nu(P)$ for all
+$P,P'\in\RR^{k+1}$ and $c\in\RR$, and
+\begin{equation}\label{eq:nuquality}
+  \norm{q(P)\,\alpha_i}\le\nu(P)\qquad\text{for all } P\in\ZZ^{k+1}
+  \text{ and } 1\le i\le k .
+\end{equation}
+
+\emph{Step 1.} For every integer $E\ge2$ there is an element
+$P\in\ZZ^{k+1}$ with $1\le q(P)\le E^{k}$ and $\nu(P)<1/E$. Indeed, to
+every integer $j\ge0$ the family of the integers
+$\floor{E\fp{j\alpha_i}}$, $1\le i\le k$, is attached. At most $E^{k}$
+different families occur, so that two of the integers $j$ with
+$0\le j\le E^{k}$ have the same family. Their difference $q$ satisfies
+$1\le q\le E^{k}$ and $\norm{q\alpha_i}<1/E$ for all $i$, and $P=(q,v)$
+has the required properties if $v_i$ is an integer nearest to $q\alpha_i$.
+
+\emph{Step 2.} For $0\le j\le k+1$ let $\mathcal C_j$ be the set of all
+$P\in\ZZ^{k+1}$ with $\abs{q(P)}\le Q$ and $\nu(P)\le1/E_j$, and let $V_j$
+be the subspace of $\RR^{k+1}$ that is spanned by $\mathcal C_j$. Then
+$V_0\supseteq V_1\supseteq\dots\supseteq V_{k+1}$, and $V_{k+1}\ne0$ by
+Step~1, applied with $E=E_{k+1}$. The dimensions of these $k+2$ subspaces
+lie between $1$ and $k+1$. Hence there is an index $j$ with $0\le j\le k$
+such that $V_j=V_{j+1}$. Such an index is fixed; let $V=V_j$, let $r$ be
+the dimension of $V$, and let
+\[
+  \Gamma=V\cap\ZZ^{k+1} .
+\]
+By Step~1, applied with $E=E_j$, there is an element $P$ of $\ZZ^{k+1}$
+with
+\begin{equation}\label{eq:dirichletpoint}
+  1\le q(P)\le E_j^{k}\qquad\text{and}\qquad\nu(P)<1/E_j .
+\end{equation}
+Since $E_j^{k}\le Q$, this element belongs to $\mathcal C_j$, hence to
+$\Gamma$.
+
+\emph{Step 3.} It is claimed that there are elements
+$P'_1,\dots,P'_r$ of $\Gamma$ such that every element of $\Gamma$ is a
+linear combination of $P'_1,\dots,P'_r$ with integer coefficients, and
+such that
+\begin{equation}\label{eq:reducedbasis}
+  \abs{q(P'_i)}\le i\,Q\qquad\text{and}\qquad\nu(P'_i)\le i/E_{j+1}
+  \qquad\text{for } 1\le i\le r .
+\end{equation}
+Since $V=V_{j+1}$, there are linearly independent elements
+$P_1,\dots,P_r$ of $\mathcal C_{j+1}$. For $0\le i\le r$ let $\Gamma_i$ be
+the set of the elements of $\Gamma$ that are linear combinations of
+$P_1,\dots,P_i$ with real coefficients; thus $\Gamma_0=\{0\}$ and
+$\Gamma_r=\Gamma$. Let $1\le i\le r$. Every $x\in\Gamma_i$ has a unique
+expression $x=\sum_{l\le i}x_lP_l$ with real numbers $x_l$; let
+$\lambda_i(x)=x_i$. The matrix with the rows $P_1,\dots,P_i$ has integer
+entries and a nonzero minor $D$ of order $i$, and by Cramer's rule the
+numbers $D\,x_l$ are integers. Hence $\lambda_i(\Gamma_i)$ is a subgroup of
+$\frac1D\ZZ$. It contains $1=\lambda_i(P_i)$, and therefore it consists of
+the integer multiples of $1/t_i$ for a positive integer $t_i$. Let $P'_i$
+be an element of $\Gamma_i$ with $\lambda_i(P'_i)=1/t_i$. After
+subtraction of a suitable linear combination of $P_1,\dots,P_{i-1}$ with
+integer coefficients it has the form
+\[
+  P'_i=\sum_{l\le i}c_{il}P_l\qquad\text{with } 0\le c_{il}<1
+  \text{ for } l<i \text{ and } c_{ii}=1/t_i .
+\]
+This gives~\eqref{eq:reducedbasis}, because $\abs{q(P_l)}\le Q$ and
+$\nu(P_l)\le1/E_{j+1}$ for all $l$. If $x\in\Gamma_i$, then
+$\lambda_i(x)=u/t_i$ with an integer $u$, and $x-uP'_i$ belongs to
+$\Gamma_{i-1}$. By induction on $i$ it follows that every element of
+$\Gamma_i$ is a linear combination of $P'_1,\dots,P'_i$ with integer
+coefficients, and the claim is the case $i=r$.
+
+\emph{Step 4.} Let $P$ be as in~\eqref{eq:dirichletpoint}, and let
+$q=q(P)$. By Step~3 there are integers $u_1,\dots,u_r$ with
+$P=\sum_iu_iP'_i$. For $1\le i\le r$ let $m_i$ be the integer with
+$m_i\equiv u_i\pmod{qR}$ and $-qR/2<m_i\le qR/2$, and let
+\[
+  P''=\sum_{i=1}^{r}m_iP'_i,\qquad b=\abs{q(P'')} .
+\]
+All coordinates of $P''-P$ are divisible by $qR$. Hence
+$q(P'')=q\,(1+Rw)$ with an integer $w$. The integer $1+Rw$ is different
+from $0$, because $R\ge2$, and it is prime to $R$, hence to $n_0$.
+Therefore
+\[
+  b\ge1\qquad\text{and}\qquad\gcd(b,n_0)=\gcd(q,n_0)\le q .
+\]
+By~\eqref{eq:reducedbasis},
+\[
+  b\le\frac{qR}{2}\sum_{i=1}^{r}i\,Q\le\frac{(k+2)^{2}}{4}\,q\,R\,Q,
+  \qquad
+  \nu(P'')\le\frac{qR}{2}\sum_{i=1}^{r}\frac{i}{E_{j+1}}
+  \le\frac{(k+2)^{2}\,q\,R}{4\,E_{j+1}} .
+\]
+Since $q\le E_j^{k}$, it follows from~\eqref{eq:nuquality} and from the
+definition of $E_{j+1}$ that
+\[
+  \gcd(b,n_0)\cdot\norm{b\,\alpha_i}\le q\,\nu(P'')
+  \le\frac{(k+2)^{2}\,R\,E_j^{2k}}{4\,E_{j+1}}=\frac1{4\Lambda}
+  \qquad\text{for } 1\le i\le k .
+\]
+Moreover $b\le(k+2)^{2}R\,E_{k+1}^{2k}\le E_{k+2}$.
+
+\emph{Step 5.} Let $\kappa_0=1$ and $\kappa_{j+1}=2k\,\kappa_j+k+3$ for
+$j\ge0$. Since $\Lambda R\ge4$ and $(k+2)^{2}\le4^{k+2}$, induction on $j$
+shows that $E_j\le(\Lambda R)^{\kappa_j}$ for $0\le j\le k+2$. Hence the
+lemma holds with $c(k)=\kappa_{k+2}$.
+\end{proof}
+
+In the application the real numbers $\alpha_i$ are fractions with the
+denominator $n_0$, and the lemma takes the following form.
+
+\begin{corollary}\label{cor:factorization}
+Let $k\ge1$, and let $c(k)$ be as in Lemma~\ref{lem:gcdapprox}. Let
+$n_0\ge1$ and $R\ge2$ be integers such that every prime factor of $n_0$
+divides $R$, let $\mathcal P$ be a subset of $\ZZ/n_0\ZZ$ with at most $k$
+elements, and let $\Lambda\ge2$ be an integer. Then there are positive
+integers $f$, $h$ and $e$ such that
+\[
+  n_0=f\,h,\qquad\gcd(e,h)=1,\qquad f\,e\le(\Lambda R)^{c(k)}
+\]
+and
+\[
+  \abs{\cres{ey}h}\le\frac{h}{\Lambda f}\qquad\text{for all }
+  y\in\mathcal P .
+\]
+Here $\cres{ey}h$ is defined for $y\in\ZZ/n_0\ZZ$ because $h$ divides
+$n_0$.
+\end{corollary}
+
+\begin{proof}
+For $y\in\mathcal P$ let $\tilde y$ be an integer in the class $y$.
+Lemma~\ref{lem:gcdapprox} is applied to the numbers $\tilde y/n_0$,
+$y\in\mathcal P$; if $\mathcal P$ has fewer than $k$ elements, some of
+these numbers are repeated or the number $0$ is added. Let $b$ be the
+integer that is obtained, and let $f=\gcd(b,n_0)$, $h=n_0/f$ and $e=b/f$.
+Then $\gcd(e,h)=1$ and $fe=b\le(\Lambda R)^{c(k)}$. For $y\in\mathcal P$,
+\[
+  \norm[\big]{e\tilde y/h}=\norm[\big]{b\tilde y/n_0}
+  \le\frac1{\Lambda f},
+\]
+and $\abs{\cres{ey}h}=h\,\norm{e\tilde y/h}$.
+\end{proof}
+
+The integers $h$ and $e$ of the corollary will be completed to a strip
+datum by means of the following lemma.
+
+\begin{lemma}\label{lem:gammacoprime}
+Let $h$, $m$ and $e$ be positive integers with $\gcd(e,h)=1$. Then there
+are integers $\alpha$ and $\gamma$ such that
+\[
+  e\alpha+h\gamma=1\qquad\text{and}\qquad\gcd(\gamma,m)=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\alpha_0$ and $\gamma_0$ be integers with $e\alpha_0+h\gamma_0=1$.
+For every integer $x$ the integers $\alpha=\alpha_0-hx$ and
+$\gamma=\gamma_0+ex$ satisfy $e\alpha+h\gamma=1$. Let $\ell$ be a prime
+factor of $m$. If $\ell$ divides $e$, then $\ell$ does not divide
+$\gamma_0$, and $\gamma_0+ex$ is not divisible by $\ell$ for any $x$. If
+$\ell$ does not divide $e$, then $\gamma_0+ex$ is divisible by $\ell$
+only if $x$ belongs to a certain residue class modulo $\ell$. By the
+Chinese remainder theorem there is an integer $x$ that avoids these
+residue classes for all prime factors $\ell$ of $m$ that do not divide
+$e$. For this $x$ the integer $\gamma_0+ex$ is prime to $m$.
+\end{proof}
+
+% ======================================================================
+\section{Configurations of period one}\label{sec:periodone}
+
+In this section the hypotheses~(H1)--(H3) of Section~\ref{sec:tripling}
+are in force, and the notation of Chapters~\ref{ch:strip}
+and~\ref{ch:criterion} is used: $(h,m,e,\alpha,\gamma)$ is a strip datum
+for $n$, $(A,B)$ is a relation for $d$, $\mathcal T$ is a finite set of DO
+triples, $\bU$ is the associated group, and $W$ is its radius. In addition
+the following is assumed.
+\begin{enumerate}
+\item[\textup{(P1)}] $p\ge5$, and $d$ is an admissible exponent.
+\item[\textup{(P2)}] $m>1$, $m$ is odd, and $\gcd(\gamma,m)=1$.
+\item[\textup{(P3)}] $n'$ is a positive divisor of $n$ such that the
+  image of $d$ in $\ZZ/N_{n'}\ZZ$ is a DO exponent $p^{i'}+p^{j'}$ with
+  $i',j'\in\ZZ/n'\ZZ$.
+\item[\textup{(P4)}] Let $J_1$ be the least integer with
+  $p^{J_1}\ge\norm A_1+\norm B_1+3\abs{\mathcal T}$. Then
+  \[
+    n'\ \ge\ 48\,m\,p\,(m+2)\qquad\text{and}\qquad
+    16\,m\,p\,\bigl(2W+e\,(n'+J_1+1)\bigr)\ \le\ h .
+  \]
+\end{enumerate}
+By~(H2) and~(P2) the set $\mathcal T$ is not empty, so that $J_1\ge1$.
+The aim of this section is Proposition~\ref{prop:periodone}, which
+describes the group $\bU_1=\bU\cap(\bH_1\times\bH_1)$.
+
+The elements of $\bH_1$ are the configurations $x\in\bH$ with
+$S^{(1,0)}x=x$; their coordinates $x_{(u,v)}$ depend only on $v$. Let
+$\bar\gamma$ be an integer with $\gamma\bar\gamma\equiv1\pmod m$. For
+$z\in\ZZ/N_m\ZZ$ let $\psi(z)$ be the family with the coordinates
+\[
+  \psi(z)_{(u,v)}=x_m(z)_{\bar\gamma v}\qquad\bigl((u,v)\in\Sigma\bigr),
+\]
+and for an integer $k$ let $s_k$ denote the class of the integer
+$k\,N_m/(p-1)$ in $\ZZ/N_m\ZZ$.
+
+\begin{lemma}\label{lem:periodoneiso}
+The map $\psi$ has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] It is an isomorphism of groups from $\ZZ/N_m\ZZ$ onto
+  $\bH_1$.
+\item[\textup{(b)}] $S^{(u,v)}\psi(z)=\psi\bigl(p^{\bar\gamma v}z\bigr)$
+  for all $(u,v)\in\Sigma$ and all $z\in\ZZ/N_m\ZZ$.
+\item[\textup{(c)}] For every $z\in\ZZ/N_m\ZZ$,
+  \[
+    \frac1m\sum_{v\in\ZZ/m\ZZ}\fp[\big]{\psi(z)_{(0,v)}}=\hgt_m(z) .
+  \]
+  If $z\ne0$, then $\fp{\psi(z)_g}\ge1/N_m$ for all $g\in\Sigma$.
+\item[\textup{(d)}] For every integer $k$ all coordinates of $\psi(s_k)$
+  are equal to the class of $k/(p-1)$, and $\hgt_m(s_k)=k/(p-1)$ if
+  $0\le k\le p-2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The map $\psi$ is an injective homomorphism of groups, because
+$z\mapsto x_m(z)$ is one (Lemma~\ref{lem:cyclic}(a)) and
+$v\mapsto\bar\gamma v$ is a bijection of $\ZZ/m\ZZ$. For
+$(u,v)\in\Sigma$,
+\[
+  p\,\psi(z)_{(u,v)}=p\,x_m(z)_{\bar\gamma v}=x_m(z)_{\bar\gamma v+1}
+  =x_m(z)_{\bar\gamma(v+\gamma)}=\psi(z)_{(u,v)+\sigma} ,
+\]
+so that $\psi(z)\in\bH$, and $\psi(z)\in\bH_1$ because the coordinates of
+$\psi(z)$ do not depend on $u$. Conversely, let $x\in\bH_1$, and let
+$x'_i=x_{(0,\gamma i)}$ for $i\in\ZZ/m\ZZ$. Then
+$p\,x'_i=x_{(e,\gamma i+\gamma)}=x'_{i+1}$, so that $x'\in H_m$. By
+Lemma~\ref{lem:cyclic}(a) there is an element $z$ with $x'=x_m(z)$, and
+$\psi(z)_{(u,v)}=x'_{\bar\gamma v}=x_{(0,v)}=x_{(u,v)}$.
+
+(b) By Lemma~\ref{lem:cyclic}(b), the coordinate of $S^{(u,v)}\psi(z)$
+at $(u',v')$ is
+$x_m(z)_{\bar\gamma v'+\bar\gamma v}=x_m(p^{\bar\gamma v}z)_{\bar\gamma v'}$.
+
+(c) The sum is the sum of the numbers $\fp{x_m(z)_i}$ over
+$i\in\ZZ/m\ZZ$, and the first assertion follows from
+Lemma~\ref{lem:heights}(d). The coordinate $x_m(z)_i$ is the class of
+$\rep{p^{i}z}/N_m$, and $\rep{p^{i}z}\ge1$ if $z\ne0$.
+
+(d) The coordinate of $x_m(s_k)$ at $i$ is the class of $p^{i}k/(p-1)$,
+and $p^{i}\equiv1\pmod{p-1}$. The second assertion follows from~(c).
+\end{proof}
+
+The comparison of $\bU_1$ with the graph of $d$ uses an auxiliary element
+of $\ZZ/N\ZZ$ whose digits are periodic with the period $n'$.
+
+\begin{definition}\label{def:marker}
+The class $z^{\dagger}$ of the integer $N/N_{n'}$ in $\ZZ/N\ZZ$ is called
+the \emph{marker} of period $n'$. Let
+$\pi'\colon\ZZ/n\ZZ\to\ZZ/n'\ZZ$ be the reduction modulo $n'$. For
+$q\in\ZZ/n'\ZZ$ let $\rep q$ denote the representative of $q$
+in $\{0,1,\dots,n'-1\}$, and let
+\[
+  \varpi(q)=\frac{p^{\rep q}}{N_{n'}} .
+\]
+An element $i$ of $\ZZ/n\ZZ$ is called \emph{quiet} if
+\[
+  \rep{\pi'(i)}\le n'-m-3,\qquad
+  \rep{\pi'(i)+i'}\le n'-m-3\qquad\text{and}\qquad
+  \rep{\pi'(i)+j'}\le n'-m-3 .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:markers}
+The marker has the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] For all $i\in\ZZ/n\ZZ$,
+  \[
+    \fp[\big]{x(z^{\dagger})_i}=\varpi(\pi'(i)),\qquad
+    \fp[\big]{x(dz^{\dagger})_i}=\varpi(\pi'(i)+i')+\varpi(\pi'(i)+j') .
+  \]
+\item[\textup{(b)}] $\varpi(q)>p^{-n'}$ for all $q\in\ZZ/n'\ZZ$, and
+  $\varpi(q)\le2\,p^{-m-3}$ if $\rep q\le n'-m-3$.
+\item[\textup{(c)}] The number of elements of $\ZZ/n\ZZ$ that are not
+  quiet is at most $3\,(m+2)\,n/n'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\mu'\colon\ZZ/N_{n'}\ZZ\to\ZZ/N\ZZ$ be the homomorphism that is
+induced by multiplication by $N/N_{n'}$. Then $z^{\dagger}=\mu'(1)$, and
+$x(z^{\dagger})=\pi'^{*}x_{n'}(1)$ by Lemma~\ref{lem:cyclic}(c). The
+coordinate of $x_{n'}(1)$ at $q$ is the class of $\varpi(q)$, and
+$0<\varpi(q)<1$. This gives the first formula. Let $d'$ be the image of
+$d$ in $\ZZ/N_{n'}\ZZ$. As in the proof of Lemma~\ref{lem:restriction},
+$d\,\mu'(1)=\mu'(d')$, and $d'=p^{i'}+p^{j'}$ by~(P3). By
+Lemma~\ref{lem:cyclic},
+\[
+  x(dz^{\dagger})=\pi'^{*}x_{n'}\bigl(p^{i'}+p^{j'}\bigr)
+  =\pi'^{*}\bigl(S^{i'}x_{n'}(1)+S^{j'}x_{n'}(1)\bigr) ,
+\]
+so that $x(dz^{\dagger})_i$ is the class of
+$\varpi(\pi'(i)+i')+\varpi(\pi'(i)+j')$. This number is positive, and it
+is less than $1$, because
+$\varpi(q)\le p^{n'-1}/N_{n'}<\frac12$ for all $q$.
+
+(b) The first assertion holds because $\varpi(q)\ge1/N_{n'}$, and the
+second one because $p^{n'}/N_{n'}\le2$.
+
+(c) For a given element $c$ of $\ZZ/n'\ZZ$ there are exactly $m+2$
+elements $q$ of $\ZZ/n'\ZZ$ with $\rep{q+c}>n'-m-3$; here
+$n'\ge m+2$ by~(P4). Hence at most $3\,(m+2)$ elements $q$ of $\ZZ/n'\ZZ$
+violate one of the three conditions of Definition~\ref{def:marker} with
+$q$ in the place of $\pi'(i)$, and each of them is the image of $n/n'$
+elements of $\ZZ/n\ZZ$.
+\end{proof}
+
+\begin{lemma}\label{lem:nowrap}
+Let $\xi$ and $\xi'$ be elements of $\RR/\ZZ$, and let $\epsilon$ be a
+real number such that $\norm{\xi'-\xi}\le\epsilon\le\fp\xi$. Then
+$\fp{\xi'}\le\fp\xi+\epsilon$.
+\end{lemma}
+
+\begin{proof}
+There is a real number $\tau$ with $\abs\tau\le\epsilon$ such that $\xi'$
+is the class of $\fp\xi+\tau$. This number is nonnegative. If it is less
+than $1$, it is equal to $\fp{\xi'}$. Otherwise
+$\fp{\xi'}=\fp\xi+\tau-1<\fp\xi$.
+\end{proof}
+
+\begin{proposition}\label{prop:exact}
+Let $z$ and $z'$ be elements of $\ZZ/N_m\ZZ$, not both equal to $0$, such
+that $(\psi(z),\psi(z'))\in\bU$. Then
+\[
+  \hgt_m(z)+\hgt_m(-z')\ \ge\ \frac12 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $J=n'+J_1+2$, and let
+\[
+  \epsilon_0=\min\Bigl\{1,\ \frac{2W+e\,(J-1)}{h}\Bigr\},\qquad
+  \epsilon_1=\bigl(\norm A_1+\abs{\mathcal T}\bigr)\,p^{-J},\qquad
+  \epsilon_2=\bigl(\norm B_1+2\abs{\mathcal T}\bigr)\,p^{-J} .
+\]
+By the definition of $J_1$ and by~(P4),
+\begin{equation}\label{eq:exacterrors}
+  \epsilon_1+\epsilon_2\le p^{-n'-2}<p^{-m-3},\qquad
+  \epsilon_0\le\frac1{16\,m\,p},\qquad
+  \frac{6\,(m+2)}{n'}\le\frac1{8\,m\,p} .
+\end{equation}
+Let $x=\psi(z)$ and $y=\psi(z')$; then $-y=\psi(-z')$. By
+Lemma~\ref{lem:periodoneiso}(c),
+\begin{equation}\label{eq:gridpoints}
+  \fp{x_g}>p^{-m}\ \text{ for all } g\in\Sigma \text{ if } z\ne0,
+  \qquad
+  \fp{-y_g}>p^{-m}\ \text{ for all } g\in\Sigma \text{ if } z'\ne0 .
+\end{equation}
+Let
+\[
+  \varsigma=
+  \begin{cases}
+    1 & \text{if } z=0,\\
+    -1 & \text{if } z'=0,\\
+    0 & \text{if } z\ne0 \text{ and } z'\ne0 .
+  \end{cases}
+\]
+
+Let $g$ be an element of $\Sigma$ whose first coordinate is $0$. By
+Proposition~\ref{prop:striptransfer}(a) there is an element $\hat z$ of
+$\ZZ/N\ZZ$ such that
+\begin{equation}\label{eq:exacttransfer}
+  \norm[\big]{x(\hat z)_i-x_{\kappa(i)+g}}\le\epsilon_1
+  \qquad\text{and}\qquad
+  \norm[\big]{x(d\hat z)_i-y_{\kappa(i)+g}}\le\epsilon_2
+  \qquad\text{for all } i\in I_J .
+\end{equation}
+Let $\tilde z=\hat z+\varsigma\,z^{\dagger}$, and let $\mathcal Q$ be the
+set of the quiet elements of $I_J$. It is claimed that for all
+$i\in\mathcal Q$,
+\begin{equation}\label{eq:sitebounds}
+  \fp[\big]{x(\tilde z)_i}\le\fp[\big]{x_{\kappa(i)+g}}+\epsilon_1
+  +2\,p^{-m-3},\qquad
+  \fp[\big]{-x(d\tilde z)_i}\le\fp[\big]{-y_{\kappa(i)+g}}+\epsilon_2
+  +4\,p^{-m-3} ,
+\end{equation}
+and that $x(\tilde z)_i\ne0$. Let $i\in\mathcal Q$, and write
+$\xi=x_{\kappa(i)+g}$ and $\upsilon=y_{\kappa(i)+g}$. By
+Lemma~\ref{lem:markers} and~\eqref{eq:exacterrors},
+\begin{equation}\label{eq:markersizes}
+  \epsilon_1<\fp[\big]{x(z^{\dagger})_i}\le2\,p^{-m-3},\qquad
+  \epsilon_2<\fp[\big]{x(dz^{\dagger})_i}\le4\,p^{-m-3} .
+\end{equation}
+Three cases are distinguished.
+
+\emph{The case $\varsigma=0$.} Then $\tilde z=\hat z$.
+By~\eqref{eq:gridpoints} and~\eqref{eq:exacterrors},
+$\epsilon_1<\fp\xi$ and $\epsilon_2<\fp{-\upsilon}$. Hence
+Lemma~\ref{lem:nowrap} and~\eqref{eq:exacttransfer} give
+$\fp{x(\tilde z)_i}\le\fp\xi+\epsilon_1$ and
+$\fp{-x(d\tilde z)_i}\le\fp{-\upsilon}+\epsilon_2$. Moreover
+$x(\tilde z)_i\ne0$, because $\norm\xi\ge1/N_m>\epsilon_1$.
+
+\emph{The case $\varsigma=1$.} Then $\xi=0$ and $z'\ne0$.
+By~\eqref{eq:exacttransfer},
+$\norm{x(\tilde z)_i-x(z^{\dagger})_i}\le\epsilon_1$, and
+Lemma~\ref{lem:nowrap} and~\eqref{eq:markersizes} give
+$\fp{x(\tilde z)_i}\le\fp{x(z^{\dagger})_i}+\epsilon_1
+\le\epsilon_1+2\,p^{-m-3}$. Moreover $x(\tilde z)_i\ne0$, because
+$x(z^{\dagger})_i$ is the class of a number that lies between
+$1/N_{n'}$ and $\frac12$, and $\epsilon_1<1/N_{n'}$. On the other hand,
+\[
+  \norm[\big]{-x(d\tilde z)_i-(-\upsilon)}
+  \le\epsilon_2+\fp[\big]{x(dz^{\dagger})_i}\le\epsilon_2+4\,p^{-m-3}
+  <p^{-m}<\fp{-\upsilon}
+\]
+by~\eqref{eq:exacttransfer}, \eqref{eq:markersizes},
+\eqref{eq:exacterrors} and~\eqref{eq:gridpoints}, and
+Lemma~\ref{lem:nowrap} gives the second inequality
+of~\eqref{eq:sitebounds}.
+
+\emph{The case $\varsigma=-1$.} Then $\upsilon=0$ and $z\ne0$. In the
+same way,
+\[
+  \norm[\big]{x(\tilde z)_i-\xi}
+  \le\epsilon_1+\fp[\big]{x(z^{\dagger})_i}\le\epsilon_1+2\,p^{-m-3}
+  <p^{-m}<\fp\xi ,
+\]
+and Lemma~\ref{lem:nowrap} gives the first inequality
+of~\eqref{eq:sitebounds}. Moreover $x(\tilde z)_i\ne0$, because
+$\norm\xi\ge1/N_m>p^{-m}$. Finally,
+$\norm{-x(d\tilde z)_i-x(dz^{\dagger})_i}\le\epsilon_2$
+by~\eqref{eq:exacttransfer}, and Lemma~\ref{lem:nowrap}
+and~\eqref{eq:markersizes} give
+$\fp{-x(d\tilde z)_i}\le\fp{x(dz^{\dagger})_i}+\epsilon_2
+\le\epsilon_2+4\,p^{-m-3}$.
+
+This proves the claim. By Proposition~\ref{prop:striptransfer}(b) the
+number of elements of $\ZZ/n\ZZ$ that do not belong to $I_J$ is
+$\epsilon_0n$. Together with Lemma~\ref{lem:markers}(c)
+and~\eqref{eq:exacterrors} this shows that the number of elements of
+$\ZZ/n\ZZ$ that do not belong to $\mathcal Q$ is at most
+\begin{equation}\label{eq:badsites}
+  \epsilon_0\,n+\frac{3\,(m+2)\,n}{n'}\ \le\ \frac{n}{8\,m\,p}<n .
+\end{equation}
+In particular $\mathcal Q$ is not empty, so that $x(\tilde z)\ne0$ and
+$\tilde z\ne0$. By~\Athree{} and Lemma~\ref{lem:heights}(d),
+\[
+  \frac n2\ \le\ \frac{w(\tilde z)+w(-d\tilde z)}{p-1}
+  =\sum_{i\in\ZZ/n\ZZ}\Bigl(\fp[\big]{x(\tilde z)_i}
+  +\fp[\big]{-x(d\tilde z)_i}\Bigr) .
+\]
+For $i\in\mathcal Q$ the term of this sum is estimated
+by~\eqref{eq:sitebounds}, and for the other elements $i$ it is less than
+$2$. By~\eqref{eq:badsites} it follows that
+\begin{equation}\label{eq:exactsum}
+  \frac12\ \le\ \frac1n\sum_{i\in\ZZ/n\ZZ}\Bigl(
+  \fp[\big]{x_{\kappa(i)+g}}+\fp[\big]{-y_{\kappa(i)+g}}\Bigr)
+  +\epsilon_1+\epsilon_2+6\,p^{-m-3}+2\,\epsilon_0
+  +\frac{6\,(m+2)}{n'} .
+\end{equation}
+This holds for every $g=(0,v)$ with $v\in\ZZ/m\ZZ$. When $v$ runs through
+$\ZZ/m\ZZ$ and $i$ is fixed, the second coordinate of $\kappa(i)+g$ runs
+through $\ZZ/m\ZZ$. Since the coordinates of $x$ and of $-y=\psi(-z')$
+depend only on the second coordinate of the index,
+Lemma~\ref{lem:periodoneiso}(c) shows that the mean value of the sum
+in~\eqref{eq:exactsum} over these $g$ is $n\,(\hgt_m(z)+\hgt_m(-z'))$.
+Hence, by~\eqref{eq:exacterrors},
+\[
+  \hgt_m(z)+\hgt_m(-z')\ \ge\ \frac12-7\,p^{-m-3}-\frac1{8\,m\,p}
+  -\frac1{8\,m\,p}\ \ge\ \frac12-\frac{3}{8\,m\,p} ,
+\]
+because $56\,m\le p^{m+2}$. The numbers $\hgt_m(z)$, $\hgt_m(-z')$ and
+$\frac12$ are integer multiples of $1/(m(p-1))$, and
+$3/(8mp)<1/(m(p-1))$. The assertion follows.
+\end{proof}
+
+\begin{lemma}\label{lem:doubling}
+Let $m\ge1$ be an odd integer, and let $z$ be an element of
+$\ZZ/N_m\ZZ$. Then $w_m(z)$ and $w_m(2z)$ are not both equal to
+$m\,(p-1)/2$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i<m$ let $\xi_i=\fp{p^{i}\rep z/N_m}$. Then
+$\fp{p^{i}\rep{2z}/N_m}=\fp{2\xi_i}$, and $\fp{2\xi_i}=2\xi_i-1$ or
+$\fp{2\xi_i}=2\xi_i$ according as $\xi_i\ge\frac12$ or $\xi_i<\frac12$.
+By~\eqref{eq:height} it follows that
+\[
+  \frac{w_m(2z)}{p-1}=\frac{2\,w_m(z)}{p-1}-k ,
+\]
+where $k$ is the number of indices $i$ with $\xi_i\ge\frac12$. If
+$w_m(z)=w_m(2z)=m\,(p-1)/2$, then $k=m/2$, which is impossible for an odd
+integer $m$.
+\end{proof}
+
+\begin{proposition}\label{prop:periodone}
+There is an admissible exponent $d_m\in\ZZ/N_m\ZZ$, for $p$ and $m$, such
+that
+\[
+  \bU_1=\bigl\{\bigl(\psi(z),\,\psi(d_mz)\bigr):\ z\in\ZZ/N_m\ZZ\bigr\} .
+\]
+If $d_m=p^{i}+p^{j}$ with elements $i,j\in\ZZ/m\ZZ$, then
+\[
+  \bigl(x,\ S^{(0,\gamma i)}x+S^{(0,\gamma j)}x\bigr)\in\bU
+  \qquad\text{for all } x\in\bH_1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal G$ be the set of all pairs $(z,z')$ of elements of
+$\ZZ/N_m\ZZ$ with $(\psi(z),\psi(z'))\in\bU$. By
+Lemma~\ref{lem:periodoneiso}(a) this is a subgroup of
+$(\ZZ/N_m\ZZ)^{2}$, the map $(z,z')\mapsto(\psi(z),\psi(z'))$ is an
+isomorphism from $\mathcal G$ onto $\bU_1$, and $\bH_1$ has $N_m$
+elements. Hence
+\begin{equation}\label{eq:Gcount}
+  \abs{\mathcal G}=\abs{\bU_1}\ \ge\ \abs{\bH_1}=N_m
+\end{equation}
+by Proposition~\ref{prop:count}(c), whose hypotheses are satisfied
+by~(H2) and~(H3).
+
+\emph{Constant configurations.} It is claimed that
+\begin{equation}\label{eq:scalarpairs}
+  (s_k,\,s_{2k})\in\mathcal G\qquad\text{for every integer } k .
+\end{equation}
+Let $x=\psi(s_k)$. By Lemma~\ref{lem:periodoneiso}(d) all coordinates of
+$x$ are equal, so that $S^{g}x=x$ for all $g\in\Sigma$. Let
+$(n'',w,Q)$ be an element of $\mathcal T$, and let $Q=X^{b}+X^{b'}$. Then
+$S^{w}x=x$, hence $(x,Q^{*}x)\in\bU$ by Definition~\ref{def:groupU}, and
+$Q^{*}x=S^{b^{*}}x+S^{b'^{*}}x=2x=\psi(s_{2k})$.
+
+\emph{The elements $(0,z')$.} It is claimed that $(0,z')\in\mathcal G$
+only if $z'=0$. Let $(0,z')\in\mathcal G$ with $z'\ne0$. Then
+$(0,-z')\in\mathcal G$, and Proposition~\ref{prop:exact} gives
+$\hgt_m(-z')\ge\frac12$ and $\hgt_m(z')\ge\frac12$. Since
+$w_m(z')+w_m(-z')=m\,(p-1)$ by~\eqref{eq:rot}, it follows that
+$w_m(z')=m\,(p-1)/2$. If $2z'\ne0$, the same argument applies to the
+element $(0,2z')$ of $\mathcal G$ and gives $w_m(2z')=m\,(p-1)/2$, which
+contradicts Lemma~\ref{lem:doubling}. Hence $2z'=0$, that is, $z'$ is the
+class of $N_m/2$, which is $s_{(p-1)/2}$. By~\eqref{eq:scalarpairs} the
+pair
+\[
+  (s_1,\,s_2)+(0,z')=\bigl(s_1,\ s_{2+(p-1)/2}\bigr)
+\]
+belongs to $\mathcal G$. Now $-s_{2+(p-1)/2}=s_{k}$ with
+$k=(p-1)/2-2$, because $s_{p-1}=0$, and $0\le k\le p-2$ because $p\ge5$.
+By Lemma~\ref{lem:periodoneiso}(d),
+\[
+  \hgt_m(s_1)+\hgt_m\bigl(-s_{2+(p-1)/2}\bigr)
+  =\frac{1}{p-1}+\frac{(p-1)/2-2}{p-1}=\frac12-\frac1{p-1} ,
+\]
+which contradicts Proposition~\ref{prop:exact}. This proves the claim.
+
+\emph{The element $d_m$.} By the claim just proved, the homomorphism
+$(z,z')\mapsto z$ from $\mathcal G$ to $\ZZ/N_m\ZZ$ is injective. It is
+bijective by~\eqref{eq:Gcount}. Thus $\mathcal G$ is the graph of a
+homomorphism from the cyclic group $\ZZ/N_m\ZZ$ to itself, and such a
+homomorphism is the multiplication by an element $d_m$ of
+$\ZZ/N_m\ZZ$. This gives the description of $\bU_1$. It remains to
+verify the conditions \Aone--\Athree{} for $d_m$.
+
+\Aone: By~\eqref{eq:scalarpairs}, $d_m\,s_1=s_2$. Thus $N_m$ divides
+$(\tilde d-2)\,N_m/(p-1)$ for every integer $\tilde d$ in the class
+$d_m$, that is, $d_m\equiv2\pmod{p-1}$.
+
+\Athree: Let $z\in\ZZ/N_m\ZZ$ with $z\ne0$. The pair $(z,d_mz)$ belongs to
+$\mathcal G$, and Proposition~\ref{prop:exact} gives
+$\hgt_m(z)+\hgt_m(-d_mz)\ge\frac12$, that is,
+$w_m(z)+w_m(-d_mz)\ge m\,(p-1)/2$.
+
+\Atwo: The integers $N_m$ and $p-1$ are even, so that $\gcd(d_m,N_m)$ is
+even by~\Aone. Let $z\ne0$ be an element with $d_mz=0$. By~\Athree,
+applied to $z$ and to $-z$, both $w_m(z)$ and $w_m(-z)$ are at least
+$m\,(p-1)/2$, and their sum is $m\,(p-1)$ by~\eqref{eq:rot}. Hence
+$w_m(z)=m\,(p-1)/2$. If $2z\ne0$, the same holds for $2z$, which
+contradicts Lemma~\ref{lem:doubling}. Hence $2z=0$ for every element $z$
+with $d_mz=0$. The number of these elements is $\gcd(d_m,N_m)$, and at
+most two elements $z$ satisfy $2z=0$. Therefore $\gcd(d_m,N_m)=2$.
+
+\emph{The last assertion.} Let $d_m=p^{i}+p^{j}$, and let
+$x=\psi(z)\in\bH_1$. Then $(x,\psi(d_mz))\in\bU$, and by
+Lemma~\ref{lem:periodoneiso}(b),
+\[
+  \psi(d_mz)=\psi(p^{i}z)+\psi(p^{j}z)
+  =S^{(0,\gamma i)}x+S^{(0,\gamma j)}x ,
+\]
+because $\bar\gamma\gamma i=i$ and $\bar\gamma\gamma j=j$ in
+$\ZZ/m\ZZ$.
+\end{proof}
+
+% ======================================================================
+\section{A criterion for strip data with common factors}\label{sec:twisted}
+
+\begin{proposition}\label{prop:twisted}
+Let $p(3)$ and $\varepsilon(3)$ be the constants of
+Theorem~\ref{thm:general} for $r=3$, let $\eta$ and $p_0$ be the constants
+of Lemma~\ref{lem:cancellation}, and let
+\[
+  p_7=\max\bigl\{p(3),\ p_0,\ \ceil{1/\varepsilon(3)},\
+  \ceil{1/\eta}\bigr\} .
+\]
+Let $p\ge p_7$ be a prime, and let $n\ge2$ be an integer such that every
+admissible exponent in $\ZZ/N_{n''}\ZZ$ with $1\le n''<n$ is a DO
+exponent. Let $d\in\ZZ/N\ZZ$ be an admissible exponent, and suppose that
+the following data are given.
+\begin{enumerate}
+\item[\textup{(i)}] A strip datum $(h,m,e,\alpha,\gamma)$ for $n$ such
+  that $1<m<n$, $\gcd(m,6)=1$ and $\gcd(\gamma,m)=1$.
+\item[\textup{(ii)}] A relation $(A,B)$ for $d$ such that the lift
+  $A^{*}$ does not vanish at any primitive pair.
+\item[\textup{(iii)}] For every prime $\ell$ dividing $m$ an element
+  $Q_\ell=X^{b_\ell}+X^{b'_\ell}$ of $\cR_n$ such that the images of $d$
+  and of $p^{b_\ell}+p^{b'_\ell}$ in $\ZZ/N_{n/\ell}\ZZ$ are equal.
+\item[\textup{(iv)}] A positive divisor $n'$ of $n$ with $n'<n$.
+\end{enumerate}
+Let $\mathcal T$ be the set of the DO triples
+$(n/\ell,(0,m/\ell),Q_\ell)$, where $\ell$ runs through the primes
+dividing $m$, let $W$ be the radius of $(A,B)$ and $\mathcal T$, and let
+$J_1$ be the least integer with
+$p^{J_1}\ge\norm A_1+\norm B_1+3\,\omega(m)$. If
+\begin{equation}\label{eq:twistedhyp}
+  n'\ \ge\ 48\,m\,p\,(m+2)\qquad\text{and}\qquad
+  16\,m\,p\,\bigl(2W+e\,(n'+J_1+1)\bigr)\ \le\ h ,
+\end{equation}
+then $d$ is a DO exponent.
+\end{proposition}
+
+The triples in $\mathcal T$ are DO triples for $d$ by
+Lemma~\ref{lem:DOtriples}(a). In contrast to
+Theorem~\ref{thm:criterion}, the integers $h$ and $m$ are not assumed to
+be coprime, and the price for this is the second condition
+in~\eqref{eq:twistedhyp}, which is much more restrictive
+than~\eqref{eq:criterion}.
+
+\begin{proof}
+The hypotheses~(H1)--(H3) of Section~\ref{sec:tripling} are satisfied:
+$d$ satisfies~\eqref{eq:upper} because it is an admissible exponent, and
+(H2) and~(H3) hold by~(ii), (iii) and the definition of $\mathcal T$. The
+set $\mathcal T$ has $\omega(m)$ elements.
+
+\emph{The conditions of Section~\ref{sec:periodone}.} One has
+$p\ge p(3)\ge5$, and $m$ is odd by~(i). The image of $d$ in
+$\ZZ/N_{n'}\ZZ$ is an admissible exponent by
+Lemma~\ref{lem:restriction}, and it is a DO exponent because $n'<n$. Thus
+(P1)--(P3) hold, and~(P4) is~\eqref{eq:twistedhyp}. By
+Proposition~\ref{prop:periodone} there is an admissible exponent
+$d_m\in\ZZ/N_m\ZZ$ with the properties stated there. Since $m<n$, it is
+a DO exponent, say $d_m=p^{i_0}+p^{j_0}$ with $i_0,j_0\in\ZZ/m\ZZ$, and
+the proposition shows that
+\[
+  \bigl(x,\ S^{g}x+S^{g'}x\bigr)\in\bU\qquad\text{for all } x\in\bH_1,
+  \qquad\text{where } g=(0,\gamma i_0) \text{ and } g'=(0,\gamma j_0) .
+\]
+
+\emph{The conditions of Lemma~\ref{lem:tripling}.} Condition~(a) holds
+by~(i) and because $p\ge p(3)$, and condition~(b) has just been
+verified. For condition~(c) let $J=J_1+2$. By the definition of $J_1$
+and by~\eqref{eq:twistedhyp},
+\[
+  \min\Bigl\{1,\ \frac{2W+e\,(J-1)}{h}\Bigr\}
+  +\bigl(\norm A_1+\norm B_1+3\abs{\mathcal T}\bigr)\,p^{-J}
+  \ \le\ \frac1{16\,m\,p}+\frac1{p^{2}}\ \le\ \frac1p\ \le\
+  \varepsilon(3) .
+\]
+
+\emph{Conclusion.} By Proposition~\ref{prop:stripcriterion} there are
+elements $i,j\in\ZZ/n\ZZ$ and an integer $c$ such that
+\[
+  c\,\bigl(d-p^{i}-p^{j}\bigr)=0\quad\text{in }\ZZ/N\ZZ
+  \qquad\text{and}\qquad
+  1\le\abs c\le\bigl(p^{2W/e}\,(1+\norm A_1)\,(1+m)\bigr)^{em} .
+\]
+Here $1+\norm A_1\le p^{J_1}$, because $\omega(m)\ge1$, and
+$1+m\le p^{n'}$. By~\eqref{eq:twistedhyp} it follows that
+\[
+  \log_p\abs c\ \le\ m\,\bigl(2W+e\,(J_1+n')\bigr)\ \le\ \frac{h}{16\,p} .
+\]
+Now $1/p\le\eta$, and $\eta h\ge1$ because $h\ge16\,p$
+by~\eqref{eq:twistedhyp}. Since $m\ge2$, this gives
+\[
+  \frac{h}{16\,p}\ \le\ \eta\,h\ \le\ 2\,\eta\,h-1\ \le\ \eta\,n-1 ,
+\]
+so that $\abs c\le p^{\eta n-1}$. As $p\ge p_0$, the element $d$ is an
+admissible exponent and $p^{i}+p^{j}$ is a DO exponent,
+Lemma~\ref{lem:cancellation}, applied to the integer $\abs c$, shows that
+$d=p^{i}+p^{j}$.
+\end{proof}
+
+% ======================================================================
+\section{The lift of the localized relation}\label{sec:lifts}
+
+In this section a strip datum $(h,m,e,\alpha,\gamma)$ for $n$ is fixed,
+and the notation of Chapter~\ref{ch:strip} is used. The first three
+lemmas concern arbitrary strip data.
+
+\begin{lemma}\label{lem:allpairs}
+Let $E$ be a shift polynomial that vanishes at every pair of $\Omega$.
+Then $E(p)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $u_0\ge0$ be an integer such that the shift polynomial
+$E_1=S^{(u_0,0)}E$ has support in $\Sigma^{+}$. Then
+$\chi_{\vartheta,\zeta}(E_1)=\vartheta^{u_0}\chi_{\vartheta,\zeta}(E)=0$
+for all $(\vartheta,\zeta)\in\Omega$, and $E_1(p)$ is the product of
+$E(p)$ and of a unit of $\ZZ/N\ZZ$. Let $\mathsf E_1$ be the endomorphism
+that is associated with $E_1$ (Definition~\ref{def:regular}). By
+Lemma~\ref{lem:eigenvectors} it annihilates a basis of
+$V\otimes\mathbb C$. Hence $\mathsf E_1=0$, and $E_1(p)=0$ by
+Lemma~\ref{lem:regular}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:conjugate}
+Suppose that $p$ does not divide $m$. If a shift polynomial vanishes at
+one primitive pair, then it vanishes at every primitive pair.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be a shift polynomial. As in the preceding proof it may be
+assumed that the support of $E$ is contained in $\Sigma^{+}$. For an
+element $(u,v)$ of the support let $u=e\,q_u+i_u$
+with integers $q_u\ge0$ and $0\le i_u\le e-1$. For
+$(\vartheta,\zeta)\in\Omega$ one has
+$\vartheta^{u}\zeta^{v}=p^{q_u}\,\vartheta^{\,i_u}\,\zeta^{\,v-\gamma q_u}$,
+because $\vartheta^{e}=p\,\zeta^{-\gamma}$. Hence
+\[
+  \chi_{\vartheta,\zeta}(E)=\sum_{i=0}^{e-1}\vartheta^{\,i}
+  \sum_{s\in\ZZ/m\ZZ}f_{i,s}\,\zeta^{s} ,
+\]
+where $f_{i,s}$ is the sum of the integers $E_{(u,v)}\,p^{q_u}$ over all
+elements $(u,v)$ of the support with $i_u=i$ and $v-\gamma q_u=s$. The
+integers $f_{i,s}$ do not depend on the pair $(\vartheta,\zeta)$. Suppose
+that $E$ vanishes at the primitive pair $(\vartheta_0,\zeta_0)$. By
+Lemma~\ref{lem:kummer}, $\sum_sf_{i,s}\,\zeta_0^{s}=0$ for
+$0\le i\le e-1$. Since the numbers $f_{i,s}$ are rational and the
+primitive $m$-th roots of unity are the conjugates of $\zeta_0$ over
+$\QQ$, it follows that $\sum_sf_{i,s}\,\zeta^{s}=0$ for every primitive
+$m$-th root of unity $\zeta$ and all $i$. Hence $E$ vanishes at every
+primitive pair.
+\end{proof}
+
+\begin{lemma}\label{lem:liftproduct}
+Let $E$ and $E'$ be elements of $\cR_n$ such that
+\[
+  \abs{\cres{ea}h}+\abs{\cres{ea'}h}<\frac h2\qquad\text{for all }
+  a\in\supp E \text{ and } a'\in\supp E' .
+\]
+Then $(EE')^{*}=E^{*}E'^{*}$.
+\end{lemma}
+
+\begin{proof}
+Let $a\in\supp E$ and $a'\in\supp E'$. The element $a^{*}+a'^{*}$ of
+$\Sigma$ is mapped to $a+a'$ by $\rho$, and its first coordinate
+$\cres{ea}h+\cres{ea'}h$ is an integer of absolute value less than $h/2$
+that is congruent to $e\,(a+a')$ modulo $h$. Hence this coordinate is
+$\cres{e(a+a')}h$, and $a^{*}+a'^{*}=(a+a')^{*}$. Since
+$EE'=\sum_{a,a'}E_aE'_{a'}X^{a+a'}$ and the map $A\mapsto A^{*}$ is
+additive, it follows that
+$(EE')^{*}=\sum_{a,a'}E_aE'_{a'}S^{a^{*}+a'^{*}}=E^{*}E'^{*}$.
+\end{proof}
+
+Now let $n\ge2$, let $R=\rad(n)$ and $n_0=n/R$, and let $Y=X^{n_0}$, the
+subring $\cR'$ of $\cR_n$ and the element $\Pi$ of $\cR'$ be as in
+Chapter~\ref{ch:localization}.
+
+\begin{lemma}\label{lem:liftF}
+Suppose that $h$ divides $n_0$ and that $p$ does not divide $m$. Let
+$\varphi_0$ and $\varphi_1$ be elements of $\cR'$, let $j\in\ZZ/n\ZZ$, and
+let
+\[
+  F=\Pi\,\bigl(\varphi_0+X^{j}\varphi_1\bigr) .
+\]
+If $F(p)\ne0$, then the lift $F^{*}$ does not vanish at any primitive
+pair.
+\end{lemma}
+
+\begin{proof}
+Let $f=n_0/h$. Then $m=n/h=R\,f$, and since every prime factor of $n_0$
+divides $R$, the prime factors of $m$ are the prime factors of $R$.
+
+\emph{The lifts of the elements of $\cR'$.} Let $q\in\ZZ/R\ZZ$. The
+element $(0,fq)$ of $\Sigma$ is well defined, because $m=Rf$, and
+$\rho(0,fq)=hfq=n_0q$. Its first coordinate $0$ is equal to
+$\cres{e\,n_0q}h$, because $h$ divides $n_0$. Hence
+$(n_0q)^{*}=(0,fq)$. In the same way, the element $j^{*}+(0,fq)$ is mapped
+to $j+n_0q$ by $\rho$, and its first coordinate is
+$\cres{ej}h=\cres{e(j+n_0q)}h$; hence $(j+n_0q)^{*}=j^{*}+(0,fq)$. For
+$G=\sum_qG_qY^{q}\in\cR'$ it follows that
+\[
+  G^{*}=\sum_{q\in\ZZ/R\ZZ}G_q\,S^{(0,fq)}\qquad\text{and}\qquad
+  (X^{j}G)^{*}=S^{j^{*}}G^{*} ,
+\]
+and the first formula shows that $(GG')^{*}=G^{*}G'^{*}$ for all
+$G,G'\in\cR'$. Since the map $A\mapsto A^{*}$ is additive,
+\begin{equation}\label{eq:liftF}
+  F^{*}=\Pi^{*}\,\bigl(\varphi_0^{*}+S^{j^{*}}\varphi_1^{*}\bigr) .
+\end{equation}
+
+\emph{The pairs that are not primitive.} Let $(\vartheta,\zeta)\in\Omega$,
+and let $m'$ be the order of $\zeta$. By the definition of $\Pi$ and by
+the formula for $G^{*}$,
+\[
+  \chi_{\vartheta,\zeta}(\Pi^{*})
+  =\prod_{\ell}\bigl(1-\zeta^{\,fR/\ell}\bigr)
+  =\prod_{\ell}\bigl(1-\zeta^{\,m/\ell}\bigr) ,
+\]
+where the products extend over the prime factors $\ell$ of $R$. If
+$m'<m$, there is a prime $\ell$ that divides $m/m'$; it is a prime factor
+of $R$, and $\zeta^{m/\ell}=1$. Hence $\Pi^{*}$ vanishes at every pair of
+$\Omega$ that is not primitive, and so does $F^{*}$
+by~\eqref{eq:liftF}.
+
+\emph{Conclusion.} Suppose that $F^{*}$ vanishes at a primitive pair. By
+Lemma~\ref{lem:conjugate} it vanishes at every primitive pair, hence at
+every pair of $\Omega$. Lemma~\ref{lem:allpairs} and~\eqref{eq:liftvalue}
+then give $F(p)=F^{*}(p)=0$, contrary to the hypothesis.
+\end{proof}
+
+% ======================================================================
+\section{Proof of Proposition~\ref{prop:smallradical}}
+\label{sec:smallradicalproof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smallradical}]
+Let $\beta\ge1$ and $C\ge1$ be real numbers. Let $c_0=c(29)$ be the
+integer of Lemma~\ref{lem:gcdapprox} for $k=29$, let $p_7$ be as in
+Proposition~\ref{prop:twisted}, and let
+\[
+  c_1=45\,C+41,\qquad c_2=(28\,c_0+7)\,\beta+c_1+16\,C+10 .
+\]
+Suppose that the proposition is false for $\beta$ and $C$. Then there are
+arbitrarily large primes $p$ for which there exist a minimal
+counterexample $(n,d)$ at $p$ such that every prime factor of $n$ is
+greater than $p$, and a $C$-sparse relation $(A,B)$ for $d$, such that
+\begin{equation}\label{eq:smallR}
+  \ln R\ \le\ \beta\,K,\qquad\text{where } R=\rad(n) \text{ and }
+  K=K(p,n) .
+\end{equation}
+Let $p$ be such a prime with
+\begin{equation}\label{eq:pfour}
+  p\ge\max\{p_7,\,2^{50}\}\qquad\text{and}\qquad\ln p\ge16\,c_2 ,
+\end{equation}
+let $(n,d)$ and $(A,B)$ be as stated, and let $n_0=n/R$. It will be shown
+that $d$ is a DO exponent. This contradicts the assumption that $(n,d)$
+is a counterexample, and the proposition follows.
+
+\emph{Step 1: sizes.} By Lemma~\ref{lem:minimal}, $n\ge2$. Hence $n$ has a
+prime factor. Since every prime factor of $n$ is greater than $p$,
+\[
+  n\ge R>p\ge2^{50},\qquad\text{and $n$ is prime to $6$.}
+\]
+By the definition of $K$, $p^{K-3}<2n^{4}$ and $K\ge7$. Hence
+$n>p^{K/4-1}\ge p^{K/8}$ if $K\ge8$, and $n>p\ge p^{K/8}$ if $K=7$.
+By~\eqref{eq:smallR} and~\eqref{eq:pfour},
+$R\le e^{\beta K}\le p^{K/16}$. Thus
+\begin{equation}\label{eq:nzerolarge}
+  R\le p^{K/16},\qquad n_0>p^{K/16}\ \ge\ e^{c_2K} .
+\end{equation}
+Since the relation $(A,B)$ is $C$-sparse, the numbers
+$M_0=\abs{\supp A}+\abs{\supp B}$ and $M_1=\norm A_1+\norm B_1$ satisfy
+\[
+  M_0\le7+C\,K\le(C+1)\,K,\qquad M_1\le p^{CK} .
+\]
+Let $\theta$, $v_0$ and $V_1$ be defined by~\eqref{eq:localparameters}.
+Then, by~\eqref{eq:nzerolarge} and since $\log_p x\le x$ for $x\ge1$,
+\[
+  \theta\le3+\log_p32+4\log_pR+8\log_pM_0+8\,C\,K
+  \le4+\frac K4+8\,(C+1)\,K+8\,C\,K\le(16\,C+9)\,K .
+\]
+In the same way, using $\ln x\le x$, $\ln4<K$, $\ln1001<7$ and
+$14\le2K$, one obtains
+\[
+  \ln v_0\le(24\,C+18)\,K,\qquad
+  \ln V_1\le7\,(3M_0+2)+\ln v_0\le c_1\,K .
+\]
+Since $\ln4000<9<2K$, it follows that
+\begin{equation}\label{eq:Vonebound}
+  \theta\le e^{(16C+9)K},\qquad V_1\le e^{c_1K},\qquad
+  4000\,V_1\le e^{(c_1+2)K}\le e^{c_2K}<n_0 .
+\end{equation}
+
+\emph{Step 2: normalization.} Since $R>1$, the integer $n_0$ is a proper
+divisor of $n$. By Lemma~\ref{lem:minimal} the image of $d$ in
+$\ZZ/N_{n_0}\ZZ$ is a DO exponent $p^{i_0}+p^{j_0}$ with
+$i_0,j_0\in\ZZ/n_0\ZZ$. Let $\tilde\imath_0$ be an element of $\ZZ/n\ZZ$
+whose residue modulo $n_0$ is $i_0$, and let
+\[
+  d^{\flat}=p^{-\tilde\imath_0}\,d,\qquad
+  B^{\flat}=X^{-\tilde\imath_0}\,B,\qquad t=j_0-i_0\in\ZZ/n_0\ZZ .
+\]
+The conditions \Aone{} and~\Atwo{} hold for $d^{\flat}$ because
+$p\equiv1\pmod{p-1}$ and because $p$ is a unit of $\ZZ/N\ZZ$,
+and~\Athree{} holds for $d^{\flat}$ by~\eqref{eq:rot}. An element $d'$ of
+$\ZZ/N\ZZ$ is a DO exponent if and only if $p^{-\tilde\imath_0}d'$ is one.
+Hence $(n,d^{\flat})$ is a minimal counterexample at $p$. Moreover
+$(A,B^{\flat})$ is a $C$-sparse relation for $d^{\flat}$, the numbers
+$M_0$ and $M_1$ are the same for $(A,B)$ and for $(A,B^{\flat})$, and the
+image of $d^{\flat}$ in $\ZZ/N_{n_0}\ZZ$ is $1+p^{t}$. It suffices to show
+that $d^{\flat}$ is a DO exponent. From now on $d$ and $B$ are replaced by
+$d^{\flat}$ and $B^{\flat}$; thus
+\[
+  \text{the image of } d \text{ in } \ZZ/N_{n_0}\ZZ \text{ is } 1+p^{t} .
+\]
+Let $\tilde t$ be an element of $\ZZ/n\ZZ$ whose residue modulo $n_0$ is
+$t$.
+
+\emph{Step 3: localization.} The standing assumptions of
+Chapter~\ref{ch:localization} are satisfied by Steps~1 and~2. Moreover
+$A\ne0$ because $A(p)\ne0$, $R\ge2^{50}$ by Step~1, and
+$n_0\ge4000\,V_1$ by~\eqref{eq:Vonebound}. Let $v$, $\varphi_0$,
+$\varphi_1$, $B_1$, $\mathcal Y$ and
+$F=\Pi\,(\varphi_0+X^{-\tilde t}\varphi_1)$ be as in
+Proposition~\ref{prop:localized}, and let $A_1=AF$. Thus $(A_1,B_1)$ is a
+relation for $d$,
+\begin{equation}\label{eq:locnorm}
+  F(p)\ne0,\qquad
+  \norm{A_1}_1+\norm{B_1}_1\le p^{2v+\theta},\qquad
+  1\le v\le V_1 ,
+\end{equation}
+the residues modulo $n_0$ of the exponents of $B_1$ belong to
+$\mathcal Y$, and those of the exponents of $A_1$ belong to
+$\supp_0A\cup(\supp_0A-t)$. Let
+\[
+  \mathcal P=\{t\}\cup\supp_0A\cup\mathcal Y\ \subset\ZZ/n_0\ZZ .
+\]
+Since $A$ has at most $7$ terms and $\mathcal Y$ has at most $21$
+elements, $\mathcal P$ has at most $29$ elements.
+
+\emph{Step 4: the strip datum.} Corollary~\ref{cor:factorization} is
+applied with $k=29$, with the integers $n_0$ and $R$, the set
+$\mathcal P$ and $\Lambda=R^{3}$. It provides positive integers $f$, $h$
+and $e$ with
+\begin{equation}\label{eq:fhe}
+\begin{gathered}
+  n_0=f\,h,\qquad\gcd(e,h)=1,\qquad f\,e\le R^{4c_0},\\
+  \abs{\cres{ey}h}\le\frac{h}{R^{3}f}\qquad\text{for all }
+  y\in\mathcal P .
+\end{gathered}
+\end{equation}
+Let $L=R\,f$. Then $n=h\,L$, and the prime factors of $L$ are the prime
+factors of $n$; they are greater than $p$. By
+Lemma~\ref{lem:gammacoprime} there are integers $\alpha$ and $\gamma$
+with $e\alpha+h\gamma=1$ and $\gcd(\gamma,L)=1$. Thus
+\[
+  (h,L,e,\alpha,\gamma)
+\]
+is a strip datum for $n$, and
+\begin{equation}\label{eq:Lprops}
+  \gcd(L,6)=1,\qquad\Pmin(L)>p,\qquad R\le L\le R^{4c_0+1} ;
+\end{equation}
+in particular $p$ does not divide $L$.
+The notation of Chapter~\ref{ch:strip} is used for this datum, with $L$
+in the place of $m$. Since $h$ divides $n_0$, the integer $\cres{ej}h$
+depends, for $j\in\ZZ/n\ZZ$, only on the residue of $j$ modulo $n_0$, and
+$\cres{ey}h$ is defined for $y\in\ZZ/n_0\ZZ$.
+
+\emph{Step 5: the DO triples and the radius.} Let $\ell$ be a prime
+factor of $L$. Then $n/\ell$ is a proper divisor of $n$, and by
+Lemma~\ref{lem:minimal} there are elements $b_\ell,b'_\ell\in\ZZ/n\ZZ$
+such that the images of $d$ and of $p^{b_\ell}+p^{b'_\ell}$ in
+$\ZZ/N_{n/\ell}\ZZ$ are equal. Let $Q_\ell=X^{b_\ell}+X^{b'_\ell}$, let
+$\mathcal T$ be the set of the DO triples
+$(n/\ell,(0,L/\ell),Q_\ell)$, and let $W$ be the radius of $(A_1,B_1)$
+and $\mathcal T$. Since $n_0$ divides $n/\ell$, the images of
+$p^{b_\ell}+p^{b'_\ell}$ and of $1+p^{t}$ in $\ZZ/N_{n_0}\ZZ$ are equal,
+and since the DO representation of a DO exponent is unique
+(Section~\ref{sec:admissible}), the residues of $b_\ell$ and $b'_\ell$
+modulo $n_0$ are $0$ and $t$, in some order. Hence the residue modulo
+$n_0$ of every exponent that enters the definition of $W$ is $0$ or has
+the form $y$ or $y-t$ with $y\in\mathcal P$. As
+$\abs{\cres{e(y-t)}h}\le\abs{\cres{ey}h}+\abs{\cres{et}h}$, it follows
+from~\eqref{eq:fhe} that
+\begin{equation}\label{eq:Wsmall}
+  W\ \le\ \frac{2\,h}{R^{3}f} .
+\end{equation}
+
+\emph{Step 6: the lift of $A_1$.} Since $A(p)\ne0$, since $p$ does not
+divide $L$ and since the number of terms of $A$ is at most
+$7<\Pmin(L)$, Proposition~\ref{prop:primitive} shows that $A^{*}$ does
+not vanish at any primitive pair. By Lemma~\ref{lem:liftF}
+and~\eqref{eq:locnorm} the same holds for $F^{*}$. The residue modulo
+$n_0$ of an exponent of $F$ is $0$ or $-t$. Hence~\eqref{eq:fhe} gives
+$\abs{\cres{ea}h}+\abs{\cres{ej}h}\le2h/(R^{3}f)<h/2$ for all
+$a\in\supp A$ and $j\in\supp F$, and
+$A_1^{*}=A^{*}F^{*}$ by Lemma~\ref{lem:liftproduct}. Therefore $A_1^{*}$
+does not vanish at any primitive pair.
+
+\emph{Step 7: the divisor $n'$.} By~\eqref{eq:Lprops},
+\eqref{eq:smallR} and~\eqref{eq:nzerolarge},
+\[
+  L^{5}\le R^{20c_0+5}\le e^{c_2K}<n_0\le n .
+\]
+Let $n'$ be the largest divisor of $n$ with $n'\le L^{5}$. Then $n'<n$,
+so that there is a prime $\ell$ for which $n'\ell$ divides $n$. By the
+choice of $n'$, $n'\ell>L^{5}$, and $\ell\le R\le L$. Hence
+\begin{equation}\label{eq:nprime}
+  L^{4}<n'\le L^{5} .
+\end{equation}
+
+\emph{Step 8: the conditions~\eqref{eq:twistedhyp}.} Let $J_1$ be the
+least integer with
+$p^{J_1}\ge\norm{A_1}_1+\norm{B_1}_1+3\,\omega(L)$. Since $L\ge R>p\ge96$
+and $L+2\le2L$,
+\[
+  48\,L\,p\,(L+2)\le96\,L^{2}p\le L^{2}p^{2}<L^{4}<n' ,
+\]
+which is the first condition. Next,
+$3\,\omega(L)=3\,\omega(n)<3R\le p^{\theta}$ by~\eqref{eq:thetabound}, so
+that~\eqref{eq:locnorm} gives
+$\norm{A_1}_1+\norm{B_1}_1+3\,\omega(L)\le2\,p^{2v+\theta}$ and therefore
+\[
+  J_1\le2v+\theta+1\le2\,V_1+\theta+1 .
+\]
+By~\eqref{eq:Wsmall}, and since $L=Rf$ and $R>p\ge128$,
+\[
+  16\,L\,p\cdot2W\ \le\ \frac{64\,p\,h}{R^{2}}\ <\ \frac{64\,h}{p}
+  \ \le\ \frac h2 .
+\]
+By~\eqref{eq:fhe}, \eqref{eq:Lprops} and~\eqref{eq:nprime},
+$L\,e=R\,f\,e\le R^{4c_0+1}$, $p<R$ and $n'\le R^{20c_0+5}$, and
+$h=n_0/f\ge n_0\,R^{-4c_0}$. Hence
+\[
+  \frac{16\,L\,p\,e\,(n'+J_1+1)}{h}
+  \ \le\ \frac{16\,R^{8c_0+2}\,\bigl(R^{20c_0+5}+2\,V_1+\theta+2\bigr)}{n_0}
+  \ \le\ \frac{64\,R^{28c_0+7}\,V_1\,\theta}{n_0} ,
+\]
+where the last step uses that
+$x+2y+\theta+2\le4\,x\,y\,\theta$ for real numbers $x\ge1$, $y\ge1$ and
+$\theta\ge2$. By~\eqref{eq:smallR}, \eqref{eq:Vonebound} and
+$\ln128<5\le K$,
+\[
+  128\,R^{28c_0+7}\,V_1\,\theta\ \le\
+  e^{(1+(28c_0+7)\beta+c_1+16C+9)K}=e^{c_2K}<n_0
+\]
+by~\eqref{eq:nzerolarge}. Thus the left side of the preceding inequality
+is less than $\frac12$, and altogether
+\[
+  16\,L\,p\,\bigl(2W+e\,(n'+J_1+1)\bigr)\ \le\ h ,
+\]
+which is the second condition. The same estimate shows that
+$h\ge n_0R^{-4c_0}>1$, so that $L<n$.
+
+\emph{Step 9: conclusion.} The hypotheses of
+Proposition~\ref{prop:twisted} are satisfied for the admissible exponent
+$d$, the strip datum $(h,L,e,\alpha,\gamma)$, the relation $(A_1,B_1)$,
+the elements $Q_\ell$ and the divisor $n'$: one has $p\ge p_7$
+by~\eqref{eq:pfour}; every admissible exponent in $\ZZ/N_{n''}\ZZ$ with
+$n''<n$ is a DO exponent by Lemma~\ref{lem:minimal}; $1<L<n$,
+$\gcd(L,6)=1$ and $\gcd(\gamma,L)=1$ by Steps~4 and~8; hypothesis~(ii)
+holds by Step~6, hypothesis~(iii) by Step~5, and~(iv)
+and~\eqref{eq:twistedhyp} by Steps~7 and~8.
+Proposition~\ref{prop:twisted} shows that $d$ is a DO exponent.
+\end{proof}
+
+With Proposition~\ref{prop:smallradical} all the results that were stated
+in Chapter~\ref{ch:overview} are proved, and the proof of the main
+theorem, which was given in Section~\ref{sec:proofmain} on the basis of
+these results, is complete.

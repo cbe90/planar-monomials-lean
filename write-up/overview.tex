@@ -1,0 +1,1088 @@
+\chapter{Overview of the proof}\label{ch:overview}
+
+This chapter contains the definitions and the statements of the intermediate
+results on which the proof of the main theorem rests, together with the
+deduction of the main theorem from these results
+(Section~\ref{sec:proofmain}). The intermediate results are proved in
+Chapters~\ref{ch:digits}--\ref{ch:smallradical}; the place of the proof is
+indicated after each statement. A few elementary statements are proved on the
+spot. The paragraphs headed \emph{Idea of the proof} are informal; nothing in
+them is used later. Figure~\ref{fig:dependencies} shows how the statements
+depend on each other. Throughout the chapter $p$ denotes an odd prime.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >={Latex[length=1.8mm]},
+    box/.style={draw, rounded corners=1.5pt, align=center,
+                font=\footnotesize, inner sep=3pt, minimum height=9.5mm},
+    lit/.style={box, densely dashed}]
+  % results from the literature
+  \node[lit, text width=3.0cm] (A1) at (1.55,0)
+     {\cite{Joh87,Glu90,Hir89,RS89}\\ condition \Aone};
+  \node[lit, text width=2.9cm] (A2) at (5.00,0)
+     {\cite[Prop.~2.4]{CM97}\\ condition \Atwo};
+  \node[lit, text width=2.9cm] (A3) at (8.35,0)
+     {\cite[Cor.~1.3]{BB25}\\ condition \Athree};
+  \node[box, text width=2.7cm] (circ) at (12.45,0)
+     {Theorem~\ref{thm:circulant}\\ circulant theorem};
+  % frame
+  \draw[densely dotted, rounded corners=3pt] (-0.15,-1.15) rectangle (14.10,-6.05);
+  \node[anchor=north west, font=\footnotesize\itshape] at (-0.05,-1.2)
+     {statements about admissible exponents};
+  % tools
+  \node[box, text width=3.0cm] (four) at (1.95,-2.75)
+     {Chapter~\ref{ch:fourier}\\ Fourier inequality};
+  \node[box, text width=3.0cm] (lift) at (6.90,-2.75)
+     {Theorem~\ref{thm:lifting}\\ lifting theorem};
+  \node[box, text width=3.0cm] (strip) at (11.85,-2.75)
+     {Chapter~\ref{ch:strip}\\ strip model};
+  % main statements
+  \node[box, text width=2.75cm] (sparse) at (1.50,-5.15)
+     {Theorem~\ref{thm:sparse}\\ sparse relations};
+  \node[box, text width=2.75cm] (prime) at (4.85,-5.15)
+     {Proposition~\ref{prop:primefactors}\\ prime factors of $n$};
+  \node[box, text width=2.75cm] (crit) at (9.05,-5.15)
+     {Theorem~\ref{thm:criterion}\\ criterion};
+  \node[box, text width=2.75cm] (small) at (12.45,-5.15)
+     {Proposition~\ref{prop:smallradical}\\ small radical};
+  % conclusion
+  \node[lit, text width=3.7cm] (cm) at (2.20,-7.55)
+     {\cite[Thm.~3.3]{CM97}\\ planar DO monomials};
+  \node[box, text width=3.6cm, line width=0.8pt] (main) at (8.30,-7.55)
+     {Main Theorem};
+  % arrows from the literature into the frame
+  \draw[->] (A1.south) -- (1.55,-1.15);
+  \draw[->] (A2.south) -- (5.00,-1.15);
+  \draw[->] (A3.south) -- (8.35,-1.15);
+  % arrows between statements
+  \draw[->] (circ.south west) -- ([xshift=9mm]lift.north);
+  \draw[->] ([xshift=-5mm]four.south) -- (sparse.north);
+  \draw[->] ([xshift=7mm]four.south) -- ([xshift=-7mm]prime.north);
+  \draw[->] ([xshift=-9mm]lift.south) -- ([xshift=5mm]prime.north);
+  \draw[->] ([xshift=5mm]lift.south) -- ([xshift=-7mm]crit.north);
+  \draw[->] ([xshift=12mm]lift.south) -- ([xshift=-9mm]small.north);
+  \draw[->] ([xshift=-9mm]strip.south) -- ([xshift=8mm]crit.north);
+  \draw[->] ([xshift=5mm]strip.south) -- ([xshift=2mm]small.north);
+  \draw[->] (crit.west) -- node[above, font=\scriptsize] {$m=1$} (prime.east);
+  % arrows to the Main Theorem
+  \draw[->] (sparse.south) -- ([xshift=-12mm]main.north);
+  \draw[->] (prime.south) -- ([xshift=-5mm]main.north);
+  \draw[->] (crit.south) -- ([xshift=4mm]main.north);
+  \draw[->] (small.south) -- ([xshift=12mm]main.north);
+  \draw[->] (cm.east) -- (main.west);
+\end{tikzpicture}
+\caption{Logical structure of the proof. Dashed boxes are results from the
+literature. An arrow between two statements indicates that the statement at
+its tail is used in the proof of the statement at its head. The three
+results at the top provide the conditions \Aone--\Athree{} of
+Definition~\ref{def:admissible} for the exponents of planar monomials
+(Proposition~\ref{prop:reduction}). The statements inside the dotted frame
+are statements about residue classes that satisfy some or all of these
+conditions; their proofs rest on the conditions, above all on the
+inequality~\Athree{} of Beierle and Beyne, and make no further use of
+planarity. The arrow from Theorem~\ref{thm:criterion} to
+Proposition~\ref{prop:primefactors} refers to the case $m=1$ of
+Theorem~\ref{thm:criterion}. Not shown are the elementary
+Lemmas~\ref{lem:restriction}, \ref{lem:minimal} and~\ref{lem:dilation}, and
+Lemma~\ref{lem:cancellation}, which is a consequence of the general form of
+Theorem~\ref{thm:lifting} and is used in the proofs of
+Theorem~\ref{thm:criterion} and Proposition~\ref{prop:smallradical}.}
+\label{fig:dependencies}
+\end{figure}
+
+% ======================================================================
+\section{Admissible exponents}\label{sec:admissible}
+
+Let $n\ge1$ and $N=N_n=p^{n}-1$. For $z\in\ZZ/N\ZZ$ let $\rep z$ denote the
+representative of $z$ in $\{0,1,\dots,N-1\}$, let
+\[
+  \rep z=\sum_{i=0}^{n-1}z_ip^{i},\qquad 0\le z_i\le p-1,
+\]
+be its expansion in base $p$, and let
+\[
+  w_n(z)=s_p(\rep z)=\sum_{i=0}^{n-1}z_i
+\]
+be the sum of its digits. When $n$ is fixed, $w_n$ is abbreviated to $w$,
+and the index $i$ of a digit is regarded as an element of $\ZZ/n\ZZ$. Since
+$p^{n}\equiv1\pmod N$, the digits of $\rep{pz}$ are those of $\rep z$,
+shifted cyclically by one place. Since all digits of $N$ are equal to $p-1$,
+it follows that $\rep{-z}=N-\rep z$ for $z\ne0$, and the digits of
+$\rep{-z}$ are
+$p-1-z_i$. Hence
+\begin{equation}\label{eq:rot}
+  w(pz)=w(z)\quad\text{for all } z,\qquad
+  w(-z)=n(p-1)-w(z)\quad\text{for } z\ne0 .
+\end{equation}
+Summing the integers $\rep{p^{i}z}$ over $i\in\ZZ/n\ZZ$ gives
+$w(z)(1+p+\dots+p^{n-1})=w(z)N/(p-1)$, that is,
+\begin{equation}\label{eq:height}
+  \frac{w(z)}{p-1}=\sum_{i=0}^{n-1}\fp[\Big]{\frac{p^{i}\rep z}{N}} .
+\end{equation}
+The identity~\eqref{eq:height} is well known; it occurs, for instance, in
+the proof of Stickelberger's theorem on the prime factorization of Gauss
+sums~\cite[Section~6.2]{Was97}.
+
+\begin{definition}\label{def:admissible}
+An element $d\in\ZZ/N\ZZ$ is called an \emph{admissible exponent} (for $p$
+and $n$) if it has the following three properties:
+\begin{enumerate}
+\item[\Aone] $d\equiv2\pmod{p-1}$;
+\item[\Atwo] $\gcd(d,N)=2$;
+\item[\Athree] $w(z)+w(-dz)\ge n(p-1)/2$ for all $z\in\ZZ/N\ZZ$ with $z\ne0$.
+\end{enumerate}
+\end{definition}
+
+Condition~\Aone{} is meaningful because $p-1$ divides $N$. The following
+proposition is the only place in the proof of the main theorem where
+planarity is used. Its three parts come from the classification of planar
+functions on prime fields, which for monomials is due to
+Johnson~\cite{Joh87} and in general to Gluck~\cite{Glu90},
+Hiramine~\cite{Hir89}, and R\'onyai and Sz\H{o}nyi~\cite{RS89}; from the work
+of Coulter and Matthews~\cite{CM97}; and from the degree bound of Beierle and
+Beyne~\cite{BB25}.
+
+\begin{proposition}\label{prop:reduction}
+Let $n$ and $d$ be positive integers such that the function $x\mapsto x^{d}$
+is planar on $\FF_{p^{n}}$. Then the class of $d$ in $\ZZ/N\ZZ$ is an admissible
+exponent.
+\end{proposition}
+
+\begin{proof}
+\Aone. Let $a\in\FF_p^{\times}$. The map $x\mapsto(x+a)^{d}-x^{d}$ is
+injective on $\FF_{p^{n}}$ and maps $\FF_p$ into itself, so it is a bijection
+of $\FF_p$. Hence $x\mapsto x^{d}$ is planar on $\FF_p$, and
+by~\cite{Glu90,Hir89,RS89} there is a polynomial $f\in\FF_p[X]$ of degree~$2$
+with $x^{d}=f(x)$ for all $x\in\FF_p$. Let $d_0\in\{1,\dots,p-1\}$ be
+congruent to $d$ modulo $p-1$. Then $x^{d_0}=x^{d}=f(x)$ for all
+$x\in\FF_p$, and since the polynomials $X^{d_0}$ and $f$ have degree less
+than $p$, they are equal. Thus $d_0=2$. (For monomials the classification on
+$\FF_p$ was obtained earlier by Johnson~\cite{Joh87}; see
+also~\cite[Lemmas~1.2 and~1.4]{Cou06}, where~\Aone{} is deduced in the same
+way.)
+
+\Atwo. This is part of~\cite[Proposition~2.4]{CM97}.
+
+\Athree. This is a reformulation of~\cite[Corollary~1.3]{BB25}. For integers
+$0\le a,D\le N$
+let $a\star D=0$ if $aD=0$, and otherwise let $a\star D$ be the integer in
+$\{1,\dots,N\}$ that is congruent to $aD$ modulo $N$. The corollary states
+that if $x\mapsto x^{D}$ is planar on $\FF_{p^{n}}$, then
+\begin{equation}\label{eq:BB}
+  s_p(a\star D)-s_p(a)\ \le\ \frac{n(p-1)}{2}
+  \qquad\text{for all integers } 0\le a\le N .
+\end{equation}
+Let $D\in\{1,\dots,N\}$ be the representative of the class of $d$, so that
+$x^{D}=x^{d}$ for all $x\in\FF_{p^{n}}$. Let $z\in\ZZ/N\ZZ$ with $z\ne0$, and
+let $a=\rep z$. If $dz\ne0$, then $a\star D=\rep{dz}$ and
+$s_p(a\star D)=w(dz)=n(p-1)-w(-dz)$ by~\eqref{eq:rot}. If $dz=0$, then
+$a\star D=N$ and $s_p(a\star D)=n(p-1)=n(p-1)-w(-dz)$. In both
+cases~\eqref{eq:BB} is the inequality in~\Athree.
+\end{proof}
+
+The computation in the last part of the proof shows more: if $D\in\{1,\dots,N\}$
+represents $d\in\ZZ/N\ZZ$, then $d$ satisfies~\Athree{} if and only
+if~\eqref{eq:BB} holds for $1\le a\le N-1$; for $a=0$ and $a=N$ the left
+side of~\eqref{eq:BB} is $0$.
+
+If $d$ satisfies~\Atwo, then~\Athree{} is equivalent to
+\begin{equation}\label{eq:upper}
+  w(dz)-w(z)\ \le\ \frac{n(p-1)}{2}\qquad\text{for all } z\in\ZZ/N\ZZ .
+\end{equation}
+Indeed, for $dz\ne0$ the two inequalities are equivalent by~\eqref{eq:rot}.
+By~\Atwo{} the only $z\ne0$ with $dz=0$ is $z=N/2$, all of whose digits are
+equal to $(p-1)/2$; for this $z$ there is equality in~\Athree, and the left
+side of~\eqref{eq:upper} is negative.
+
+\begin{definition}\label{def:DO}
+An element $d\in\ZZ/N\ZZ$ is called a \emph{Dembowski--Ostrom exponent}, or
+\emph{DO exponent}, if $d=p^{i}+p^{j}$ in $\ZZ/N\ZZ$ for some integers
+$0\le i\le j<n$.
+\end{definition}
+
+If $p\ge5$, the integers $p^{i}+p^{j}$ with $0\le i\le j<n$ are distinct and
+lie between $2$ and $N-1$, so the pair $(i,j)$ is determined by $d$; in this
+case $p^{i}+p^{j}$ is called the \emph{DO representation} of $d$. The DO exponents are
+the exponents of the monomials in~\eqref{eq:DOpoly}. By
+Theorem~\ref{thm:CM} and Proposition~\ref{prop:reduction}, the DO exponent
+$p^{i}+p^{j}$ is admissible if $n/\gcd(j-i,n)$ is odd.
+
+\begin{definition}\label{def:counterexample}
+A \emph{counterexample at $p$} is a pair $(n,d)$ consisting of an integer
+$n\ge1$ and an admissible exponent $d\in\ZZ/N_n\ZZ$ that is not a DO exponent.
+The integer $n$ is called the \emph{degree} of the counterexample. A
+counterexample $(n,d)$ at $p$ is \emph{minimal} if there is no
+counterexample at $p$ of smaller degree.
+\end{definition}
+
+Most of this document is devoted to the proof of the following assertion:
+\begin{equation}\label{eq:goal}
+  \text{\emph{there is an integer $k$ such that no prime $p\ge k$ admits a
+  counterexample.}}
+\end{equation}
+The main theorem follows from~\eqref{eq:goal},
+Proposition~\ref{prop:reduction} and Theorem~\ref{thm:CM}; see
+Section~\ref{sec:proofmain}.
+
+\begin{remark}[The conjecture of Beierle and Beyne on digit sums]\label{rem:BB}
+Let $1\le D\le N$ be an integer and $d$ its class in $\ZZ/N\ZZ$. As seen
+above, $d$ satisfies~\Athree{} if and only if~\eqref{eq:BB} holds for all
+$1\le a\le N$; and for $p\ge5$, $d$ is a DO exponent if and only if
+$s_p(D)=2$. Conjecture~5.1 of~\cite{BB25} asserts that every integer
+$1\le D\le N$ with $s_p(D)\ne2$ and $D\not\equiv1,\ (p+1)/2\pmod{p-1}$
+violates~\eqref{eq:BB} for some integer $1\le a\le N$, apart from one
+further family of exponents $D$, which occurs for $p=5$ and odd $n$. Beierle
+and Beyne note that the case $D\equiv2\pmod{p-1}$ of their conjecture
+implies the classification of planar monomials in characteristic $p>5$. In
+these terms, the absence of counterexamples at $p$ is the statement of the
+conjecture for all $n$ and all $D$ with $D\equiv2\pmod{p-1}$ and
+$\gcd(D,N)=2$. Thus~\eqref{eq:goal} establishes this case of the conjecture
+for $p\ge k$.
+\end{remark}
+
+% ======================================================================
+\section{Minimal counterexamples}\label{sec:minimal}
+
+Assertion~\eqref{eq:goal} is proved by induction on $n$: a minimal
+counterexample $(n,d)$ at $p$ is considered, and a contradiction is obtained
+when $p$ is large. For this it matters that counterexamples are defined in terms of
+admissible exponents and not in terms of planar monomials. In
+Chapter~\ref{ch:smallradical} the minimality is applied to an admissible
+exponent in $\ZZ/N_L\ZZ$ with $L<n$ that is produced by a construction, and for
+which no planar function is available.
+
+For planar monomials the passage to the divisors of $n$ rests on the fact
+that a monomial which is planar on $\FF_{p^{n}}$ is planar on every subfield
+of $\FF_{p^{n}}$~\cite[Lemma~1.4]{Cou06}, which is used for this purpose
+in~\cite{Cou06}, \cite{CL12} and~\cite{BB25}. The following lemma is its
+analogue for admissible exponents.
+
+\begin{lemma}\label{lem:restriction}
+Let $h$ be a divisor of $n$ and let $d\in\ZZ/N_n\ZZ$ be an admissible exponent.
+Then the image of $d$ in $\ZZ/N_h\ZZ$ is an admissible exponent.
+\end{lemma}
+
+\begin{proof}
+Let $d'$ be the image of $d$ in $\ZZ/N_h\ZZ$, and let
+$M=N_n/N_h=\sum_{0\le i<n/h}p^{ih}$. Multiplication by $M$ induces an
+injective homomorphism $\mu\colon\ZZ/N_h\ZZ\to\ZZ/N_n\ZZ$. For $z\in\ZZ/N_h\ZZ$ the
+representative of $\mu(z)$ is $M\rep z$, and its expansion in base $p$
+consists of $n/h$ copies of the expansion of $\rep z$; hence
+$w_n(\mu(z))=(n/h)\,w_h(z)$. Moreover $d\mu(z)=\mu(d'z)$. For $z\ne0$,
+condition~\Athree, applied to $d$ and $\mu(z)\ne0$, gives
+\[
+  \frac nh\bigl(w_h(z)+w_h(-d'z)\bigr)
+  =w_n(\mu(z))+w_n(-d\mu(z))\ \ge\ \frac{n(p-1)}{2},
+\]
+which is~\Athree{} for $d'$. Condition~\Aone{} for $d'$ is clear. Finally
+$\gcd(d',N_h)$ divides $\gcd(d,N_n)=2$, and it is even because $N_h$ is even
+and $d'\equiv2\pmod{p-1}$. This proves~\Atwo{} for $d'$.
+\end{proof}
+
+\begin{lemma}\label{lem:minimal}
+Let $(n,d)$ be a minimal counterexample at $p$. Then $n\ge2$. For every
+proper divisor $h$ of $n$ the image of $d$ in $\ZZ/N_h\ZZ$ is a DO exponent.
+More generally, every admissible exponent in $\ZZ/N_{n'}\ZZ$ with $n'<n$ is a
+DO exponent.
+\end{lemma}
+
+\begin{proof}
+If $n=1$, then $N=p-1$, and~\Aone{} says that $d=2=p^{0}+p^{0}$; thus
+there is no counterexample $(1,d)$. The last assertion is the definition of
+minimality, and it implies the second assertion by
+Lemma~\ref{lem:restriction}.
+\end{proof}
+
+% ======================================================================
+\section{Integral circulants and the lifting theorem}\label{sec:lifting}
+
+\begin{definition}\label{def:height}
+The \emph{height} of an element $z\in\ZZ/N\ZZ$ is the number
+\[
+  \hgt(z)=\hgt_n(z)=\frac{w_n(z)}{n(p-1)}\in[0,1) .
+\]
+\end{definition}
+
+By~\eqref{eq:height} the height of $z$ is the mean value of the fractional
+part on the orbit of $\rep z/N$ under multiplication by $p$ on $\RR/\ZZ$. In
+terms of heights, \eqref{eq:upper} reads
+\begin{equation}\label{eq:heightineq}
+  \hgt(dz)-\hgt(z)\le\tfrac12\qquad\text{for all } z\in\ZZ/N\ZZ .
+\end{equation}
+The first main result makes it possible to pass from a divisor $h$ of $n$ to
+$n$,
+provided that $n/h$ is bounded.
+
+\begin{theorem}[Lifting theorem]\label{thm:lifting}
+For every integer $r\ge1$ there is an integer $p(r)$ with the following
+property. Let $p\ge p(r)$ be a prime, let $h\ge1$ be an integer and $n=rh$,
+and let $d\in\ZZ/N_n\ZZ$ be an admissible exponent whose image in $\ZZ/N_h\ZZ$ is a
+DO exponent. Then $d$ is a DO exponent.
+\end{theorem}
+
+Theorem~\ref{thm:lifting} is proved in Chapter~\ref{ch:lifting}. For $r=2$
+a result of this kind, with the explicit bound $p>5$, is the induction step
+in the proof of~\cite[Theorem~1.4]{BB25}: there $n$ is a power of two, $d$
+is the exponent of a planar monomial, and the image of $d$ in $\ZZ/N_h\ZZ$
+is $2p^{j}$ for some $j$. Theorem~\ref{thm:lifting} has the following
+immediate consequence.
+
+\begin{corollary}\label{cor:fixed}
+Let $n\ge1$ be an integer and $p\ge p(n)$ a prime. Then every admissible
+exponent in $\ZZ/N_n\ZZ$ is a DO exponent. Consequently, for every positive
+integer $d$, the function $x\mapsto x^{d}$ is planar on $\FF_{p^{n}}$ if and
+only if $d\equiv p^{i}+p^{j}\pmod{p^{n}-1}$ for some $0\le i\le j<n$ with
+$n/\gcd(j-i,n)$ odd.
+\end{corollary}
+
+\begin{proof}
+By~\Aone, the image of an admissible exponent in $\ZZ/N_1\ZZ=\ZZ/(p-1)\ZZ$ is
+$2=p^{0}+p^{0}$. The first assertion is therefore the case $h=1$, $r=n$ of
+Theorem~\ref{thm:lifting}. The second assertion follows from the first by
+the argument at the end of Section~\ref{sec:proofmain}.
+\end{proof}
+
+Thus for bounded $n$ nothing beyond
+Chapters~\ref{ch:digits}--\ref{ch:lifting} is needed. For $n\le4$ and for
+the powers of two, the second assertion of Corollary~\ref{cor:fixed} is not
+new: it is contained in the results quoted in Section~\ref{sec:monomials},
+which hold for all $p\ge5$ if $n\le4$ and for all $p>5$ if $n$ is a power
+of two. All further results of
+this chapter serve to obtain a bound for $p$ that does not depend on $n$.
+
+\begin{idea}[Idea of the proof of Theorem~\ref{thm:lifting}]
+Let $n=rh$. An element $z\in\ZZ/N\ZZ$ is identified with the point
+\[
+  x(z)=\bigl(p^{g}\rep z/N \bmod 1\bigr)_{g\in\ZZ/n\ZZ}
+  \in(\RR/\ZZ)^{\ZZ/n\ZZ}.
+\]
+Then $x(pz)=Sx(z)$, where $S$ is the cyclic shift $(Sx)_g=x_{g+1}$, and
+by~\eqref{eq:height} condition~\Athree{} says that
+\begin{equation}\label{eq:A3torus}
+  \sum_{g\in\ZZ/n\ZZ}\fp{x_g}+\sum_{g\in\ZZ/n\ZZ}\fp{-y_g}\ \ge\ \frac n2
+  \qquad\text{for } x=x(z),\ y=x(dz),\ z\ne0 .
+\end{equation}
+If $d=\sum_{a\in\ZZ/n\ZZ}c_ap^{a}$ in $\ZZ/N\ZZ$ with integers $c_a$, then
+$x(dz)=\Gamma x(z)$ for the matrix $\Gamma=\sum_ac_aS^{a}$. The proof has
+three steps. In the first step one shows that $d$ has such a representation
+in which $\sum_a\abs{c_a}$ is bounded in terms of $r$ alone. This is where
+the hypothesis on the image of $d$ in $\ZZ/N_h\ZZ$ is used. If this image is
+$p^{i}+p^{j}$, then $dz'=(p^{i}+p^{j})z'$ for all $z'$ whose digits are
+periodic with period~$h$, and for a given $z$ one can choose such an element
+$z'$, in terms of the digits of $dz$, so that no carries occur when $dz'$ is
+added to $dz$. Each digit of $z'$ is then counted twice in $w(d(z+z'))$ and at most
+once in $w(z+z')$, so that~\eqref{eq:upper}, applied to $z+z'$, restricts
+the distribution of the coordinates of $x(dz)$ in $\RR/\ZZ$ when those of
+$x(z)$ are close to~$0$. (For $r=2$, elements $z+z'$ of this kind, in which
+$z$ is the class of an integer with at most two nonzero digits, are the
+elements to which the inequality~\eqref{eq:BB} is applied
+in~\cite[Section~4]{BB25}.) Applied to random sums of elements $\pm p^{g}$,
+this leads, by a compactness argument, to a bound for
+$p^{2}\sum_{g}\norm{p^{g}\rep d/N}^{2}$ in terms of $r$, which yields the
+representation; since $\sum_ac_a\equiv2\pmod{p-1}$ by~\Aone, it satisfies
+$\sum_ac_a=2$ when $p$ is large. In the second step $p$ tends to infinity. For fixed $n$ the
+points $x(z)$, $z\in\ZZ/N\ZZ$, fill out the torus $(\RR/\ZZ)^{\ZZ/n\ZZ}$ more and
+more densely, and~\eqref{eq:A3torus} turns into the
+inequality~\eqref{eq:circ} below for the matrix $\Gamma$; when $n$ is not
+bounded, the passage to the limit requires an additional argument, in which
+cycles of different lengths are compared. The third step is
+Theorem~\ref{thm:circulant}. Its hypothesis on the determinant, which is
+needed only for even $n$, follows from~\Atwo: if
+$\det\Gamma=0$, then the polynomial $\sum_ac_aX^{a}$ is divisible by a
+cyclotomic polynomial $\Phi_j$ with $j$ dividing $n$, and the integer
+$\Phi_j(p)\ge p-1$ divides both $N$ and a representative of $d$, which is
+impossible for $p\ge5$. Finally, $\Gamma=S^{a}+S^{b}$ means that
+$d=p^{a}+p^{b}$.
+\end{idea}
+
+Let $t\ge1$ be an integer, and let $S$ be the cyclic shift on
+$\RR^{\ZZ/t\ZZ}$, defined by $(Sx)_g=x_{g+1}$. A \emph{circulant} of size $t$ is a linear
+combination of the powers $S^{a}$, $a\in\ZZ/t\ZZ$; it is \emph{integral} if the
+coefficients are integers.
+
+\begin{theorem}[Circulant theorem]\label{thm:circulant}
+Let $\Gamma=\sum_{a\in\ZZ/t\ZZ}c_aS^{a}$ be an integral circulant of size $t$
+with $\sum_ac_a=2$. Suppose that
+\begin{equation}\label{eq:circ}
+  \sum_{g\in\ZZ/t\ZZ}\fp{x_g}+\sum_{g\in\ZZ/t\ZZ}\fp{-(\Gamma x)_g}\ \ge\ \frac t2
+\end{equation}
+for all $x\in\RR^{\ZZ/t\ZZ}$ such that none of the numbers $x_g$ and
+$(\Gamma x)_g$, $g\in\ZZ/t\ZZ$, is an integer. If $t$ is odd or
+$\det\Gamma\ne0$, then $\Gamma=S^{a}+S^{b}$ for some $a,b\in\ZZ/t\ZZ$.
+\end{theorem}
+
+Theorem~\ref{thm:circulant} is proved in Chapter~\ref{ch:circulants}.
+Conversely, every circulant $S^{a}+S^{b}$ satisfies~\eqref{eq:circ}, because
+$\fp{-(\xi+\xi')}+\frac12(\fp{\xi}+\fp{\xi'})\ge\frac12$ for all real
+numbers $\xi$, $\xi'$ that are not integers. Whether the hypothesis
+``$t$ is odd or $\det\Gamma\ne0$'' can be omitted is left open.
+
+\begin{idea}[Idea of the proof of Theorem~\ref{thm:circulant}]
+The inequality~\eqref{eq:circ} is evaluated at vectors of the form
+$x=\frac12\mathbf 1\pm\tau v-\varepsilon\mathbf 1$, where $\mathbf 1$ is the
+vector with all coordinates equal to $1$, $\tau$ is a real parameter,
+$\varepsilon>0$ is small, and $v$ is either a vector in the kernel of
+$\Gamma$ or a column of $\Gamma^{-1}$. For these $x$ all coordinates of
+$\Gamma x$, with at most one exception, are close to integers,
+and~\eqref{eq:circ} becomes an inequality for the function
+$\tau\mapsto\sum_g\fp{\tau v_g+\frac12}$, whose discontinuities determine
+the coordinates $v_g$. In this way one finds that $\Gamma$ is invertible
+also when $t$ is odd, and that the nonzero entries of each column of
+$\Gamma^{-1}$ consist of one entry $\frac12$ and of pairs of opposite
+numbers. A second family of test vectors gives sign conditions for the
+vectors $\Gamma^{-1}y$ with $y\ge0$. By counting arguments one deduces from
+them that the support of each row of $\Gamma^{-1}$ is a coset of a subgroup
+of $\ZZ/t\ZZ$, that the nonzero entries of $\Gamma^{-1}$ are equal to
+$\pm\frac12$, and finally that the sum of two suitable rows of
+$\Gamma^{-1}$ is a unit vector. The last
+statement says that a row of $\Gamma$ is the sum of two unit vectors, that
+is, $\Gamma=S^{a}+S^{b}$.
+\end{idea}
+
+The method of proof of Theorem~\ref{thm:lifting} is not restricted to
+graphs of multiplications. It applies in the following more general
+situation, which is the one needed in Chapters~\ref{ch:criterion}
+and~\ref{ch:smallradical}. Let $G$ be a finite
+cyclic group and $\sigma\in G$. A \emph{$p$-configuration} on $(G,\sigma)$ is
+a family $x=(x_g)_{g\in G}$ of elements of $\RR/\ZZ$ such that
+$px_g=x_{g+\sigma}$ for all $g\in G$; the $p$-configurations form a finite
+group $H_{G,\sigma}$, on which the shifts $S^{a}$, $a\in G$, act by
+$(S^{a}x)_g=x_{g+a}$. For $G=\ZZ/n\ZZ$ and $\sigma=1$ the map $z\mapsto x(z)$
+considered above is an isomorphism of $\ZZ/N\ZZ$ onto $H_{G,\sigma}$, and the
+graph of multiplication by an admissible exponent becomes a subgroup $U$ of
+$H_{G,\sigma}\times H_{G,\sigma}$ with the following properties: $U$ is
+invariant under the maps $(x,y)\mapsto(S^{a}x,S^{a}y)$; it has
+$\abs{H_{G,\sigma}}$ elements; and its elements
+satisfy~\eqref{eq:heightineq}, the height of a configuration being the mean
+value of the fractional parts of its coordinates. The general form of the
+lifting theorem, which is stated and proved in Chapter~\ref{ch:lifting},
+concerns an arbitrary subgroup
+$U$ of $H_{G,\sigma}\times H_{G,\sigma}$ which has the first of these
+properties, has at least $\abs{H_{G,\sigma}}$ elements, and
+satisfies~\eqref{eq:heightineq} up to a small error, in a form in which the
+fractional part is replaced by continuous approximations. It states that if
+$p\ge p(r)$, if this error is small enough in terms of $r$, and if $U$
+contains the graph of a sum of two shifts on those configurations that are
+constant on the cosets of the subgroup of order $r$ of $G$, then $U$ is the
+graph of an integral linear combination $\Gamma$ of the shifts $S^{a}$,
+$a\in G$, whose coefficients are bounded in terms of $r$, and that $U$ is
+the graph of a sum of two shifts if $r=1$, if $\abs G$ is odd, or if
+$\Gamma$ is invertible as a linear map of $\RR^{G}$. A first application,
+with $r=1$, is the
+following lemma, which is used at the end of the proofs of
+Theorem~\ref{thm:criterion} and Proposition~\ref{prop:smallradical}.
+
+\begin{lemma}[Cancellation lemma]\label{lem:cancellation}
+There are absolute constants $\eta>0$ and $p_0$ with the following property.
+Let $p\ge p_0$ be a prime, let $n\ge1$, let $d\in\ZZ/N\ZZ$ be an admissible
+exponent and $Q\in\ZZ/N\ZZ$ a DO exponent. If $c\,(d-Q)=0$ in $\ZZ/N\ZZ$ for some
+integer $c$ with $1\le c\le p^{\eta n-1}$, then $d=Q$.
+\end{lemma}
+
+Lemma~\ref{lem:cancellation} is proved in Chapter~\ref{ch:lifting}.
+
+\begin{idea}[Idea of the proof of Lemma~\ref{lem:cancellation}]
+Let $c\ge1$ be the least integer with $c\,(d-Q)=0$, and let $U$ be the group
+of all pairs $(x,\,Qx+a(d-Q))$ with $x\in\ZZ/N\ZZ$ and $a\in\ZZ$. It contains
+the graph of multiplication by $Q$. Given such a pair, choose
+$b\in\{0,\dots,c-1\}$ with $x+b\equiv a\pmod c$, which is possible
+because $c$ divides $N$; then $d(x+b)=Qx+a(d-Q)+Qb$. Thus the pair differs
+from a point of the graph of multiplication by $d$ by the pair $(b,Qb)$, and
+the integer $b<c$ has at most $\ceil{\log_pc}$ nonzero digits. It follows
+that the elements of $U$ satisfy~\eqref{eq:heightineq}, in the form just
+mentioned, up to an error of order $\log_pc/n$. If this
+error is small enough, the general form of the lifting theorem with $r=1$
+shows that $U$ is equal to the graph of multiplication by $Q$, that is,
+$d=Q$.
+\end{idea}
+
+% ======================================================================
+\section{Sparse relations}\label{sec:sparse}
+
+Let $\cR_n=\ZZ[X]/(X^{n}-1)$. Every element of $\cR_n$ has a unique
+expression $A=\sum_{a\in\ZZ/n\ZZ}A_aX^{a}$ with integers $A_a$. Let
+\[
+  \supp A=\{a\in\ZZ/n\ZZ:\ A_a\ne0\},\qquad
+  \norm{A}_1=\sum_{a\in\ZZ/n\ZZ}\abs{A_a}.
+\]
+The elements of $\supp A$ are referred to as the exponents of $A$, and
+$\abs{\supp A}$ as the number of terms of $A$. Since $p^{n}\equiv1\pmod N$,
+evaluation at $p$ is a ring homomorphism $\cR_n\to\ZZ/N\ZZ$, written
+$A\mapsto A(p)$.
+
+\begin{definition}\label{def:relation}
+Let $d\in\ZZ/N\ZZ$. A \emph{relation} for $d$ is a pair $(A,B)$ of elements of
+$\cR_n$ such that
+\[
+  d\cdot A(p)=B(p)\qquad\text{in }\ZZ/N\ZZ .
+\]
+Let
+\[
+  K=K(p,n)=\ceil{\log_p(2n^{4})}+2 ,
+\]
+and let $C\ge1$ be a real number. A relation $(A,B)$ for $d$ is called
+\emph{$C$-sparse} if $A(p)\ne0$, if $A$ has at most $7$ terms and $B$ has at
+most $CK$ terms, and if $\norm A_1+\norm B_1\le p^{CK}$.
+\end{definition}
+
+For example, $(1,\,X^{a}+X^{b})$ is a relation for the DO exponent
+$p^{a}+p^{b}$. For an arbitrary $d\in\ZZ/N\ZZ$, the expansion of $\rep d$ in
+base $p$ gives a relation $(1,B)$ in which $B$ may have as many as $n$
+terms. In a $C$-sparse relation the number of terms is $O(\log_pn)$.
+
+\begin{theorem}[Sparse relations]\label{thm:sparse}
+There are absolute constants $C_1\ge1$ and $p_1$ with the following
+property. Let $p\ge p_1$ be a prime, let $n>p$ be an integer, and let
+$d\in\ZZ/N\ZZ$ satisfy~\Athree. Then there is a $C_1$-sparse relation for $d$.
+\end{theorem}
+
+Theorem~\ref{thm:sparse} is proved in Chapters~\ref{ch:fourier}
+and~\ref{ch:sparse}.
+
+\begin{idea}[Idea of the proof of Theorem~\ref{thm:sparse}]
+For $y\in\ZZ/N\ZZ$ and a real number $T\ge p$ let
+\[
+  E_T(y)=\sum_{g\in\ZZ/n\ZZ}\min\bigl(1,\ T^{2}\norm{p^{g}\rep y/N}^{2}\bigr).
+\]
+This quantity is small if $y$ can be written with few nonzero digits when
+negative digits are allowed. More precisely, if $E_{p^{K}}(y)\le CK^{2}$,
+then $y=B(p)$ for some $B\in\cR_n$ with $O(CK)$ terms and with coefficients
+of absolute value at most $p^{2K}$. It therefore suffices to find an element
+$A$ with at most $7$ terms and with $A(p)\ne0$ for which $E_{p^{K}}(dA(p))$
+is bounded by a constant multiple of $K^{2}$.
+
+The main tool is an inequality, proved in Chapter~\ref{ch:fourier} and
+brought into the form described here in Section~\ref{sec:consequence},
+which bounds $E_T(dA(p))$ from above under two assumptions: that $d$
+satisfies~\Athree, and that the numbers $E_T(dA'(p))$ are not small for the
+elements $A'$ of a certain finite set. The proof of this inequality is an
+averaging argument. One starts from a random element $z\in\ZZ/N\ZZ$ with few
+nonzero digits and adds to it, at randomly chosen places $g\in\ZZ/n\ZZ$, one of
+the two elements $\pm p^{g}\nu A(p)$, each with the same probability, where
+$\nu$ is a suitable positive integer; the probability with which this is
+done at a given place depends on $dz$ through a trigonometric polynomial.
+The dependence is arranged so that, for the modified element $z'$, the mean
+value of $w(-dz')$ falls below $n(p-1)/2$ by an amount that is bounded from
+below in terms of $E_T(dA(p))$, while the mean value of $w(z')$ is bounded
+from above in terms of the number of digits of the integers needed to write
+the elements $\nu A(p)$. By~\Athree{} the first amount cannot exceed the
+second bound, and this gives the bound for $E_T(dA(p))$. In the computation
+the function $\xi\mapsto1-\fp{\xi}$ is replaced by a trigonometric
+polynomial that majorizes it (one-sided approximations of this kind go back
+to Beurling and Selberg; see Vaaler~\cite{Vaa85}), and the assumption on the
+numbers $E_T(dA'(p))$ serves to show that the Fourier coefficients of the
+distribution of $dz$ that occur are small.
+
+Theorem~\ref{thm:sparse} is deduced by applying the inequality to an element
+$A$ for which $E_T(dA(p))$ is minimal in a suitable class. The minimality
+provides the lower bounds for the numbers $E_T(dA'(p))$, and the inequality
+then bounds the minimum itself. This is done first for $T=p$ and then for
+$T=p^{K}$.
+\end{idea}
+
+% ======================================================================
+\section{A criterion for DO exponents}\label{sec:criterion}
+
+For integers $h\ge1$ and $a$, let $\cres ah$ denote the integer in the
+interval $(-h/2,h/2]$ that is congruent to $a$ modulo $h$. It depends only on
+the class of $a$ modulo $h$, so that $\cres{ea}h$ is defined for every
+integer $e$ and every $a\in\ZZ/h\ZZ$.
+
+\begin{theorem}[Criterion for DO exponents]\label{thm:criterion}
+There are absolute constants $\varepsilon_0>0$ and $p_2$ with the following
+property. Let $p\ge p_2$ be a prime and let $n=hm$ with positive integers
+$h$ and $m$ such that $\gcd(h,m)=1$. Let $d\in\ZZ/N\ZZ$ be an
+admissible exponent and let $(A,B)$ be a relation for $d$ with $A(p)\ne0$.
+If $m>1$, assume in addition that
+\begin{enumerate}
+\item[\textup{(i)}] $\gcd(m,6p)=1$;
+\item[\textup{(ii)}] the number of terms of $A$ is less than $\Pmin(m)$;
+\item[\textup{(iii)}] the image of $d$ in $\ZZ/N_m\ZZ$ is a DO exponent, and
+  for every prime $\ell$ dividing $m$ the image of $d$ in $\ZZ/N_{n/\ell}\ZZ$
+  is a DO exponent $p^{a_\ell}+p^{b_\ell}$, where
+  $a_\ell,b_\ell\in\ZZ/(n/\ell)\ZZ$.
+\end{enumerate}
+Let $\fM\subset\ZZ/h\ZZ$ be the set of the residues modulo $h$ of the elements
+of $\supp A\cup\supp B$ and, if $m>1$, of the elements $a_\ell$, $b_\ell$
+for the primes $\ell$ dividing $m$. Let $e\ge1$ be an integer prime to $h$,
+and let
+\[
+  W=\max_{a\in\fM}\abs{\cres{ea}h},\qquad
+  J=3+\ceil[\big]{\log_p\bigl(2+m+\norm A_1+\norm B_1+3\,\omega(m)\bigr)} .
+\]
+If
+\begin{equation}\label{eq:criterion}
+  2W+eJ+2\ \le\ \varepsilon_0h ,
+\end{equation}
+then $d$ is a DO exponent.
+\end{theorem}
+
+In~(iii) the residues of $a_\ell$ and $b_\ell$ modulo $h$ are defined
+because $h$ divides $n/\ell$. Theorem~\ref{thm:criterion} is proved in
+Chapters~\ref{ch:strip} and~\ref{ch:criterion}. In the case $m=1$ it says
+the following: if $d$ is an admissible exponent with a relation $(A,B)$,
+$A(p)\ne0$, and if multiplication by an integer $e$ which is prime to $n$
+and small compared with $n$ moves all exponents of $A$ and $B$ into a short
+interval around $0$ in $\ZZ/n\ZZ$, then $d$ is a DO exponent.
+
+\begin{idea}[Idea of the proof of Theorem~\ref{thm:criterion}]
+Only the case $m>1$ is described. As $\gcd(e,h)=\gcd(h,m)=1$, there are integers
+$\alpha$ and $\gamma$ with $e\alpha+h\gamma=1$ and $\alpha\equiv0\pmod m$.
+The homomorphism
+\[
+  \rho\colon\ZZ\times\ZZ/m\ZZ\longrightarrow\ZZ/n\ZZ,\qquad
+  \rho(u,v)=\alpha u+hv,
+\]
+is surjective, its kernel is generated by $(h,0)$, and $\rho(e,\gamma)=1$.
+Thus $\ZZ/n\ZZ$ is the strip $\ZZ\times\ZZ/m\ZZ$ rolled up with period $h$ in the
+first coordinate, the step $i\mapsto i+1$ on $\ZZ/n\ZZ$ corresponds to the
+translation by $(e,\gamma)$ on the strip, and every $a\in\ZZ/n\ZZ$ whose
+residue modulo $h$ lies in $\fM$ is the image of a point $(u,v)$ with
+$\abs u\le W$; see Figure~\ref{fig:strip}.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>={Latex[length=1.8mm]}]
+  % hatched regions near the seam
+  \fill[pattern=north east lines, pattern color=black!45] (0,0) rectangle (0.9,2.8);
+  \fill[pattern=north east lines, pattern color=black!45] (10.0,0) rectangle (12,2.8);
+  % the fundamental domain
+  \draw (0,0) rectangle (12,2.8);
+  % window around a site
+  \draw[densely dashed] (4.3,0.25) rectangle (6.1,2.55);
+  \fill (5.2,1.15) circle (1.6pt);
+  \node[below] at (5.2,1.12) {$i$};
+  \foreach \x/\y in {4.55/0.65, 4.8/2.05, 5.55/2.25, 5.85/0.85, 5.0/1.65}
+     \fill (\x,\y) circle (1pt);
+  \draw[->] (5.2,1.15) -- (7.3,1.75);
+  \node[right] at (7.3,1.75) {$i+1$};
+  % dimensions
+  \draw[<->] (4.3,-0.25) -- (6.1,-0.25);
+  \node[below] at (5.2,-0.27) {$2W$};
+  \draw[<->] (0,-0.25) -- (0.9,-0.25);
+  \node[below] at (0.45,-0.27) {$W$};
+  \draw[<->] (10.0,-0.25) -- (12,-0.25);
+  \node[below] at (11.0,-0.27) {$W+e(J-1)$};
+  % axes
+  \node[above] at (0,2.8) {$u=0$};
+  \node[above] at (12,2.8) {$u=h$};
+  \node[left] at (0,1.4) {$v\in\ZZ/m\ZZ$};
+  \node[above] at (6,2.8) {$u\equiv ei\pmod h$};
+\end{tikzpicture}
+\caption{The cycle $\ZZ/n\ZZ$ in the coordinates $(u,v)$ used in the proof of
+Theorem~\ref{thm:criterion}: the site $i\in\ZZ/n\ZZ$ is placed at the point
+with $u\equiv ei\pmod h$, $0\le u<h$, and $v\equiv\gamma i\pmod m$. The step
+$i\mapsto i+1$ is the translation by $(e,\gamma)$. Seen from a site $i$, the
+sites $i+a$ for which the residue of $a$ modulo $h$ lies in $\fM$ are
+contained in a window of width $2W$ (small dots). In the
+hatched region, whose proportion is at most $(2W+eJ)/h$, the window or the
+first $J$ steps starting from it cross the line $u=0$ along which the strip
+is rolled up.}
+\label{fig:strip}
+\end{figure}
+
+On the strip, the families $x=(x_{u,v})$ of elements of $\RR/\ZZ$ with
+$px_{u,v}=x_{u+e,v+\gamma}$ for all $(u,v)$ form a compact group $\bH$. Using the points $(u,v)$ with $\abs u\le W$ just
+mentioned, the elements $A$ and $B$ define endomorphisms $A^{*}$ and $B^{*}$
+of $\bH$. Let $\bU\subset\bH\times\bH$ be the subgroup generated by the
+pairs $(A^{*}x,B^{*}x)$, $x\in\bH$, and by further pairs $(x,Q^{*}x)$ that
+are constructed in the same manner from the DO representations in~(iii);
+in these, $x$ is restricted to the elements of $\bH$ that have the period
+$1$ in the first coordinate, for the DO representation of the image of $d$
+in $\ZZ/N_m\ZZ$, or the period $m/\ell$ in the second coordinate, for that
+of the image in $\ZZ/N_{n/\ell}\ZZ$. For $T\ge1$ let $\bH_T$ and $\bU_T$
+be the subgroups of those
+elements that have period $T$ in the first coordinate. Two facts are proved
+about them.
+
+\emph{Transfer.} From an element of $\bU_T$ one obtains, by copying base-$p$
+digits along the chart of Figure~\ref{fig:strip}, an element $z\in\ZZ/N\ZZ$
+such that, in the coordinates of the figure, the pair $(z,dz)$ agrees with a
+translate of the given element up to an error of at most $p^{-3}$ at all
+sites outside the hatched region; the integer $J$ is defined with this in
+view. Since $(z,dz)$ satisfies~\eqref{eq:heightineq}, the elements of
+$\bU_T$ satisfy~\eqref{eq:heightineq}, in the form required by the general
+lifting theorem, up to an error that is controlled by the left side
+of~\eqref{eq:criterion} divided by $h$.
+
+\emph{Counting.} One has $\abs{\bU_T}\ge\abs{\bH_T}$. This is where
+$A(p)\ne0$ and hypothesis~(ii) enter. They imply that a modification of
+$A^{*}$ is represented by an integral matrix with nonzero determinant; the
+argument takes place in the field generated by a primitive $m$-th root of
+unity $\zeta$ and an $e$-th root of $p\zeta^{-\gamma}$, and it uses that a
+linear combination of fewer than $\Pmin(m)$ distinct $m$-th roots of unity
+with nonzero rational coefficients does not vanish. The latter can be
+deduced from the description of all linear relations among the $m$-th roots
+of unity that is due to R\'edei~\cite{Red50}, de~Bruijn~\cite{dB53} and
+Schoenberg~\cite{Sch64}; see~\cite[Theorem~2.2]{LL00}.
+
+Now $\bH_T$ is the group of $p$-configurations on
+$(\ZZ/T\ZZ\times\ZZ/m\ZZ,(e,\gamma))$. For $T=3^{j}$ the group $\ZZ/T\ZZ\times\ZZ/m\ZZ$
+is cyclic of odd order by~(i), and $\bU_1$ contains the graph of a sum of
+two shifts by~(iii). The general form of the lifting theorem, applied with
+$r=3$ to the groups $\bU_{3^{j}}$, shows by induction on $j$ that
+$\bU_{3^{j}}$ is the graph of a sum of two shifts for every $j$. For large
+$j$ this graph can be compared with the configuration that corresponds to
+the element $1\in\ZZ/N\ZZ$, and one obtains $c\,(d-Q)=0$ in $\ZZ/N\ZZ$ for a DO
+exponent $Q$ and the determinant $c$ mentioned above, which satisfies
+$1\le\abs c\le p^{2m(W+eJ)}$. By~\eqref{eq:criterion} the exponent
+$2m(W+eJ)$ is at most $2\varepsilon_0n$, and if $\varepsilon_0$ is small
+enough, Lemma~\ref{lem:cancellation} gives $d=Q$.
+\end{idea}
+
+% ======================================================================
+\section{The prime factors of the degree}\label{sec:primefactors}
+
+\begin{proposition}\label{prop:primefactors}
+There is an integer $p_3$ with the following property. If $p\ge p_3$ is a
+prime and $(n,d)$ is a minimal counterexample at $p$, then every prime
+factor of $n$ is greater than $p$.
+\end{proposition}
+
+Proposition~\ref{prop:primefactors} is proved in
+Chapter~\ref{ch:primefactors}. It implies in particular that $n>p$, that $n$
+is prime to $6p$, and that every divisor $m>1$ of $n$
+satisfies~$\Pmin(m)>p$.
+
+\begin{idea}[Idea of the proof of Proposition~\ref{prop:primefactors}]
+Let $(n,d)$ be a minimal counterexample at $p$. If $\ell$ is a prime factor
+of $n$, then the image of $d$ in $\ZZ/N_{n/\ell}\ZZ$ is a DO exponent by
+Lemma~\ref{lem:minimal}, and Theorem~\ref{thm:lifting}, applied with
+$r=\ell$ and $h=n/\ell$, shows that $p<p(\ell)$. Hence the least prime
+factor of $n$ exceeds any given bound when $p$ is large.
+
+Next, consider a relation $(A,B)$ for $d$ with $A(p)\ne0$ in which the
+number of terms and $\log_p(\norm A_1+\norm B_1)$ are bounded by a constant.
+By the pigeonhole principle there is a positive integer $e$, bounded in terms of
+that constant, which moves all exponents of $A$ and $B$ into a short interval
+around $0$ in $\ZZ/n\ZZ$. For large $p$ this $e$ is smaller than every prime
+factor of $n$, hence prime to $n$, and the case $m=1$ of
+Theorem~\ref{thm:criterion} shows that $d$ is a DO exponent. Thus $d$ has no
+relation of this kind. In the terms of the proof of
+Theorem~\ref{thm:sparse}, this is a lower bound for $E_p(dA(p))$, valid for
+all $A$ with $A(p)\ne0$, a bounded number of terms and bounded
+$\log_p\norm A_1$, and with the inequality of Chapter~\ref{ch:fourier} it
+is improved to a lower bound by a large power of $p$. From this one deduces
+the following: if the digits of $z\in\ZZ/N\ZZ$ are chosen independently,
+equal to $0$ with probability $1-p^{-3/2}$ and uniformly distributed
+otherwise, then the mean value of $w(dz)$ is at least $n(p-1)/2-o(n)$, and
+for any bounded number of places the events that the digit of $dz$ at the
+place is one of the three largest digits $p-3$, $p-2$, $p-1$ are, to a good
+approximation, independent and of probability $3/p$; here and below,
+$o(n)$ refers to $p\to\infty$.
+
+Suppose now that $n=qh$ with $2\le q\le p$, and let $p^{a}+p^{b}$ be the DO
+representation of the image of $d$ in $\ZZ/N_h\ZZ$. To a random $z$ as above,
+an element $z'$ is added whose digits are periodic with period $h$ and equal
+to $0$ or $1$: the digit of $z'$ at a place is $1$ if and only if the digits of
+$dz$ at the at most $2q$ places that it influences are all at most $p-4$.
+Then no carries occur when $dz'$ is added to $dz$, so that
+$w(d(z+z'))=w(dz)+2w(z')$, while $w(z+z')\le w(z)+w(z')$. By the preceding
+paragraph and the inclusion--exclusion principle, truncated at a fixed
+order, the mean value of $w(z')$ is at least $c\,n$ with an absolute
+constant $c>0$, whereas the mean value of $w(z)$ is $o(n)$. For large $p$
+this contradicts~\eqref{eq:upper}, and so $n$ has no divisor $q$ with
+$2\le q\le p$.
+\end{idea}
+
+% ======================================================================
+\section{Large and small radical}\label{sec:radical}
+
+Theorem~\ref{thm:criterion} requires an integer $e$ which moves a given set
+of exponents into a short interval modulo a divisor $h$ of $n$. The following
+lemma provides such an integer when $\rad(n)$ is large compared with the
+number of exponents. It is a variant of Dirichlet's theorem on simultaneous
+approximation~\cite[Chapter~II, Theorem~1A]{Sch80}, and it is proved in the
+same way, by the pigeonhole principle.
+
+\begin{lemma}\label{lem:dilation}
+Let $n\ge2$ be an integer, let $\fS$ be a subset of $\ZZ/n\ZZ$ with $s$
+elements, and let $\Lambda\ge2$ be an integer such that
+$\Lambda^{s}<\rad(n)$. Then there are positive integers $h$, $m$ and $e$
+such that $n=hm$, $\gcd(h,m)=1$, $m<n$, $\gcd(e,h)=1$,
+\[
+  \frac eh\le\frac{\Lambda^{s}}{\rad(n)},
+  \qquad\text{and}\qquad
+  \abs{\cres{ea}h}<\frac h\Lambda\quad\text{for all } a\in\fS .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $n=\prod_\ell\ell^{b_\ell}$ be the factorization of $n$ into powers of
+distinct primes, and for $a \in \fS$ let $\tilde a\in\{0,\dots,n-1\}$ be the
+representative of $a$. To every integer $j\ge0$ the following data are
+attached: for each $a\in\fS$ the integer $\floor{\Lambda\fp{j\tilde a/n}}$,
+which lies in $\{0,\dots,\Lambda-1\}$; and for each prime $\ell$ dividing
+$n$ the integer $\floor{j_\ell/\ell}$, where
+$j_\ell\in\{0,\dots,\ell^{b_\ell}-1\}$ is the remainder of $j$ modulo
+$\ell^{b_\ell}$. The number of possible data is at most
+$\Lambda^{s}\prod_\ell\ell^{b_\ell-1}=\Lambda^{s}n/\rad(n)$. Hence two of
+the integers $j$ with $0\le j\le\Lambda^{s}n/\rad(n)$ have the same data. Let
+$u$ be their difference; then $1\le u\le\Lambda^{s}n/\rad(n)<n$.
+
+For each prime $\ell$ dividing $n$ the remainders of the two integers modulo
+$\ell^{b_\ell}$ differ by an integer of absolute value less than $\ell$.
+Hence either $\ell^{b_\ell}$ divides $u$ or $\ell$ does not divide $u$. Let
+$m=\gcd(u,n)$, $h=n/m$ and $e=u/m$. Then $m$ is the product of the prime
+powers $\ell^{b_\ell}$ that divide $u$, so that $\gcd(h,m)=1$; moreover
+$m\le u<n$, $\gcd(e,h)=1$, and $e/h=u/n\le\Lambda^{s}/\rad(n)$. Finally, for
+$a\in\fS$ the numbers $\fp{j\tilde a/n}$ belonging to the two integers $j$
+lie in the same interval of length $1/\Lambda$, so that
+$\norm{e\tilde a/h}=\norm{u\tilde a/n}<1/\Lambda$, which means that
+$\abs{\cres{ea}h}<h/\Lambda$.
+\end{proof}
+
+In the application, $\fS$ consists of the exponents of a $C_1$-sparse
+relation and of the exponents that occur in the DO representations of $d$
+modulo the numbers $N_{n/\ell}$; thus $s$ is of the order of
+$K+\omega(n)$, and Lemma~\ref{lem:dilation} applies if $\ln\rad(n)$ is at
+least a large constant multiple of $K$. This fails, for instance, if $n$ is a
+high power of a single prime. The complementary case is covered by the
+following proposition, which is proved in Chapters~\ref{ch:localization}
+and~\ref{ch:smallradical}.
+
+\begin{proposition}\label{prop:smallradical}
+For all real numbers $\beta\ge1$ and $C\ge1$ there is an integer
+$p_4(\beta,C)$ with the following property. Let $p\ge p_4(\beta,C)$ be a
+prime and let $(n,d)$ be a minimal counterexample at $p$ such that every
+prime factor of $n$ is greater than $p$. If there is a $C$-sparse relation
+for $d$, then
+\[
+  \ln\rad(n)>\beta\,K(p,n).
+\]
+\end{proposition}
+
+\begin{idea}[Idea of the proof of Proposition~\ref{prop:smallradical}]
+Let $(n,d)$ be as in the proposition, let $(A,B)$ be a $C$-sparse relation
+for $d$, and suppose that $\ln\rad(n)\le\beta K$. Let $R=\rad(n)$ and
+$n_0=n/R$. Since $n>p$, the inequality $K\le8\log_pn$ holds, so that $R$ is
+at most $n^{8\beta/\ln p}$ and $n_0$ is at least $n^{1-8\beta/\ln p}$. As
+$R>1$, the integer $n_0$ is a proper divisor of $n$. By
+Lemma~\ref{lem:minimal} the image of $d$ in $\ZZ/N_{n_0}\ZZ$ is a DO exponent;
+after multiplying $d$ by a power of $p$, which changes neither the
+hypotheses nor the conclusion, it may be assumed that it is $1+p^{t}$ with
+$t\in\ZZ/n_0\ZZ$. Let $\tilde t$ be an element of $\ZZ/n\ZZ$ whose residue
+modulo $n_0$ is $t$. The proof has two parts.
+
+\emph{Localization} (Chapter~\ref{ch:localization}). The ring $\cR_n$ is a
+free module with basis $1,X,\dots,X^{n_0-1}$ over its subring
+$\cR'=\ZZ[Y]/(Y^{R}-1)$, where $Y=X^{n_0}$. Let $\Pi$ be the product of the
+elements $1-Y^{R/\ell}$ of $\cR'$, where $\ell$ runs through the prime
+factors of $R$. One constructs an element
+$F=\Pi\,(\varphi_0+X^{-\tilde t}\varphi_1)$ with $\varphi_0,\varphi_1\in\cR'$
+and an element $B_1$ of $\cR_n$ with $B_1(p)=B(p)\,F(p)$, so that $(AF,B_1)$
+is again a relation for $d$. The residues modulo $n_0$ of the exponents of
+$B_1$ belong to a set of at most $21$ elements, each of which lies at a
+distance of at most $n^{\delta}$ from one of the at most $21$ residues $a$,
+$a+t$, $a-t$, where $a$ runs through the residues modulo $n_0$ of the
+exponents of $A$; here $\delta>0$ is arbitrarily small when $p$ is large.
+Moreover $F(p)\ne0$, and together with the factor $\Pi$ this ensures that
+$AF$ remains nonzero in the sense required by the second part.
+
+To find $F$ and $B_1$, the residues modulo $n_0$ of the exponents of $B$
+and of $X^{-\tilde t}B$ are collected, together with the $21$ residues just
+mentioned, into clusters of diameter at most $v$ in such a way that the
+distance between two clusters is greater than $1000\,v$; here
+$v\le n^{\delta}$ is a suitable integer. Each cluster that contains none of
+the $21$ residues contributes one coefficient in $\cR'$ to $B$ and one to
+$X^{-\tilde t}B$, and one has to show that the minors of order two of the
+matrix with two rows that is formed by these coefficients are annihilated
+by $\Pi$, that is, that they vanish at the primitive $R$-th roots of unity.
+The pair $(\varphi_0,\varphi_1)$ can then be chosen so that these clusters
+contribute nothing to the value of $BF$ at $p$, and $B_1$ collects the
+contributions of the remaining clusters. The argument is described in the
+main case, in which $t$ is large compared with $v$; in the other case one
+shows in a similar way that the coefficients contributed to $B$ are
+annihilated by $\Pi$. Suppose that $\Pi\Delta\ne0$ for one of the minors
+$\Delta$ of order two of the matrix. Multiplying the relation by the
+appropriate coefficients, one obtains a relation whose second component
+has the coefficient $\Delta$ at a prescribed place and at the translate of
+this place by $t$, and no other terms near these two places. To the
+corresponding element of $\ZZ/N\ZZ$ one adds an element $z$ whose digits
+are periodic with period $n_0$, for which $dz=(1+p^{t})z$ is known. The
+digits of $z$ are equal to $(p-1)/2$, so that $z$ by itself yields equality
+in~\Athree, except that they vanish on two long intervals next to the two
+places and on the translates of these intervals by $-t$, that is, on three
+intervals of the same length. On each of the first two intervals every
+negative coefficient of $\Delta y$, where $y\in\cR'$ can be chosen freely,
+lowers the second term in~\Athree{} by about $p-1$ for each place of the
+interval, whereas the vanishing of the digits of $z$ raises the left side
+of~\Athree{} by $(p-1)/2$ for each place of the three intervals and each of
+the $R$ coefficients. This contradicts~\Athree{} as soon as more than three
+quarters of the $R$ coefficients of $\Delta y$ are negative. A multiplier
+$y$ with this property is obtained from the images of $\Delta$ under
+automorphisms $Y\mapsto Y^{j}$ of $\cR'$ and from an element of $\cR'$
+whose coefficients are rounded values of a cosine. The coefficients of
+$\Delta y$ are then, in a suitable order, approximately proportional to the
+values of the function
+\[
+  3\cos\vartheta+2\cos2\vartheta+\cos3\vartheta+2\cos4\vartheta
+  =4\cos^{2}\vartheta\,(1+\cos\vartheta)\,(4\cos\vartheta-3)
+\]
+at the points $\vartheta=2\pi k/R$, $0\le k<R$, and this function is
+negative on more than three quarters of the circle.
+
+\emph{Descent} (Chapter~\ref{ch:smallradical}). After the first part only a
+bounded number of residues modulo $n_0$ have to be considered. A variant
+of Lemma~\ref{lem:dilation}, in which the quality of the approximation
+improves with the greatest common divisor of the multiplier and $n_0$,
+yields a factorization $n=hL$ with $\rad(L)=R$ and
+$L\le R^{O(1)}$ and an integer $e$ prime to $h$ for which the numbers
+$Lp\abs{\cres{ea}h}/h$ are small for all exponents $a$ in question. In
+general $h$ and $L$ are not coprime, and the construction of
+Section~\ref{sec:criterion} has to be modified: the strip $\ZZ\times\ZZ/L\ZZ$
+is rolled up with a twist, and $\bU_1$ is no longer known to contain the
+graph of a sum of two shifts.
+One shows instead that $\bU_1$ is the graph of multiplication by an element
+$d_L\in\ZZ/N_L\ZZ$ and that $d_L$ is an admissible exponent. For~\Athree{} this
+requires the errors in the transfer to be smaller than $1/(L(p-1))$, the
+distance between two different values of the height on $\ZZ/N_L\ZZ$, which is
+why $\abs{\cres{ea}h}$ has to be so small. Since $L<n$, the minimality of
+$(n,d)$ shows that $d_L$ is a DO exponent. From this point the argument
+follows the proof of Theorem~\ref{thm:criterion}, except that in the
+counting step hypothesis~(ii), which may fail for $AF$, is replaced by the
+properties of $F$ stated above. It shows that $d$ is a DO exponent, which
+is a contradiction.
+\end{idea}
+
+% ======================================================================
+\section{Proof of the main theorem}\label{sec:proofmain}
+
+The results stated in Sections~\ref{sec:lifting}--\ref{sec:radical} are
+assumed, and~\eqref{eq:goal} is proved first.
+
+Let $C_1$, $p_1$ be the constants of Theorem~\ref{thm:sparse},
+$\varepsilon_0$, $p_2$ those of Theorem~\ref{thm:criterion}, and $p_3$ that
+of Proposition~\ref{prop:primefactors}. It may be assumed that
+$\varepsilon_0\le1$. Let
+\[
+  \Lambda=\ceil{4/\varepsilon_0},\qquad
+  \beta_0=16\,(C_1+7)\ln\Lambda ,
+\]
+let $p_4=p_4(\beta_0,C_1)$ be given by Proposition~\ref{prop:smallradical},
+and let $R_0\ge 1$ be an absolute constant such that
+$(\ln x+2)x^{-7/8}\le\varepsilon_0/2$ for all $x\ge R_0$. The claim is that
+there is no counterexample at $p$ for any prime
+\[
+  p\ \ge\ k:=\max\bigl\{p_1,\,p_2,\,p_3,\,p_4,\,\Lambda^{32},\,R_0,\,11\bigr\}.
+\]
+
+Suppose that $p\ge k$ is a prime that admits a counterexample, and let
+$(n,d)$ be a minimal counterexample at $p$. Write $N=N_n$, $R=\rad(n)$ and
+$K=K(p,n)$; note that $K\ge3$. By Proposition~\ref{prop:primefactors} every
+prime factor of $n$ is greater than $p$. In particular $n>p$, and by
+Theorem~\ref{thm:sparse} there is a $C_1$-sparse relation $(A,B)$ for $d$.
+Proposition~\ref{prop:smallradical} now shows that
+\begin{equation}\label{eq:largeR}
+  \ln R>\beta_0K .
+\end{equation}
+
+By Lemma~\ref{lem:minimal}, for every prime $\ell$ dividing $n$ the image of
+$d$ in $\ZZ/N_{n/\ell}\ZZ$ is a DO exponent $p^{a_\ell}+p^{b_\ell}$ with
+$a_\ell,b_\ell\in\ZZ/(n/\ell)\ZZ$; let $\tilde a_\ell$,
+$\tilde b_\ell$ be elements of $\ZZ/n\ZZ$ that are mapped to $a_\ell$, $b_\ell$. Let
+\[
+  \fS=\supp A\cup\supp B\cup
+  \{\tilde a_\ell,\tilde b_\ell:\ \ell\ \text{a prime dividing } n\},
+\]
+and let $s$ be the number of elements of $\fS$. Since $R$ is a product of
+$\omega(n)$ primes greater than $p$, it follows that $\omega(n)\le\ln R/\ln p$, and
+therefore
+\[
+  s\ \le\ 7+C_1K+2\,\omega(n)\ \le\ (C_1+7)K+\frac{2\ln R}{\ln p}.
+\]
+By~\eqref{eq:largeR} and $p\ge\Lambda^{32}$ this gives
+\[
+  s\ln\Lambda\ \le\ \frac{\ln R}{16}+\frac{\ln R}{16}=\frac{\ln R}{8},
+\]
+that is, $\Lambda^{s}\le R^{1/8}<R$. Lemma~\ref{lem:dilation} therefore
+provides positive integers $h$, $m$, $e$ with $n=hm$, $\gcd(h,m)=1$, $m<n$,
+$\gcd(e,h)=1$,
+\begin{equation}\label{eq:dilationbounds}
+  \frac eh\le R^{-7/8}
+  \qquad\text{and}\qquad
+  \abs{\cres{ea}h}<\frac h\Lambda\quad\text{for all } a\in\fS .
+\end{equation}
+In particular $h\ge R^{7/8}$.
+
+The hypotheses of Theorem~\ref{thm:criterion} are now verified for $h$, $m$,
+$e$ and the relation $(A,B)$. Suppose that $m>1$. Every prime factor of $m$ is a
+prime factor of $n$ and hence greater than $p\ge11$; this gives~(i) and,
+since $A$ has at most $7$ terms, also~(ii). Hypothesis~(iii) holds by
+Lemma~\ref{lem:minimal}, because $m$ and the numbers $n/\ell$ are proper
+divisors of $n$. Whether or not $m>1$, the set $\fM$ of
+Theorem~\ref{thm:criterion} consists of residues modulo $h$ of elements of
+$\fS$, so that~\eqref{eq:dilationbounds} and the choice of $\Lambda$ give
+\[
+  W<\frac h\Lambda\le\frac{\varepsilon_0h}{4}.
+\]
+Next, $p^{K}\ge2p^{2}n^{4}$ by the definition of $K$, hence
+$2+m+3\,\omega(m)\le2+4n\le p^{K}$, and
+$\norm A_1+\norm B_1\le p^{C_1K}$ because the relation is $C_1$-sparse.
+Therefore
+\[
+  J\ \le\ 3+\ceil[\big]{\log_p\bigl(2p^{C_1K}\bigr)}\ \le\ C_1K+5
+  \ \le\ (C_1+2)K ,
+\]
+where $K\ge3$ has been used. By~\eqref{eq:largeR} and since
+$\beta_0\ge C_1+2$, this gives $J\le\ln R$. Together
+with~\eqref{eq:dilationbounds} and $h\ge R^{7/8}$ this yields
+\[
+  \frac{eJ+2}{h}\ \le\ (\ln R+2)\,R^{-7/8}\ \le\ \frac{\varepsilon_0}{2},
+\]
+where the last inequality holds because $R>p\ge R_0$. Altogether
+$2W+eJ+2\le\varepsilon_0h$, which is~\eqref{eq:criterion}.
+Theorem~\ref{thm:criterion} now shows that $d$ is a DO exponent. This
+contradicts the assumption that $(n,d)$ is a counterexample, and
+\eqref{eq:goal} is proved.
+
+\begin{proof}[Proof of the main theorem]
+Let $k$ be as in~\eqref{eq:goal}, let $p\ge k$ be a prime, and let $n$ and
+$d$ be positive integers. Suppose first that $x\mapsto x^{d}$ is planar on
+$\FF_{p^{n}}$. By Proposition~\ref{prop:reduction} the class of $d$ in
+$\ZZ/N\ZZ$ is an admissible exponent, and by~\eqref{eq:goal} it is a DO
+exponent. Thus $d\equiv p^{i}+p^{j}\pmod{p^{n}-1}$ for some integers
+$0\le i\le j<n$.
+
+Now let $d\equiv p^{i}+p^{j}\pmod{p^{n}-1}$ with integers $0\le i\le j<n$.
+Then $x^{d}=x^{p^{i}+p^{j}}=(x^{p^{j-i}+1})^{p^{i}}$ for all
+$x\in\FF_{p^{n}}$. Since $x\mapsto x^{p^{i}}$ is an additive bijection of
+$\FF_{p^{n}}$, the function $x\mapsto x^{d}$ is planar if and only if
+$x\mapsto x^{p^{j-i}+1}$ is planar, and by Theorem~\ref{thm:CM} this is the
+case if and only if $n/\gcd(j-i,n)$ is odd. Both implications of the main
+theorem follow.
+\end{proof}
+
+% ======================================================================
+\section{Remarks}\label{sec:remarks}
+
+\emph{On the constant $k$.} The proof does not yield a value for $k$. The
+integers $p(r)$ in Theorem~\ref{thm:lifting}, and with them the constants of
+Lemma~\ref{lem:cancellation} and of Theorem~\ref{thm:criterion}, are
+obtained by a compactness argument: one considers a sequence of primes
+tending to infinity for which the statement fails and passes to weak limits
+of probability measures on tori. Propositions~\ref{prop:primefactors}
+and~\ref{prop:smallradical} are likewise proved by contradiction along a
+sequence of primes.
+
+\smallskip
+\emph{On the dependence on $n$.} All constants are independent of $n$. In
+the results that concern unbounded $n$, namely
+Theorems~\ref{thm:sparse} and~\ref{thm:criterion} and
+Propositions~\ref{prop:primefactors} and~\ref{prop:smallradical},
+Theorem~\ref{thm:lifting} and its general form are applied only with
+$r\in\{1,3\}$ and, in the first step of the proof of
+Proposition~\ref{prop:primefactors}, with $r$ equal to the primes below an
+absolute bound.
+
+\smallskip
+\emph{On the logical structure.} The induction on $n$ enters through
+Lemma~\ref{lem:minimal}, which is used in the proofs of
+Propositions~\ref{prop:primefactors} and~\ref{prop:smallradical} and in
+Section~\ref{sec:proofmain}. Proposition~\ref{prop:primefactors} depends on
+the case $m=1$ of Theorem~\ref{thm:criterion}, in which nothing is assumed
+about the prime factors of $n$; the case $m>1$ of
+Theorem~\ref{thm:criterion}, whose hypothesis~(i) is supplied by
+Proposition~\ref{prop:primefactors}, is used only in
+Section~\ref{sec:proofmain}. Theorem~\ref{thm:sparse} does not involve the
+induction at all: it holds for every residue class satisfying~\Athree.

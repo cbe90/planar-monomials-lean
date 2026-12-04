@@ -1,0 +1,234 @@
+\chapter{Introduction}\label{ch:intro}
+
+\section{Planar functions}\label{sec:planar}
+
+Let $q$ be a power of an odd prime $p$, and let $\FF_q$ denote the field with
+$q$ elements. A function $f\colon\FF_q\to\FF_q$ is called \emph{planar} if
+for every $a\in\FF_q^{\times}$ the map
+\[
+  x\longmapsto f(x+a)-f(x)
+\]
+is a bijection of $\FF_q$. Planar functions were introduced by Dembowski and
+Ostrom~\cite{DO68} in their study of projective planes of order $m$ that
+admit a collineation group of order $m^{2}$. In cryptography planar functions
+are known as perfect nonlinear functions; they are the functions of smallest
+possible differential uniformity in the sense of Nyberg~\cite{Nyb94}.
+
+The function $x\mapsto x^{2}$ is planar. More generally, let $q=p^{n}$ and
+consider the polynomials
+\begin{equation}\label{eq:DOpoly}
+  f(X)=\sum_{0\le i\le j<n}a_{ij}X^{p^{i}+p^{j}},\qquad a_{ij}\in\FF_q ,
+\end{equation}
+which are called \emph{Dembowski--Ostrom polynomials}. For such $f$ and every
+$a\in\FF_q$ the map $x\mapsto f(x+a)-f(x)-f(a)$ is additive, so that the
+planarity of $f$ is a question of linear algebra over $\FF_p$; the planar
+Dembowski--Ostrom polynomials correspond to the commutative presemifields of
+odd order~\cite{CH08}. Dembowski and Ostrom asked whether every planar
+function on $\FF_q$ is given, up to the addition of terms $bX^{p^{i}}$ and of
+a constant, by a polynomial of the form~\eqref{eq:DOpoly}. An affirmative
+answer is known as the Dembowski--Ostrom conjecture.
+
+Over prime fields the answer is affirmative: every planar function on
+$\FF_p$ is given by a quadratic polynomial, as was shown independently by
+Gluck~\cite{Glu90}, Hiramine~\cite{Hir89}, and R\'onyai and
+Sz\H{o}nyi~\cite{RS89}. In characteristic~$3$ the answer is negative: Coulter
+and Matthews~\cite[Theorem~4.1]{CM97} proved that the function
+$x\mapsto x^{(3^{\alpha}+1)/2}$ is planar on $\FF_{3^{n}}$ if and only if
+$\alpha$ is odd and $\gcd(\alpha,n)=1$, and a special case was found
+independently by Helleseth and Sandberg~\cite{HS97}. In characteristic
+$p\ge5$ the question is open.
+
+\section{Planar monomials}\label{sec:monomials}
+
+The simplest functions to which the question applies are the monomials
+$x\mapsto x^{d}$ with $d\ge1$. The monomials among the
+polynomials~\eqref{eq:DOpoly} are the $X^{p^{i}+p^{j}}$, and Coulter and
+Matthews determined which of them are planar.
+
+\begin{theorem}[Coulter and Matthews {\cite[Theorem~3.3]{CM97}}]\label{thm:CM}
+Let $n\ge1$ and $\alpha\ge0$ be integers. The function
+$x\mapsto x^{p^{\alpha}+1}$ is planar on $\FF_{p^{n}}$ if and only if
+$n/\gcd(\alpha,n)$ is odd.
+\end{theorem}
+
+Here and throughout, the convention $\gcd(0,n)=n$ is used; for $\alpha=0$ the
+theorem expresses the planarity of $x\mapsto x^{2}$. Since $x\mapsto x^{p}$
+is an additive bijection of $\FF_{p^{n}}$, a function $f$ on $\FF_{p^{n}}$ is
+planar if and only if $x\mapsto f(x)^{p}$ is planar. As
+$x^{p^{i}+p^{j}}=(x^{p^{j-i}+1})^{p^{i}}$, Theorem~\ref{thm:CM} shows that
+for $0\le i\le j$ the monomial $x^{p^{i}+p^{j}}$ is planar on $\FF_{p^{n}}$ if
+and only if $n/\gcd(j-i,n)$ is odd. The Dembowski--Ostrom conjecture for
+monomials, in the form stated in~\cite[Conjecture~1.1]{BB25}, asserts that in
+characteristic $p\ge5$ there are no other planar monomials: a function
+$x\mapsto x^{d}$ is planar on $\FF_{p^{n}}$ if and only if
+\[
+  d\equiv p^{i}+p^{j}\pmod{p^{n}-1}
+  \quad\text{for some } 0\le i\le j<n \text{ with } n/\gcd(j-i,n)\text{ odd}.
+\]
+(The function $x\mapsto x^{d}$ on $\FF_{p^{n}}$ depends only on the class
+of $d\ge1$ modulo $p^{n}-1$.)
+
+The conjecture has been proved for $n=1$ by Johnson~\cite{Joh87}, for $n=2$
+by Coulter~\cite{Cou06}, for $n=4$ by Coulter and Lazebnik~\cite{CL12}, and
+for $n=3$ by Bergman, Coulter and Villa~\cite{BCV22}; the proofs for
+$n=2,3,4$ are based on Hermite's criterion for permutation polynomials.
+Zieve~\cite{Zie15} determined all planar monomials $x^{d}$ on $\FF_q$ with
+$q\ge(d-1)^{4}$. It follows from his result that, for a fixed prime $p\ge5$,
+an exponent $d$ for which $x^{d}$ is planar on $\FF_{p^{n}}$ for infinitely
+many $n$ is of the form $p^{i}+p^{j}$; earlier results in this direction are
+due to Hernando, McGuire and Monserrat~\cite{HMM14} and to
+Leducq~\cite{Led15}. The conjecture has also been verified by computer for
+all fields with at most $2^{30}$ elements~\cite{BF22}.
+
+A different approach is due to Beierle and Beyne~\cite{BB25}. Using
+Stickelberger's theorem on Gauss sums they proved that if $F$ is a planar
+function on $\FF_{p^{n}}$, then composition with $F$ increases the algebraic
+degree of an arbitrary nonzero function on $\FF_{p^{n}}$ by at most
+$n(p-1)/2$. For a monomial $F(x)=x^{d}$ this is an inequality between sums of
+base-$p$ digits, which is recalled in Section~\ref{sec:admissible}. From it
+they deduced the conjecture for all $n$ that are powers of two and all
+$p>5$~\cite[Theorem~1.4]{BB25}. Their proof is by induction on $k$, where
+$n=2^{k}$, along the lines indicated by Coulter and Lazebnik~\cite{CL12}: a
+monomial that is planar on $\FF_{p^{n}}$ is planar on the subfield with
+$p^{n/2}$ elements, so that the induction hypothesis determines $d$ modulo
+$p^{n/2}-1$; this leaves three families of exponents $d$, two of which were
+treated in~\cite{CL12}, and the third family is excluded in~\cite{BB25} by
+means of the inequality.
+Beierle and Beyne also formulated a conjecture on sums of
+digits~\cite[Conjecture~5.1]{BB25} which, if true, shows that for $p>5$
+their inequality suffices to classify the planar monomials for all $n$.
+
+\section{The main result}\label{sec:mainresult}
+
+The purpose of this document is to prove the Dembowski--Ostrom conjecture for
+monomials in all sufficiently large characteristics.
+
+\begin{maintheorem}
+There is an integer $k$ such that for every prime $p\ge k$ and all positive
+integers $n$ and $d$ the following holds. The function $x\mapsto x^{d}$ is
+planar on $\FF_{p^{n}}$ if and only if there are integers $0\le i\le j<n$
+such that
+\[
+  d\equiv p^{i}+p^{j}\pmod{p^{n}-1}
+  \qquad\text{and}\qquad
+  n/\gcd(j-i,n)\ \text{is odd}.
+\]
+\end{maintheorem}
+
+By Theorem~\ref{thm:CM} and the discussion
+following it, the functions listed in the main theorem are planar for every
+odd prime $p$; the content of the main theorem is that for $p\ge k$ there are
+no others. The proof does not provide a value
+for~$k$: one of its steps is a compactness argument, and several others
+proceed by contradiction along sequences of primes; see
+Section~\ref{sec:remarks}. For the primes $5\le p<k$ the conjecture remains
+open.
+
+\section{The method}\label{sec:method}
+
+The main steps of the proof are as follows; precise statements are given in
+Chapter~\ref{ch:overview}.
+
+The starting point is the theorem of Beierle and Beyne. Let $N=p^{n}-1$, and
+for a residue class $z$ modulo $N$ let $w(z)$ be the sum of the base-$p$
+digits of the representative of $z$ in $\{0,1,\dots,N-1\}$. If
+$x\mapsto x^{d}$ is planar on $\FF_{p^{n}}$, then
+\begin{equation}\label{eq:BBintro}
+  w(z)+w(-dz)\ \ge\ \frac{n(p-1)}{2}
+  \qquad\text{for all } z\not\equiv0\pmod N .
+\end{equation}
+Moreover $d\equiv2\pmod{p-1}$ by the classification of planar functions on
+$\FF_p$, and $\gcd(d,N)=2$ by a result of Coulter and Matthews. A residue
+class $d$ modulo $N$ with these three properties is called an
+\emph{admissible exponent}. No other property of planar functions is used:
+the proof shows that for $p\ge k$ every admissible exponent is congruent to
+$p^{i}+p^{j}$ modulo $N$
+for some $i$ and $j$. This is a case of the conjecture of Beierle and Beyne
+on digit sums; see Remark~\ref{rem:BB}.
+
+The digit sum has the following interpretation: $w(z)/(p-1)$ is the sum of
+the fractional parts of the numbers $p^{i}z/N$, $0\le i<n$, which are the
+points of the orbit of $z/N$ under multiplication by $p$ on $\RR/\ZZ$.
+Thus~\eqref{eq:BBintro} compares the averages of the fractional part over two
+periodic orbits. Most of the arguments consist in constructing, from partial
+information about $d$, a class $z$ for which~\eqref{eq:BBintro} would fail.
+
+The proof is by induction on $n$. As in the work of Coulter and
+Lazebnik~\cite{CL12} and of Beierle and Beyne~\cite{BB25} on the powers of
+two, the induction hypothesis is used to determine $d$ modulo $p^{h}-1$ for
+the proper divisors $h$ of $n$. The proof has three main ingredients.
+
+\smallskip
+\emph{Lifting.} Suppose that $n=rh$ and that an admissible exponent $d$ is
+congruent to a sum of two powers of $p$ modulo $p^{h}-1$. If $p$ is large in
+terms of $r$, then $d$ is congruent to a sum of two powers of $p$ modulo $N$
+(Theorem~\ref{thm:lifting}). The proof passes to the limit $p\to\infty$, in
+which~\eqref{eq:BBintro} becomes an inequality for circulant matrices with
+integer entries, and it rests on a classification of the circulant matrices
+that satisfy this inequality (Theorem~\ref{thm:circulant}). This ingredient
+alone yields the main theorem for each fixed $n$, with $k$ depending on $n$
+(Corollary~\ref{cor:fixed}). For $r=2$ and $n$ a power of two, a lifting
+step of this kind is carried out in~\cite{BB25} for the exponents of planar
+monomials and for all $p>5$.
+
+\smallskip
+\emph{Sparse relations.} To treat all $n$ at once, it is shown by Fourier
+analysis on $\ZZ/N\ZZ$ that for $n>p$ every admissible exponent $d$ satisfies
+a congruence
+\[
+  d\cdot A(p)\equiv B(p)\pmod N ,
+\]
+in which $A$ and $B$ are polynomials of degree less than $n$ with integer
+coefficients, $A$ has at most seven nonzero coefficients and
+$A(p)\not\equiv0$, and $B$ has $O(\log_p n)$ nonzero coefficients
+(Theorem~\ref{thm:sparse}).
+
+\smallskip
+\emph{A criterion.} Such a relation involves only a few of the exponents
+$0,1,\dots,n-1$. If multiplication by a suitable integer moves these
+exponents into a short interval modulo a large divisor of $n$, then the cycle
+$\ZZ/n\ZZ$ can be replaced by an infinite strip on which the relation
+and~\eqref{eq:BBintro} persist, and the lifting theorem can be applied
+repeatedly, with $r=3$, to periodic configurations on the strip. This leads
+to $d\equiv p^{i}+p^{j}\pmod N$ (Theorem~\ref{thm:criterion}). A multiplier
+with the required property exists if the product of the distinct prime
+factors of $n$ is sufficiently large. In the remaining case the relation is
+first modified so that, modulo a suitable divisor of $n$, its exponents fall
+into a bounded number of residue classes, and a variant of the criterion is
+then applied (Proposition~\ref{prop:smallradical}); this is the most
+technical part of the proof.
+
+\section{Organization and notation}\label{sec:notation}
+
+Chapter~\ref{ch:overview} contains the statements of the main intermediate
+results, a diagram of their logical dependencies, and the deduction of the
+main theorem from them. The proofs of the intermediate results occupy
+Chapters~\ref{ch:digits}--\ref{ch:smallradical}: the lifting theorem is
+proved in Chapters~\ref{ch:digits}--\ref{ch:lifting}, the existence of sparse
+relations in Chapters~\ref{ch:fourier} and~\ref{ch:sparse}, the criterion in
+Chapters~\ref{ch:strip} and~\ref{ch:criterion}, an auxiliary result on the
+prime factors of $n$ in Chapter~\ref{ch:primefactors}, and the case in which
+$n$ has small radical in Chapters~\ref{ch:localization}
+and~\ref{ch:smallradical}.
+
+The following notation is used throughout. The letter $p$ denotes an odd
+prime, and $n$ a positive integer. Let $N_n=p^{n}-1$; when $n$ is fixed,
+$N_n$ is abbreviated to $N$. For a positive integer $M$, the ring of integers
+modulo $M$ is denoted by $\ZZ/M\ZZ$. If $M'$ divides $M$, the \emph{image} of
+$d\in\ZZ/M\ZZ$ in $\ZZ/M'\ZZ$ is its reduction modulo $M'$, and $\gcd(d,M)$ denotes
+the greatest common divisor of $M$ and any representative of $d$. For a real
+number $t$, let $\floor{t}$ and $\ceil{t}$ denote the largest integer $\le t$
+and the smallest integer $\ge t$, let $\fp{t}=t-\floor{t}$ be the fractional
+part of $t$, and let $\norm{t}$ be the distance from $t$ to the nearest
+integer. The numbers $\fp{t}$ and $\norm{t}$ do not change when an integer
+is added to $t$. They are therefore also regarded as functions on $\RR/\ZZ$:
+the value at a class in $\RR/\ZZ$ is the value at any real number
+representing it. For
+integers $m\ge0$ and $h\ge1$, let $s_p(m)$ denote the sum of the digits of
+$m$ in base $p$, $\omega(h)$ the number of distinct prime factors of $h$,
+$\rad(h)$ their product, and $\Pmin(h)$ the least prime factor of $h$ (for
+$h\ge 2$).
+The natural logarithm is written $\ln$, and $\log_p t=\ln t/\ln p$. An
+\emph{absolute constant} is a number that does not depend on $p$, $n$ or any
+other parameter.
+

@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.ilean
+.DS_Store
+# LaTeX build files (write-up/)
+*.aux
+*.log
+*.blg
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

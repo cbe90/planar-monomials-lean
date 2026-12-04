@@ -1,0 +1,149 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{HMM14}
+
+\bibitem[BB25]{BB25}
+Christof Beierle and Tim Beyne, \emph{A degree bound for planar functions},
+  Comb. Theory \textbf{5} (2025), no.~3, Paper No.~17, arXiv:2407.04570.
+
+\bibitem[BCV22]{BCV22}
+Emily Bergman, Robert~S. Coulter, and Irene Villa, \emph{Classifying planar
+  monomials over fields of order a prime cubed}, Finite Fields Appl.
+  \textbf{78} (2022), Paper No.~101959.
+
+\bibitem[BF22]{BF22}
+Christof Beierle and Patrick Felke, \emph{Classification of planar monomials
+  over finite fields of small order}, Preprint, arXiv:2202.11032, 2022.
+
+\bibitem[Bil99]{Bil99}
+Patrick Billingsley, \emph{Convergence of probability measures}, second ed.,
+  Wiley Series in Probability and Statistics, John Wiley \& Sons, Inc., New
+  York, 1999.
+
+\bibitem[Cas59]{Cas59}
+J.~W.~S. Cassels, \emph{An introduction to the geometry of numbers}, Die
+  Grundlehren der mathematischen Wissenschaften, vol.~99, Springer-Verlag,
+  Berlin, 1959.
+
+\bibitem[CH08]{CH08}
+Robert~S. Coulter and Marie Henderson, \emph{Commutative presemifields and
+  semifields}, Adv. Math. \textbf{217} (2008), no.~1, 282--304.
+
+\bibitem[CL12]{CL12}
+Robert~S. Coulter and Felix Lazebnik, \emph{On the classification of planar
+  monomials over fields of square order}, Finite Fields Appl. \textbf{18}
+  (2012), no.~2, 316--336.
+
+\bibitem[CM97]{CM97}
+Robert~S. Coulter and Rex~W. Matthews, \emph{Planar functions and planes of
+  {L}enz--{B}arlotti class {II}}, Des. Codes Cryptogr. \textbf{10} (1997),
+  no.~2, 167--184.
+
+\bibitem[Cou06]{Cou06}
+Robert~S. Coulter, \emph{The classification of planar monomials over fields of
+  prime square order}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~11,
+  3373--3378.
+
+\bibitem[dB53]{dB53}
+N.~G. de~Bruijn, \emph{On the factorization of cyclic groups}, Indag. Math.
+  \textbf{15} (1953), 370--377.
+
+\bibitem[DO68]{DO68}
+Peter Dembowski and T.~G. Ostrom, \emph{Planes of order $n$ with collineation
+  groups of order $n^{2}$}, Math. Z. \textbf{103} (1968), 239--258.
+
+\bibitem[Fel68]{Fel68}
+William Feller, \emph{An introduction to probability theory and its
+  applications. {V}ol. {I}}, third ed., John Wiley \& Sons, Inc., New York,
+  1968.
+
+\bibitem[Glu90]{Glu90}
+David Gluck, \emph{A note on permutation polynomials and finite geometries},
+  Discrete Math. \textbf{80} (1990), no.~1, 97--100.
+
+\bibitem[Hir89]{Hir89}
+Yutaka Hiramine, \emph{A conjecture on affine planes of prime order}, J.
+  Combin. Theory Ser. A \textbf{52} (1989), no.~1, 44--50.
+
+\bibitem[HMM14]{HMM14}
+Fernando Hernando, Gary McGuire, and Francisco Monserrat, \emph{On the
+  classification of exceptional planar functions over $\mathbb{F}_{p}$}, Geom.
+  Dedicata \textbf{173} (2014), 1--35.
+
+\bibitem[HS97]{HS97}
+Tor Helleseth and Daniel Sandberg, \emph{Some power mappings with low
+  differential uniformity}, Appl. Algebra Engrg. Comm. Comput. \textbf{8}
+  (1997), no.~5, 363--370.
+
+\bibitem[Joh87]{Joh87}
+Norman~L. Johnson, \emph{Projective planes of prime order $p$ that admit
+  collineation groups of order $p^{2}$}, J. Geom. \textbf{30} (1987), no.~1,
+  49--68.
+
+\bibitem[KI40]{KI40}
+Yukiyosi Kawada and Kiyosi It{\^o}, \emph{On the probability distribution on a
+  compact group. {I}}, Proc. Phys.-Math. Soc. Japan (3) \textbf{22} (1940),
+  977--998.
+
+\bibitem[Lan02]{Lan02}
+Serge Lang, \emph{Algebra}, revised third ed., Graduate Texts in Mathematics,
+  vol. 211, Springer-Verlag, New York, 2002.
+
+\bibitem[Led15]{Led15}
+Elodie Leducq, \emph{Functions which are {PN} on infinitely many extensions of
+  $\mathbb{F}_{p}$, $p$ odd}, Des. Codes Cryptogr. \textbf{75} (2015), no.~2,
+  281--299.
+
+\bibitem[LL00]{LL00}
+T.~Y. Lam and K.~H. Leung, \emph{On vanishing sums of roots of unity}, J.
+  Algebra \textbf{224} (2000), no.~1, 91--109.
+
+\bibitem[Man65]{Man65}
+Henry~B. Mann, \emph{On linear relations between roots of unity}, Mathematika
+  \textbf{12} (1965), 107--117.
+
+\bibitem[Mon94]{Mon94}
+Hugh~L. Montgomery, \emph{Ten lectures on the interface between analytic number
+  theory and harmonic analysis}, CBMS Regional Conference Series in
+  Mathematics, vol.~84, American Mathematical Society, Providence, RI, 1994.
+
+\bibitem[Nyb94]{Nyb94}
+Kaisa Nyberg, \emph{Differentially uniform mappings for cryptography}, Advances
+  in Cryptology---EUROCRYPT~'93, Lecture Notes in Comput. Sci., vol. 765,
+  Springer, Berlin, 1994, pp.~55--64.
+
+\bibitem[R{\'e}d50]{Red50}
+L.~R{\'e}dei, \emph{Ein {B}eitrag zum {P}roblem der {F}aktorisation von
+  endlichen {A}belschen {G}ruppen}, Acta Math. Acad. Sci. Hungar. \textbf{1}
+  (1950), 197--207.
+
+\bibitem[RS89]{RS89}
+Lajos R{\'o}nyai and Tam{\'a}s Sz{\H{o}}nyi, \emph{Planar functions over finite
+  fields}, Combinatorica \textbf{9} (1989), no.~3, 315--320.
+
+\bibitem[Sch64]{Sch64}
+I.~J. Schoenberg, \emph{A note on the cyclotomic polynomial}, Mathematika
+  \textbf{11} (1964), 131--136.
+
+\bibitem[Sch80]{Sch80}
+Wolfgang~M. Schmidt, \emph{Diophantine approximation}, Lecture Notes in
+  Mathematics, vol. 785, Springer, Berlin, 1980.
+
+\bibitem[Vaa85]{Vaa85}
+Jeffrey~D. Vaaler, \emph{Some extremal functions in {F}ourier analysis}, Bull.
+  Amer. Math. Soc. (N.S.) \textbf{12} (1985), no.~2, 183--216.
+
+\bibitem[Was97]{Was97}
+Lawrence~C. Washington, \emph{Introduction to cyclotomic fields}, second ed.,
+  Graduate Texts in Mathematics, vol.~83, Springer-Verlag, New York, 1997.
+
+\bibitem[Zie15]{Zie15}
+Michael~E. Zieve, \emph{Planar functions and perfect nonlinear monomials over
+  finite fields}, Des. Codes Cryptogr. \textbf{75} (2015), no.~1, 71--80.
+
+\end{thebibliography}

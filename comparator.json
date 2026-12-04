@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DembowskiOstrom.planar_monomial_exponent_of_large_characteristic"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

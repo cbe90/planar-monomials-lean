@@ -1,0 +1,835 @@
+\chapter{Integral circulants}\label{ch:circulants}
+
+In this chapter Theorem~\ref{thm:circulant} is proved. The proof uses
+nothing but the inequality~\eqref{eq:circ}, which is evaluated at several
+families of vectors. In Section~\ref{sec:invertible} it is shown that a
+circulant satisfying the hypotheses of the theorem is invertible also when
+its size is odd. The coefficients of the inverse are then studied.
+Section~\ref{sec:inversecoeff} determines them up to their order and up to
+pairs of opposite numbers, and Sections~\ref{sec:signs}
+and~\ref{sec:support} show that the nonzero coefficients lie in
+$\ZZ+\frac12$ and that the support of the inverse is a coset of a subgroup
+of $\ZZ/t\ZZ$. This reduces the theorem to the case in which the inverse has
+no vanishing coefficient (Section~\ref{sec:reduction}), which is treated in
+Section~\ref{sec:fullsupport}. A converse
+of the theorem is proved in Section~\ref{sec:circproof}.
+
+% ======================================================================
+\section{Circulants and the centred sawtooth function}\label{sec:sawtooth}
+
+Throughout this chapter $t\ge1$ is an integer. The notation of
+Section~\ref{sec:lifting} is used: $S$ is the cyclic shift on
+$\RR^{\ZZ/t\ZZ}$, defined by $(Sx)_g=x_{g+1}$, and a circulant of size $t$
+is a linear map of the form $\Gamma=\sum_{a\in\ZZ/t\ZZ}c_aS^{a}$ with real
+numbers $c_a$, so that
+\[
+  (\Gamma x)_g=\sum_{a\in\ZZ/t\ZZ}c_a\,x_{g+a}
+  \qquad\text{for } x\in\RR^{\ZZ/t\ZZ},\ g\in\ZZ/t\ZZ .
+\]
+For $h\in\ZZ/t\ZZ$ let $e_h$ be the vector whose coordinate at $h$ is $1$
+and whose other coordinates are $0$, and let $\mathbf 1=\sum_he_h$. Since
+$S^{a}e_0=e_{-a}$, the maps $S^{a}$, $a\in\ZZ/t\ZZ$, are linearly
+independent; hence the coefficients $c_a$ are determined by $\Gamma$. The
+set of all $a\in\ZZ/t\ZZ$ with $c_a\ne0$ is called the \emph{support} of
+$\Gamma$ and is denoted by $\supp\Gamma$. The circulants of size $t$ form a
+commutative algebra, because $S^{a}S^{b}=S^{a+b}$, and
+\begin{equation}\label{eq:rowsum}
+  \Gamma\mathbf 1=\Bigl(\sum_{a\in\ZZ/t\ZZ}c_a\Bigr)\mathbf 1 .
+\end{equation}
+
+\begin{lemma}\label{lem:commutant}
+A linear map of $\RR^{\ZZ/t\ZZ}$ that commutes with $S$ is a circulant. In
+particular, the inverse of an invertible circulant is a circulant.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be a linear map of $\RR^{\ZZ/t\ZZ}$ with $MS=SM$, and let
+$(M_{g,h})$ be its matrix, so that $(Mx)_g=\sum_hM_{g,h}x_h$. Then
+\[
+  (MSx)_g=\sum_{h}M_{g,h}\,x_{h+1}=\sum_{h}M_{g,h-1}\,x_h,
+  \qquad
+  (SMx)_g=(Mx)_{g+1}=\sum_{h}M_{g+1,h}\,x_h .
+\]
+Hence $M_{g,h-1}=M_{g+1,h}$ for all $g$ and $h$, which implies that
+$M_{g,h}=M_{0,h-g}$. Therefore $M=\sum_kM_{0,k}S^{k}$. If $\Gamma$ is an
+invertible circulant, then $\Gamma^{-1}$ commutes with $S$ because $\Gamma$
+does.
+\end{proof}
+
+For $x\in\RR^{\ZZ/t\ZZ}$ the height $\hgt(x)$ is defined to be the height,
+in the sense of Definition~\ref{def:heightconf}, of the image of $x$ in
+$(\RR/\ZZ)^{\ZZ/t\ZZ}$; thus
+\[
+  \hgt(x)=\frac1t\sum_{g\in\ZZ/t\ZZ}\fp{x_g}.
+\]
+
+\begin{definition}\label{def:generic}
+Let $\Gamma$ be a circulant of size $t$. A vector $x\in\RR^{\ZZ/t\ZZ}$ is
+called \emph{$\Gamma$-generic} if none of the numbers $x_g$ and
+$(\Gamma x)_g$, $g\in\ZZ/t\ZZ$, is an integer.
+\end{definition}
+
+In these terms, the hypothesis~\eqref{eq:circ} of
+Theorem~\ref{thm:circulant} is the statement that
+\begin{equation}\label{eq:test}
+  \hgt(x)+\hgt(-\Gamma x)\ \ge\ \frac12
+  \qquad\text{for every $\Gamma$-generic vector $x$.}
+\end{equation}
+
+\begin{definition}\label{def:sawtooth}
+The \emph{centred sawtooth function} $\psi\colon\RR\to\RR$ is defined by
+\[
+  \psi(u)=\fp[\big]{u+\tfrac12}-\tfrac12 .
+\]
+\end{definition}
+
+Thus $\psi(u)=u-m$, where $m$ is the integer nearest to $u$, the larger one
+if there are two; that is, $\psi(u)$ is the signed distance from $u$ to the
+nearest integer, and $\abs{\psi(u)}=\norm u$. The function $\psi$ is
+obtained from the sawtooth function $u\mapsto\fp u-\frac12$ by replacing
+$u$ with $u+\frac12$, so that its points of discontinuity are the elements
+of $\ZZ+\frac12$ instead of the integers. It has the following properties,
+which are immediate from the definition.
+\begin{enumerate}
+\item[\textup{(S1)}] $-\frac12\le\psi(u)<\frac12$ and $\psi(u)-u\in\ZZ$ for
+  all $u\in\RR$; in particular, $\psi(u)=u$ for $-\frac12\le u<\frac12$.
+\item[\textup{(S2)}] The function $\psi$ is continuous at every point
+  outside $\ZZ+\frac12$. If $u_0\in\ZZ+\frac12$, then $\psi(u)$ tends to
+  $\frac12$ as $u$ tends to $u_0$ from the left, and to $-\frac12$ as $u$
+  tends to $u_0$ from the right.
+\item[\textup{(S3)}] $\psi(-u)=-\psi(u)$ for all $u\in\RR$ outside
+  $\ZZ+\frac12$.
+\end{enumerate}
+For~(S3) note that, for $u\notin\ZZ+\frac12$, both $\psi(-u)$ and
+$-\psi(u)$ lie in the open interval $(-\frac12,\frac12)$ and are congruent
+to $-u$ modulo $1$.
+
+\begin{lemma}\label{lem:independence}
+Let $\beta_1,\dots,\beta_r$ be distinct positive real numbers, let
+$b_1,\dots,b_r$ be real numbers, and let $E$ be a countable subset of
+$\RR$. If
+\[
+  \sum_{k=1}^{r}b_k\,\psi(\beta_ku)=0
+  \qquad\text{for all } u\in\RR\setminus E,
+\]
+then $b_1=\dots=b_r=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose that the coefficients $b_k$ do not all vanish. After the terms with
+$b_k=0$ have been omitted and the remaining ones renumbered, it may be
+assumed that $b_1\ne0$ and that $\beta_1>\beta_k$ for $2\le k\le r$. Let
+$u_1=1/(2\beta_1)$. For $k\ge2$ one has $0<\beta_ku_1<\frac12$, so that the
+function $u\mapsto\psi(\beta_ku)$ is continuous at $u_1$ by~(S2). Also
+by~(S2), $\psi(\beta_1u)$ tends to $\frac12$ as $u$ tends to $u_1$ from the
+left, and to $-\frac12$ as $u$ tends to $u_1$ from the right. Since $E$ is
+countable, $u_1$ is the limit of a sequence in $\RR\setminus E$ from the
+left and of another such sequence from the right. Passing to the limit in
+the relation along these two sequences gives
+\[
+  \tfrac12b_1+\sum_{k=2}^{r}b_k\,\psi(\beta_ku_1)=0
+  \qquad\text{and}\qquad
+  -\tfrac12b_1+\sum_{k=2}^{r}b_k\,\psi(\beta_ku_1)=0 .
+\]
+Hence $b_1=0$, which is a contradiction.
+\end{proof}
+
+For a vector $v\in\RR^{\ZZ/t\ZZ}$ and a real number $\beta$ let $n_\beta(v)$
+denote the number of elements $g\in\ZZ/t\ZZ$ with $v_g=\beta$; it is called
+the \emph{multiplicity} of $\beta$ in $v$.
+
+\begin{lemma}\label{lem:multiset}
+Let $v\in\RR^{\ZZ/t\ZZ}$, and let $E$ be a countable subset of $\RR$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\sum_{g}\psi(uv_g)=0$ for all $u\in\RR\setminus E$,
+  then $n_\beta(v)=n_{-\beta}(v)$ for all real numbers $\beta>0$.
+\item[\textup{(b)}] If $\sum_{g}\psi(uv_g)=\psi(u/2)$ for all
+  $u\in\RR\setminus E$, then $n_{1/2}(v)=n_{-1/2}(v)+1$, and
+  $n_\beta(v)=n_{-\beta}(v)$ for all real numbers $\beta>0$ with
+  $\beta\ne\frac12$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E'$ be the union of $E$ and of the set of all real numbers $u$ such
+that $uv_g\in\ZZ+\frac12$ for some $g$. This set is countable. For
+$u\notin E'$ and for every $g$ with $v_g<0$, property~(S3) gives
+$\psi(uv_g)=-\psi(u\abs{v_g})$. Since $\psi(0)=0$, it follows that
+\[
+  \sum_{g\in\ZZ/t\ZZ}\psi(uv_g)
+  =\sum_{\beta>0}\bigl(n_\beta(v)-n_{-\beta}(v)\bigr)\,\psi(\beta u)
+  \qquad\text{for all } u\in\RR\setminus E',
+\]
+where the sum on the right extends over the finitely many numbers $\beta>0$
+for which $n_\beta(v)+n_{-\beta}(v)>0$. Assertion~(a) now follows from
+Lemma~\ref{lem:independence}. Under the hypothesis of~(b), the same lemma is
+applied to the relation
+\[
+  \sum_{\beta>0}\bigl(n_\beta(v)-n_{-\beta}(v)\bigr)\,\psi(\beta u)
+  -\psi\bigl(\tfrac12u\bigr)=0
+  \qquad\text{for all } u\in\RR\setminus E' .
+\]
+It shows that $n_{1/2}(v)-n_{-1/2}(v)-1=0$ and that
+$n_\beta(v)-n_{-\beta}(v)=0$ for $\beta\ne\frac12$.
+\end{proof}
+
+% ======================================================================
+\section{Invertibility}\label{sec:invertible}
+
+In this section and in Sections~\ref{sec:inversecoeff}--\ref{sec:fullsupport},
+$\Gamma=\sum_{a\in\ZZ/t\ZZ}c_aS^{a}$ denotes an integral circulant of size
+$t$ with $\sum_ac_a=2$ that satisfies~\eqref{eq:test}. By~\eqref{eq:rowsum},
+\begin{equation}\label{eq:gammaone}
+  \Gamma\mathbf 1=2\cdot\mathbf 1 .
+\end{equation}
+
+\begin{lemma}\label{lem:singular}
+If $\Gamma$ is not invertible, then $t$ is even.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\Gamma$ is not invertible, and let $K\ne0$ be its kernel.
+Since $\Gamma$ commutes with the maps $S^{a}$, the kernel satisfies
+$S^{a}(K)=K$ for all $a\in\ZZ/t\ZZ$. For $g\in\ZZ/t\ZZ$ let $K_g$ be the
+subspace of all $x\in K$ with $x_g=0$. If $K_g=K$ for some $g$, then every
+$x\in K$ satisfies $x_{g+a}=(S^{a}x)_g=0$ for all $a$, so that $K=0$. Hence
+each $K_g$ is a proper subspace of $K$. As a real vector space is not the
+union of finitely many proper subspaces, there is a vector $z\in K$ with
+$z_g\ne0$ for all $g$.
+
+Let $E$ be the countable set of all real numbers $u$ such that
+$uz_g\in\ZZ+\frac12$ for some $g$. Let $u\in\RR\setminus E$ and
+$\vartheta\in\{1,-1\}$, and for $0<\varepsilon<\frac12$ let
+\[
+  x=\tfrac12\mathbf 1+\vartheta uz-\varepsilon\mathbf 1 .
+\]
+By~\eqref{eq:gammaone} and since $\Gamma z=0$,
+$\Gamma x=(1-2\varepsilon)\mathbf 1$. Thus no coordinate of $\Gamma x$ is
+an integer, and $\hgt(-\Gamma x)=2\varepsilon$. The numbers
+$\frac12+\vartheta uz_g$ are not integers because $u\notin E$. Hence, if
+$\varepsilon$ is small enough, no coordinate of $x$ is an integer, and for
+$\varepsilon\to0$
+\[
+  \fp{x_g}\longrightarrow\fp[\big]{\tfrac12+\vartheta uz_g}
+  =\tfrac12+\psi(\vartheta uz_g)=\tfrac12+\vartheta\,\psi(uz_g)
+\]
+by~(S3). Thus $x$ is $\Gamma$-generic if $\varepsilon$ is small enough.
+Applying~\eqref{eq:test} to $x$ and letting $\varepsilon$ tend to $0$ gives
+\[
+  \frac12+\frac{\vartheta}{t}\sum_{g\in\ZZ/t\ZZ}\psi(uz_g)\ \ge\ \frac12 .
+\]
+As this holds for both signs $\vartheta$, it follows that
+$\sum_g\psi(uz_g)=0$ for all $u\in\RR\setminus E$. By
+Lemma~\ref{lem:multiset}(a), $n_\beta(z)=n_{-\beta}(z)$ for all $\beta>0$.
+Since no coordinate of $z$ vanishes,
+\[
+  t=\sum_{\beta>0}\bigl(n_\beta(z)+n_{-\beta}(z)\bigr)
+  =2\sum_{\beta>0}n_\beta(z)
+\]
+is even.
+\end{proof}
+
+% ======================================================================
+\section{The coefficients of the inverse}\label{sec:inversecoeff}
+
+From now on it is assumed, in addition, that $\Gamma$ is invertible. By
+Lemma~\ref{lem:commutant} there are real numbers $\alpha_k$,
+$k\in\ZZ/t\ZZ$, such that
+\[
+  \Gamma^{-1}=\sum_{k\in\ZZ/t\ZZ}\alpha_kS^{k}.
+\]
+Thus $(\Gamma^{-1}x)_g=\sum_{k}\alpha_k\,x_{g+k}$, and in particular
+\begin{equation}\label{eq:column}
+  (\Gamma^{-1}e_j)_g=\alpha_{j-g}\qquad\text{for all } g,j\in\ZZ/t\ZZ .
+\end{equation}
+By~\eqref{eq:gammaone} and~\eqref{eq:rowsum},
+\begin{equation}\label{eq:inversesum}
+  \Gamma^{-1}\mathbf 1=\tfrac12\mathbf 1
+  \qquad\text{and}\qquad
+  \sum_{k\in\ZZ/t\ZZ}\alpha_k=\tfrac12 .
+\end{equation}
+Let
+\[
+  V=\supp\Gamma^{-1}=\{k\in\ZZ/t\ZZ:\ \alpha_k\ne0\},\qquad s=\abs V .
+\]
+The family $\alpha=(\alpha_k)_{k\in\ZZ/t\ZZ}$ is regarded as a vector in
+$\RR^{\ZZ/t\ZZ}$, so that the multiplicities $n_\beta(\alpha)$ are defined.
+
+\begin{lemma}\label{lem:inversemultiset}
+One has $n_{1/2}(\alpha)=n_{-1/2}(\alpha)+1$, and
+$n_\beta(\alpha)=n_{-\beta}(\alpha)$ for all real numbers $\beta>0$ with
+$\beta\ne\frac12$. Consequently,
+\begin{enumerate}
+\item[\textup{(a)}] the number $s$ is odd;
+\item[\textup{(b)}] $\sum_{k\in V}\sgn(\alpha_k)=1$;
+\item[\textup{(c)}] the number of elements $k\in\ZZ/t\ZZ$ with
+  $\alpha_k\in\ZZ+\frac12$ is odd.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $j\in\ZZ/t\ZZ$ and let $v=\Gamma^{-1}e_j$. By~\eqref{eq:column} the
+coordinates of $v$ are the numbers $\alpha_k$ in a different order, so that
+$n_\beta(v)=n_\beta(\alpha)$ for all $\beta$, and $\sum_gv_g=\frac12$
+by~\eqref{eq:inversesum}. Let $E$ be the union of $\ZZ$ and of the set of
+all real numbers $u$ such that $uv_g\in\ZZ+\frac12$ for some $g$; it is
+countable. Let $u\in\RR\setminus E$ and $\vartheta\in\{1,-1\}$, and for
+$0<\varepsilon<\frac12$ let
+\[
+  x=\tfrac12\mathbf 1+\vartheta uv-\varepsilon\mathbf 1,
+  \qquad\text{so that}\qquad
+  \Gamma x=(1-2\varepsilon)\mathbf 1+\vartheta u\,e_j .
+\]
+For $g\ne j$ the coordinate $(\Gamma x)_g=1-2\varepsilon$ is not an integer,
+and $\fp{-(\Gamma x)_g}=2\varepsilon$. Since $u$ is not an integer, the
+coordinate $(\Gamma x)_j=1-2\varepsilon+\vartheta u$ is not an integer if
+$\varepsilon$ is small enough, and
+$\fp{-(\Gamma x)_j}=\fp{2\varepsilon-\vartheta u}$ tends to
+$\fp{-\vartheta u}$ as $\varepsilon\to0$. As in the proof of
+Lemma~\ref{lem:singular}, no coordinate of $x$ is an integer if
+$\varepsilon$ is small enough, and $\fp{x_g}$ tends to
+$\frac12+\vartheta\psi(uv_g)$. Thus $x$ is $\Gamma$-generic if $\varepsilon$
+is small enough, and applying~\eqref{eq:test} to $x$ and letting
+$\varepsilon$ tend to $0$ gives
+\[
+  \vartheta\sum_{g\in\ZZ/t\ZZ}\psi(uv_g)+\fp{-\vartheta u}\ \ge\ 0 .
+\]
+Since $\fp{-u}=1-\fp u$, the two choices of $\vartheta$ yield
+\begin{equation}\label{eq:sandwich}
+  \fp u-1\ \le\ \sum_{g\in\ZZ/t\ZZ}\psi(uv_g)\ \le\ \fp u .
+\end{equation}
+By~(S1) the sum in~\eqref{eq:sandwich} is congruent to
+$\sum_guv_g=\frac12u$ modulo $1$. The numbers $\fp u-1$ and $\fp u$ are
+congruent to $u$ modulo $1$, and not to $\frac12u$, because $\frac12u$ is
+not an integer. Hence the sum in~\eqref{eq:sandwich} is the unique real
+number in the open interval $(\fp u-1,\fp u)$ that is congruent to
+$\frac12u$ modulo $1$. This number is $\psi(\frac12u)$. Indeed, let
+$u=m+f$ with $m\in\ZZ$ and $f=\fp u$, so that $0<f<1$. If $m$ is even, then
+$\psi(\frac12u)=\frac12f$; if $m$ is odd, then
+$\psi(\frac12u)=\frac12f-\frac12$; and both $\frac12f$ and
+$\frac12f-\frac12$ lie between $f-1$ and $f$. Thus
+\[
+  \sum_{g\in\ZZ/t\ZZ}\psi(uv_g)=\psi\bigl(\tfrac12u\bigr)
+  \qquad\text{for all } u\in\RR\setminus E,
+\]
+and the first assertion follows from Lemma~\ref{lem:multiset}(b).
+
+The numbers of positive and of negative coefficients $\alpha_k$ are
+$\sum_{\beta>0}n_\beta(\alpha)$ and $\sum_{\beta>0}n_{-\beta}(\alpha)$. By
+the first assertion they differ by $1$, which gives~(a) and~(b). In the
+same way, the numbers of positive and of negative coefficients in
+$\ZZ+\frac12$ differ by $1$, which gives~(c).
+\end{proof}
+
+% ======================================================================
+\section{A sign inequality}\label{sec:signs}
+
+For a vector $z\in\RR^{\ZZ/t\ZZ}$ let
+\[
+  \Omega(z)=\bigl\{g\in\ZZ/t\ZZ:\ z_g\in\ZZ+\tfrac12\bigr\}.
+\]
+
+\begin{lemma}\label{lem:signineq}
+Let $z\in\RR^{\ZZ/t\ZZ}$ be a vector such that all coordinates of $\Gamma z$
+are integers. Let $y\in\RR^{\ZZ/t\ZZ}$ be a vector with nonnegative
+coordinates such that $(\Gamma^{-1}y)_g\ne0$ for all $g\in\Omega(z)$. Then
+\[
+  \sum_{g\in\Omega(z)}\sgn\bigl((\Gamma^{-1}y)_g\bigr)\ \ge\ 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that all coordinates of $y$ are positive. Let
+$\vartheta\in\{1,-1\}$, and for $\varepsilon>0$ let
+\[
+  x=\tfrac12\mathbf 1+\vartheta z-\varepsilon\,\Gamma^{-1}y,
+  \qquad\text{so that}\qquad
+  \Gamma x=\mathbf 1+\vartheta\,\Gamma z-\varepsilon y .
+\]
+The coordinates of $\mathbf 1+\vartheta\Gamma z$ are integers. Hence, if
+$\varepsilon y_g<1$ for all $g$, no coordinate of $\Gamma x$ is an integer,
+and $\fp{-(\Gamma x)_g}=\varepsilon y_g$; in particular, $\hgt(-\Gamma x)$
+tends to $0$ as $\varepsilon\to0$.
+
+Let $g\notin\Omega(z)$. Then $\frac12+\vartheta z_g$ is not an integer.
+Hence $x_g$ is not an integer if $\varepsilon$ is small enough, and
+$\fp{x_g}$ tends to $\fp{\frac12+\vartheta z_g}$ as $\varepsilon\to0$. The
+two limits that belong to $\vartheta=1$ and $\vartheta=-1$ have the sum $1$,
+because $\frac12+z_g$ and $\frac12-z_g$ are real numbers with sum $1$ that
+are not integers.
+
+Let $g\in\Omega(z)$. Then $\frac12+\vartheta z_g$ is an integer, so that
+$x_g$ is congruent to $-\varepsilon(\Gamma^{-1}y)_g$ modulo $1$. By
+hypothesis this number is not $0$. Hence $x_g$ is not an integer if
+$\varepsilon$ is small enough, and for $\varepsilon\to0$ the fractional
+part $\fp{x_g}$ tends to $1$ if $(\Gamma^{-1}y)_g>0$, and to $0$ if
+$(\Gamma^{-1}y)_g<0$. For both signs $\vartheta$ the limit is
+$\frac12+\frac12\sgn((\Gamma^{-1}y)_g)$.
+
+Thus $x$ is $\Gamma$-generic if $\varepsilon$ is small enough.
+Adding the two inequalities that~\eqref{eq:test} provides for
+$\vartheta=1$ and $\vartheta=-1$, and letting $\varepsilon$ tend to $0$,
+one obtains
+\[
+  \frac1t\Bigl(t-\abs{\Omega(z)}
+  +\sum_{g\in\Omega(z)}\bigl(1+\sgn((\Gamma^{-1}y)_g)\bigr)\Bigr)\ \ge\ 1,
+\]
+which is the assertion.
+
+If some coordinates of $y$ vanish, let $\eta>0$ and
+$y'=y+\eta\mathbf 1$. Then all coordinates of $y'$ are positive, and
+$\Gamma^{-1}y'=\Gamma^{-1}y+\frac12\eta\mathbf 1$
+by~\eqref{eq:inversesum}. If $\eta$ is small enough, then
+$(\Gamma^{-1}y')_g$ and $(\Gamma^{-1}y)_g$ have the same sign for all
+$g\in\Omega(z)$, and the assertion for $y$ follows from that for $y'$.
+\end{proof}
+
+% ======================================================================
+\section{Half-integrality and the support of the inverse}\label{sec:support}
+
+\begin{definition}\label{def:ordering}
+An \emph{ordering} of $\ZZ/t\ZZ$ is a bijection $\pi$ from $\ZZ/t\ZZ$ onto
+$\{1,\dots,t\}$. Let $\pi$ be an ordering and $g\in\ZZ/t\ZZ$. The element
+of $g+V$ at which $\pi$ takes its largest value is denoted by
+$\tau_\pi(g)$ and is called the \emph{leading index} of $g$ with respect to
+$\pi$, and
+\[
+  \sigma_\pi(g)=\sgn\bigl(\alpha_{\tau_\pi(g)-g}\bigr)\in\{1,-1\}
+\]
+is called the \emph{leading sign} of $g$ with respect to $\pi$.
+\end{definition}
+
+The names refer to the sum
+$(\Gamma^{-1}y)_g=\sum_{h\in g+V}\alpha_{h-g}\,y_h$, in which
+$\sigma_\pi(g)$ is the sign of the coefficient of $y_h$ for
+$h=\tau_\pi(g)$. If the coordinates of $y$ are positive and increase
+sufficiently fast along the ordering $\pi$, then this term determines the
+sign of the sum; see~\eqref{eq:leadingsign}.
+
+\begin{lemma}\label{lem:halfintegral}
+The coefficients $\alpha_k$ and the leading signs $\sigma_\pi(g)$ have the
+following properties.
+\begin{enumerate}
+\item[\textup{(a)}] Every nonzero coefficient $\alpha_k$ lies in
+  $\ZZ+\frac12$.
+\item[\textup{(b)}] For every ordering $\pi$ and every $j\in\ZZ/t\ZZ$,
+  \[
+    \sum_{g\in j-V}\sigma_\pi(g)=1 .
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  \varrho=1+\frac{\max_{k}\abs{\alpha_k}}{\min_{k\in V}\abs{\alpha_k}},
+\]
+and for an ordering $\pi$ let $y^{\pi}\in\RR^{\ZZ/t\ZZ}$ be the vector with
+the coordinates $y^{\pi}_h=\varrho^{\pi(h)}$. Let $g\in\ZZ/t\ZZ$ and
+$q=\pi(\tau_\pi(g))$. In the sum
+$(\Gamma^{-1}y^{\pi})_g=\sum_{h\in g+V}\alpha_{h-g}\,\varrho^{\pi(h)}$ the
+term with $h=\tau_\pi(g)$ has absolute value at least
+$\min_{k\in V}\abs{\alpha_k}\cdot\varrho^{q}$, whereas the sum of the
+absolute values of the other terms is at most
+\[
+  \max_k\abs{\alpha_k}\sum_{i=1}^{q-1}\varrho^{i}
+  <\max_k\abs{\alpha_k}\,\frac{\varrho^{q}}{\varrho-1}
+  =\min_{k\in V}\abs{\alpha_k}\cdot\varrho^{q}.
+\]
+Consequently
+\begin{equation}\label{eq:leadingsign}
+  \sgn\bigl((\Gamma^{-1}y^{\pi})_g\bigr)=\sigma_\pi(g)
+  \qquad\text{for all orderings $\pi$ and all } g\in\ZZ/t\ZZ .
+\end{equation}
+
+Fix $j\in\ZZ/t\ZZ$ and let $z=\Gamma^{-1}e_j$. Then $\Gamma z=e_j$ has
+integral coordinates, and by~\eqref{eq:column}
+\[
+  \Omega(z)=\bigl\{g\in\ZZ/t\ZZ:\ \alpha_{j-g}\in\ZZ+\tfrac12\bigr\}
+  \subset j-V .
+\]
+The number of elements of $\Omega(z)$ is odd by
+Lemma~\ref{lem:inversemultiset}(c), and it is at most $\abs{j-V}=s$. For
+every ordering $\pi$, Lemma~\ref{lem:signineq}, applied to $z$ and
+$y^{\pi}$, and~\eqref{eq:leadingsign} give
+$\sum_{g\in\Omega(z)}\sigma_\pi(g)\ge0$. This sum has an odd number of
+terms, each equal to $1$ or $-1$; therefore
+\begin{equation}\label{eq:oddsum}
+  \sum_{g\in\Omega(z)}\sigma_\pi(g)\ \ge\ 1
+  \qquad\text{for every ordering } \pi .
+\end{equation}
+
+The left side of~\eqref{eq:oddsum} is now averaged over all $t!$ orderings.
+Let $g\in\ZZ/t\ZZ$. If $h$ and $h'$ are elements of $g+V$, then composition
+with the transposition of $h$ and $h'$ maps the orderings $\pi$ with
+$\tau_\pi(g)=h$ bijectively onto those with $\tau_\pi(g)=h'$. Hence each of
+the $s$ elements of $g+V$ is equal to $\tau_\pi(g)$ for exactly $t!/s$
+orderings $\pi$, and
+\[
+  \sum_{\pi}\sigma_\pi(g)=\frac{t!}{s}\sum_{h\in g+V}\sgn(\alpha_{h-g})
+  =\frac{t!}{s}
+\]
+by Lemma~\ref{lem:inversemultiset}(b). Summing~\eqref{eq:oddsum} over all
+orderings therefore gives $\abs{\Omega(z)}\,t!/s\ge t!$, that is,
+$\abs{\Omega(z)}\ge s$. Hence $\Omega(z)=j-V$. This means that
+$\alpha_{k}\in\ZZ+\frac12$ for all $k\in V$, which is~(a). Moreover, the
+integers $\sum_{g\in j-V}\sigma_\pi(g)$, which are at least $1$
+by~\eqref{eq:oddsum}, have the mean value $1$ over all orderings $\pi$.
+Hence each of them is equal to $1$, which is~(b).
+\end{proof}
+
+\begin{lemma}\label{lem:coset}
+There is a subgroup $H$ of $\ZZ/t\ZZ$ with $s$ elements such that $V$ is a
+coset of $H$.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the set of all $g\in\ZZ/t\ZZ$ with $g+V=V$. It is a subgroup of
+$\ZZ/t\ZZ$, and $V$ is a union of cosets of $H$; in particular,
+$1\le\abs H\le s$. It suffices to show that $\abs H\ge s$.
+
+Let $\pi_0$ be an ordering such that $\pi_0(h)\le s$ for all $h\in V$, and
+let $q^{*}\in V$ be the element with $\pi_0(q^{*})=s$. For $q\in V$ let
+$\pi_q$ be the ordering that is obtained from $\pi_0$ by exchanging the
+values at $q$ and at $q^{*}$. Thus $\pi_q$ agrees with $\pi_0$ outside $V$,
+its values on $V$ are at most $s$, and $\pi_q(q)=s$. Two cases are
+distinguished.
+\begin{itemize}
+\item Let $g\in H$. Then $g+V=V$, and therefore $\tau_{\pi_q}(g)=q$ and
+  $\sigma_{\pi_q}(g)=\sgn(\alpha_{q-g})$ for all $q\in V$.
+\item Let $g\notin H$. Then $g+V$ is a set with $s$ elements that is
+  different from $V$, so that it contains elements outside $V$. As all
+  orderings $\pi_q$ take values larger than $s$ outside $V$ and agree there
+  with $\pi_0$, it follows that $\tau_{\pi_q}(g)=\tau_{\pi_0}(g)$ and
+  $\sigma_{\pi_q}(g)=\sigma_{\pi_0}(g)$ for all $q\in V$.
+\end{itemize}
+
+Fix $j\in V$. For $g\in H$ one has $-g\in H$, hence $j-g\in V$; thus
+$H\subset j-V$. By Lemma~\ref{lem:halfintegral}(b), applied to the orderings
+$\pi_q$, and by the two cases,
+\[
+  \sum_{g\in H}\sgn(\alpha_{q-g})
+  =1-\sum_{g\in(j-V)\setminus H}\sigma_{\pi_0}(g)
+  \qquad\text{for all } q\in V .
+\]
+The right side is an integer $m$ that does not depend on $q$. Summation
+over $q\in V$ gives
+\[
+  s\,m=\sum_{g\in H}\ \sum_{q\in V}\sgn(\alpha_{q-g})
+  =\sum_{g\in H}\ \sum_{k\in V}\sgn(\alpha_k)=\abs H ,
+\]
+where the second equality holds because $V-g=V$ for $g\in H$, and the third
+by Lemma~\ref{lem:inversemultiset}(b). Since $\abs H\ge1$, the integer $m$
+is positive, and $\abs H=sm\ge s$.
+\end{proof}
+
+% ======================================================================
+\section{Reduction to full support}\label{sec:reduction}
+
+By Lemma~\ref{lem:coset} there are a subgroup $H$ of $\ZZ/t\ZZ$ with $s$
+elements and an element $k_0\in\ZZ/t\ZZ$ such that $V=k_0+H$. Since
+$\ZZ/t\ZZ$ is cyclic, $s$ divides $t$, and
+\[
+  \iota\colon\ZZ/s\ZZ\longrightarrow\ZZ/t\ZZ,\qquad
+  \iota(l)=(t/s)\,l,
+\]
+is an injective homomorphism with image $H$. Let $\bar S$ denote the cyclic
+shift on $\RR^{\ZZ/s\ZZ}$.
+
+\begin{lemma}\label{lem:reduction}
+With this notation the following statements hold.
+\begin{enumerate}
+\item[\textup{(a)}] One has $c_a=0$ for all $a\in\ZZ/t\ZZ$ with
+  $a+k_0\notin H$.
+\item[\textup{(b)}] The circulant
+  \[
+    \bar\Gamma=\sum_{l\in\ZZ/s\ZZ}c_{\iota(l)-k_0}\,\bar S^{\,l}
+  \]
+  of size $s$ is integral, the sum of its coefficients is $2$, and it
+  satisfies~\eqref{eq:test} with $s$ in place of $t$. It is invertible,
+  and
+  \[
+    \bar\Gamma^{-1}=\sum_{l\in\ZZ/s\ZZ}\alpha_{k_0+\iota(l)}\,\bar S^{\,l};
+  \]
+  in particular, no coefficient of $\bar\Gamma^{-1}$ vanishes.
+\item[\textup{(c)}] If $\bar\Gamma=\bar S^{\,a}+\bar S^{\,b}$ with
+  $a,b\in\ZZ/s\ZZ$, then $\Gamma=S^{\iota(a)-k_0}+S^{\iota(b)-k_0}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+  \Gamma_0=S^{k_0}\Gamma=\sum_{a\in\ZZ/t\ZZ}c_{a-k_0}S^{a},
+  \qquad
+  \Delta_0=S^{-k_0}\Gamma^{-1}
+  =\sum_{l\in\ZZ/s\ZZ}\alpha_{k_0+\iota(l)}\,S^{\iota(l)} ;
+\]
+the second expression for $\Delta_0$ holds because $\alpha_k=0$ for
+$k\notin k_0+H$. Then $\Gamma_0\Delta_0$ is the identity.
+
+(a) For a coset $C$ of $H$ in $\ZZ/t\ZZ$ let $\RR^{C}$ denote the space of
+all $x\in\RR^{\ZZ/t\ZZ}$ with $x_g=0$ for $g\notin C$. If $x\in\RR^{C}$ and
+$g\notin C$, then
+$(\Delta_0x)_g=\sum_{l}\alpha_{k_0+\iota(l)}\,x_{g+\iota(l)}=0$, because
+$g+\iota(l)\notin C$ for all $l$. Thus $\Delta_0$ maps $\RR^{C}$ into
+itself. Being injective, it maps $\RR^{C}$ onto itself, and so does its
+inverse $\Gamma_0$. For $h\in\ZZ/t\ZZ$ the vector $e_h$ lies in
+$\RR^{h+H}$, and $(\Gamma_0e_h)_g=c_{h-g-k_0}$. Hence $c_{h-g-k_0}=0$
+whenever $g-h\notin H$, which is the assertion.
+
+(b) By~(a), $\Gamma_0=\sum_{l\in\ZZ/s\ZZ}\bar c_l\,S^{\iota(l)}$ with the
+integers $\bar c_l=c_{\iota(l)-k_0}$, and $\sum_l\bar c_l=\sum_ac_a=2$. Let
+$\Theta$ be the linear map from the space of circulants of size $s$ to the
+space of circulants of size $t$ that maps $\bar S^{\,l}$ to $S^{\iota(l)}$
+for all $l\in\ZZ/s\ZZ$. Since $\iota$ is an injective homomorphism,
+$\Theta$ is injective and multiplicative, and it maps the identity to the
+identity. Let $\bar\Delta=\sum_l\alpha_{k_0+\iota(l)}\bar S^{\,l}$. Then
+$\Theta(\bar\Gamma)=\Gamma_0$ and $\Theta(\bar\Delta)=\Delta_0$, so that
+$\Theta(\bar\Gamma\bar\Delta)=\Gamma_0\Delta_0$ is the identity. Hence
+$\bar\Gamma\bar\Delta$ is the identity, and
+$\bar\Gamma^{-1}=\bar\Delta$. Its coefficients $\alpha_{k_0+\iota(l)}$ do
+not vanish because $k_0+\iota(l)\in V$.
+
+It remains to verify~\eqref{eq:test} for $\bar\Gamma$. Let
+$\bar x\in\RR^{\ZZ/s\ZZ}$ be a $\bar\Gamma$-generic vector. Let
+$R\subset\ZZ/t\ZZ$ be a set of representatives of the cosets of $H$. Every
+element of $\ZZ/t\ZZ$ has a unique expression $\varrho+\iota(l)$ with
+$\varrho\in R$ and $l\in\ZZ/s\ZZ$, and a vector $x\in\RR^{\ZZ/t\ZZ}$ is
+defined by $x_{\varrho+\iota(l)}=\bar x_l$. Then
+\[
+  (\Gamma_0x)_{\varrho+\iota(l)}
+  =\sum_{l'\in\ZZ/s\ZZ}\bar c_{l'}\,x_{\varrho+\iota(l)+\iota(l')}
+  =\sum_{l'\in\ZZ/s\ZZ}\bar c_{l'}\,\bar x_{l+l'}
+  =(\bar\Gamma\bar x)_l .
+\]
+Thus every coordinate of $\bar x$ occurs exactly $t/s$ times among the
+coordinates of $x$, and every coordinate of $\bar\Gamma\bar x$ occurs
+exactly $t/s$ times among the coordinates of $\Gamma_0x$. Moreover
+$(\Gamma_0x)_g=(\Gamma x)_{g+k_0}$, so that $\Gamma x$ and $\Gamma_0x$ have
+the same coordinates in a different order. It follows that $x$ is
+$\Gamma$-generic, that $\hgt(x)=\hgt(\bar x)$, and that
+$\hgt(-\Gamma x)=\hgt(-\bar\Gamma\bar x)$. Hence~\eqref{eq:test}, applied to
+$\Gamma$ and $x$, gives
+$\hgt(\bar x)+\hgt(-\bar\Gamma\bar x)\ge\frac12$.
+
+(c) If $\bar\Gamma=\bar S^{\,a}+\bar S^{\,b}$, then
+$\Gamma_0=\Theta(\bar\Gamma)=S^{\iota(a)}+S^{\iota(b)}$ and
+$\Gamma=S^{-k_0}\Gamma_0$.
+\end{proof}
+
+By Lemma~\ref{lem:reduction}, the circulant $\bar\Gamma$ has all the
+properties that have been assumed for $\Gamma$ since the beginning of
+Section~\ref{sec:inversecoeff}. Hence the results of
+Sections~\ref{sec:inversecoeff}--\ref{sec:support} and of the next section
+apply to $\bar\Gamma$ in place of $\Gamma$, with $s$ in place of $t$.
+
+% ======================================================================
+\section{The case of full support}\label{sec:fullsupport}
+
+In this section it is assumed that $\alpha_k\ne0$ for all $k\in\ZZ/t\ZZ$,
+that is, $V=\ZZ/t\ZZ$ and $s=t$. Then $t$ is odd by
+Lemma~\ref{lem:inversemultiset}(a), and $\alpha_k\in\ZZ+\frac12$ for all
+$k$ by Lemma~\ref{lem:halfintegral}(a). Let $j\in\ZZ/t\ZZ$ and
+$z=\Gamma^{-1}e_j$. Then $\Gamma z=e_j$, and $\Omega(z)=\ZZ/t\ZZ$
+by~\eqref{eq:column}. Let $y\in\RR^{\ZZ/t\ZZ}$ be a vector with nonnegative
+coordinates such that no coordinate of $\Gamma^{-1}y$ vanishes. By
+Lemma~\ref{lem:signineq},
+$\sum_{g\in\ZZ/t\ZZ}\sgn((\Gamma^{-1}y)_g)\ge0$, and since the number $t$ of
+terms is odd,
+\begin{equation}\label{eq:fullsign}
+  \sum_{g\in\ZZ/t\ZZ}\sgn\bigl((\Gamma^{-1}y)_g\bigr)\ \ge\ 1 .
+\end{equation}
+
+\begin{lemma}\label{lem:halves}
+Suppose that $\alpha_k\ne0$ for all $k\in\ZZ/t\ZZ$. Then
+$\alpha_k\in\{\frac12,-\frac12\}$ for all $k\in\ZZ/t\ZZ$.
+\end{lemma}
+
+\begin{proof}
+For $\beta,\beta'\in\ZZ+\frac12$ let
+\[
+  \chi(\beta,\beta')=
+  \begin{cases}
+    \sgn(\beta+\beta') & \text{if } \beta+\beta'\ne0,\\
+    \sgn(\beta) & \text{if } \beta+\beta'=0 .
+  \end{cases}
+\]
+Let $\eta$ be a real number with $0<\eta\max_k\abs{\alpha_k}<1$, let
+$J,K\in\ZZ/t\ZZ$, and let $y=(1+\eta)e_J+e_K$. By~\eqref{eq:column},
+\[
+  (\Gamma^{-1}y)_g=\beta+\beta'+\eta\beta
+  \qquad\text{with }\beta=\alpha_{J-g},\ \beta'=\alpha_{K-g}.
+\]
+The number $\beta+\beta'$ is an integer. If it is not $0$, then
+$\abs{\beta+\beta'}\ge1>\eta\abs\beta$; if it is $0$, then
+$(\Gamma^{-1}y)_g=\eta\beta\ne0$. In both cases
+$\sgn((\Gamma^{-1}y)_g)=\chi(\alpha_{J-g},\alpha_{K-g})$, and no coordinate
+of $\Gamma^{-1}y$ vanishes. Hence~\eqref{eq:fullsign} gives
+\[
+  \sum_{g\in\ZZ/t\ZZ}\chi(\alpha_{J-g},\alpha_{K-g})\ \ge\ 1
+  \qquad\text{for all } J,K\in\ZZ/t\ZZ .
+\]
+These inequalities are added over all pairs $(J,K)$. For fixed $g$, the
+pair $(J-g,K-g)$ runs through all pairs of elements of $\ZZ/t\ZZ$.
+Therefore
+\begin{equation}\label{eq:Phi}
+  t\,\Phi\ \ge\ t^{2},\qquad\text{where}\quad
+  \Phi=\sum_{k,l\in\ZZ/t\ZZ}\chi(\alpha_k,\alpha_l) .
+\end{equation}
+
+The number $\Phi$ is now computed. By Lemma~\ref{lem:inversemultiset} there
+are an element $k_*\in\ZZ/t\ZZ$ with $\alpha_{k_*}=\frac12$ and a bijection
+$k\mapsto\bar k$ of the set $(\ZZ/t\ZZ)\setminus\{k_*\}$ onto itself such
+that $\bar{\bar k}=k$ and $\alpha_{\bar k}=-\alpha_k$ for all $k\ne k_*$.
+Let $m_1$ be the number of elements $k$ with $\abs{\alpha_k}=\frac12$. With
+the convention $\sgn(0)=0$,
+\[
+  \Phi=\sum_{k,l}\sgn(\alpha_k+\alpha_l)
+  +\sum_{\substack{k,l\\ \alpha_k+\alpha_l=0}}\sgn(\alpha_k) .
+\]
+The second sum vanishes, because the exchange of $k$ and $l$ maps the set
+of pairs $(k,l)$ with $\alpha_k+\alpha_l=0$ onto itself and changes the
+sign of the summand. The first sum is split into four parts.
+\begin{itemize}
+\item The pairs $(k,l)$ with $k\ne k_*$ and $l\ne k_*$ contribute $0$,
+  because the bijection $(k,l)\mapsto(\bar k,\bar l)$ of this set of pairs
+  changes the sign of $\sgn(\alpha_k+\alpha_l)$.
+\item The pairs $(k_*,l)$ with $l\ne k_*$ contribute
+  $\sum_{l\ne k_*}\sgn(\frac12+\alpha_l)$. For $l\ne k_*$ the sum
+  $\sgn(\frac12+\alpha_l)+\sgn(\frac12+\alpha_{\bar l})
+  =\sgn(\frac12+\alpha_l)+\sgn(\frac12-\alpha_l)$ is equal to $1$ if
+  $\abs{\alpha_l}=\frac12$, and to $0$ if $\abs{\alpha_l}\ge\frac32$. Since
+  the $m_1-1$ elements $l\ne k_*$ with $\abs{\alpha_l}=\frac12$ form
+  $(m_1-1)/2$ pairs $\{l,\bar l\}$, the contribution is $(m_1-1)/2$.
+\item The pairs $(k,k_*)$ with $k\ne k_*$ contribute $(m_1-1)/2$ for the
+  same reason.
+\item The pair $(k_*,k_*)$ contributes $\sgn(1)=1$.
+\end{itemize}
+Altogether $\Phi=m_1$. Now~\eqref{eq:Phi} gives $m_1\ge t$, so that
+$\abs{\alpha_k}=\frac12$ for all $k\in\ZZ/t\ZZ$.
+\end{proof}
+
+\begin{lemma}\label{lem:twoshifts}
+Suppose that $\alpha_k\in\{\frac12,-\frac12\}$ for all $k\in\ZZ/t\ZZ$. Then
+there are $a,b\in\ZZ/t\ZZ$ such that $\Gamma=S^{a}+S^{b}$.
+\end{lemma}
+
+\begin{proof}
+If $t=1$, then $\alpha_0=\frac12$ by~\eqref{eq:inversesum}, and
+$\Gamma=2S^{0}=S^{0}+S^{0}$. Let $t>1$; then $t\ge3$, because $t$ is odd.
+Let
+\[
+  V^{+}=\bigl\{q\in\ZZ/t\ZZ:\ \alpha_q=\tfrac12\bigr\},\qquad
+  V^{-}=\bigl\{q\in\ZZ/t\ZZ:\ \alpha_q=-\tfrac12\bigr\}.
+\]
+By Lemma~\ref{lem:inversemultiset}, $V^{+}$ has $(t+1)/2$ elements and
+$V^{-}$ has $(t-1)/2\ge1$ elements. Fix an element $j\in V^{+}$, and let
+\[
+  y=\bigl(\abs{V^{-}}-\tfrac12\bigr)e_j+\sum_{q\in V^{-}}e_q .
+\]
+The coordinates of $y$ are nonnegative. For $k\in\ZZ/t\ZZ$,
+\[
+  (\Gamma^{-1}y)_k=\bigl(\abs{V^{-}}-\tfrac12\bigr)\alpha_{j-k}
+  +\sum_{q\in V^{-}}\alpha_{q-k} .
+\]
+Here $\alpha_{q-k}=-\frac12$ if $q\in k+V^{-}$, and $\alpha_{q-k}=\frac12$
+otherwise. Hence, with $\theta_k=2\alpha_{j-k}\in\{1,-1\}$,
+\begin{equation}\label{eq:lastvalues}
+  2\,(\Gamma^{-1}y)_k=\bigl(\abs{V^{-}}-\tfrac12\bigr)\theta_k
+  +\abs{V^{-}}-2\,\abs{V^{-}\cap(k+V^{-})} .
+\end{equation}
+These numbers lie in $\ZZ+\frac12$. In particular, no coordinate of
+$\Gamma^{-1}y$ vanishes, and~\eqref{eq:fullsign} shows that at most
+$(t-1)/2$ coordinates of $\Gamma^{-1}y$ are negative.
+
+For $k=0$ one has $\theta_0=1$ and $V^{-}\cap(k+V^{-})=V^{-}$, so
+that~\eqref{eq:lastvalues} gives $2(\Gamma^{-1}y)_0=-\frac12$. Next, let
+$k\in j-V^{-}$; there are $(t-1)/2$ such elements, and for each of them
+$\theta_k=-1$, hence $k\ne0$, and
+\[
+  2\,(\Gamma^{-1}y)_k=\tfrac12-2\,\abs{V^{-}\cap(k+V^{-})} .
+\]
+This number is negative unless $V^{-}\cap(k+V^{-})$ is empty. If $V^{-}\cap(k+V^{-})$ were
+nonempty for all $k\in j-V^{-}$, then $\Gamma^{-1}y$ would have at least
+$1+(t-1)/2$ negative coordinates, which is not the case. Hence there is an
+element $k\in j-V^{-}$, $k\ne0$, with $V^{-}\cap(k+V^{-})=\varnothing$.
+
+The disjoint sets $V^{-}$ and $k+V^{-}$ have $(t-1)/2$ elements each. Let $q_0$ be
+the unique element of $\ZZ/t\ZZ$ outside their union. For $q\in V^{-}$ one has
+$\alpha_q=-\frac12$ and $\alpha_{q-k}=\frac12$; for $q\in k+V^{-}$ one has
+$\alpha_q=\frac12$ and $\alpha_{q-k}=-\frac12$; and
+$\alpha_{q_0}=\alpha_{q_0-k}=\frac12$. Therefore, for all
+$x\in\RR^{\ZZ/t\ZZ}$,
+\[
+  (\Gamma^{-1}x)_0+(\Gamma^{-1}x)_k
+  =\sum_{q\in\ZZ/t\ZZ}\bigl(\alpha_q+\alpha_{q-k}\bigr)x_q=x_{q_0}.
+\]
+For $x=\Gamma w$ with $w\in\RR^{\ZZ/t\ZZ}$ this reads
+\[
+  w_0+w_k=(\Gamma w)_{q_0}=\sum_{a\in\ZZ/t\ZZ}c_a\,w_{q_0+a}
+  \qquad\text{for all } w\in\RR^{\ZZ/t\ZZ}.
+\]
+Hence $c_a=1$ for $a=-q_0$ and for $a=k-q_0$, and $c_a=0$ for all other
+$a$. Thus $\Gamma=S^{-q_0}+S^{k-q_0}$.
+\end{proof}
+
+% ======================================================================
+\section{Proof of Theorem~\ref{thm:circulant} and its converse}
+\label{sec:circproof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circulant}]
+Let $\Gamma$ be an integral circulant of size $t$ with $\sum_ac_a=2$ that
+satisfies~\eqref{eq:circ}, that is,~\eqref{eq:test}, and suppose that $t$
+is odd or that $\det\Gamma\ne0$. In the first case $\Gamma$ is invertible
+by Lemma~\ref{lem:singular}; in the second case it is invertible by
+hypothesis. Hence the results of
+Sections~\ref{sec:inversecoeff}--\ref{sec:reduction} apply to $\Gamma$. Let
+$\bar\Gamma$ be the circulant of size $s$ of Lemma~\ref{lem:reduction}. It
+is an invertible integral circulant, the sum of its coefficients is $2$,
+it satisfies~\eqref{eq:test} with $s$ in place of $t$, and no coefficient
+of its inverse vanishes. By Lemma~\ref{lem:halves}, applied to
+$\bar\Gamma$, all coefficients of $\bar\Gamma^{-1}$ are equal to $\frac12$
+or $-\frac12$, and then Lemma~\ref{lem:twoshifts}, applied to $\bar\Gamma$,
+shows that $\bar\Gamma=\bar S^{\,a}+\bar S^{\,b}$ for some
+$a,b\in\ZZ/s\ZZ$. By Lemma~\ref{lem:reduction}(c), $\Gamma$ is a sum of two
+powers of $S$.
+\end{proof}
+
+The converse of Theorem~\ref{thm:circulant} holds without any assumption on
+$t$ or on the determinant.
+
+\begin{proposition}\label{prop:converse}
+Let $a,b\in\ZZ/t\ZZ$ and $\Gamma=S^{a}+S^{b}$. Then
+\[
+  \hgt(x)+\hgt(-\Gamma x)\ \ge\ \frac12
+\]
+for every vector $x\in\RR^{\ZZ/t\ZZ}$ none of whose coordinates is an
+integer. In particular, $\Gamma$ satisfies~\eqref{eq:circ}.
+\end{proposition}
+
+\begin{proof}
+Let $\xi$ and $\xi'$ be real numbers that are not integers. Then
+\begin{equation}\label{eq:pairineq}
+  \fp{-(\xi+\xi')}+\tfrac12\bigl(\fp{\xi}+\fp{\xi'}\bigr)\ \ge\ \tfrac12 .
+\end{equation}
+Indeed, if $\xi+\xi'$ is an integer, then $\fp{\xi}+\fp{\xi'}$ is an
+integer strictly between $0$ and $2$, that is, $\fp{\xi}+\fp{\xi'}=1$, and
+there is equality in~\eqref{eq:pairineq}. If $\xi+\xi'$ is not an integer,
+then $\fp{-(\xi+\xi')}=1-\fp{\xi+\xi'}$, and~\eqref{eq:pairineq} follows
+from Lemma~\ref{lem:fracineq}(b).
+
+Let $x$ be as in the proposition. Applying~\eqref{eq:pairineq} to
+$\xi=x_{g+a}$ and $\xi'=x_{g+b}$ and summing over $g\in\ZZ/t\ZZ$ gives
+\[
+  t\,\hgt(-\Gamma x)+\tfrac12\sum_{g}\fp{x_{g+a}}
+  +\tfrac12\sum_{g}\fp{x_{g+b}}\ \ge\ \frac t2 .
+\]
+Each of the two sums is equal to $t\,\hgt(x)$, and the assertion follows.
+\end{proof}
+
+Theorem~\ref{thm:circulant} and Proposition~\ref{prop:converse} together
+show the following: an integral circulant $\Gamma$ of size $t$ whose
+coefficients have the sum $2$, and for which $t$ is odd or
+$\det\Gamma\ne0$, satisfies~\eqref{eq:circ} if and only if it is a sum of
+two powers of $S$.
